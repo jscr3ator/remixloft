@@ -1,49 +1,52 @@
-# Remixloft
+<div align="center">
 
-A free music studio and community in the browser. Recording, instruments, effects, mastering and exports all run on the user's own device. Cloudflare only stores what people sync or post.
+<img src="public/icon.svg" width="64" alt="">
 
-## Run it
+### [Remixloft](https://remixloft.com)
 
-    npm install
-    npm run db:local
-    npm run dev
+A full music studio, free in your browser.
 
-`npm run check` type-checks, `npm test` runs the tests, `npm run build` makes a production build.
+[Start](#start)  ·  [Android app](android/README.md)  ·  [Host it yourself](docs/guide.md)
 
-## Put it online
+<br>
 
-Live at remixloft.com. These are the steps for a fresh account.
+<a href="https://remixloft.com"><img src="docs/studio.webp" width="812" alt="A song called Neon Harbor playing in the studio, with eight tracks of coloured clips"></a>
 
-1. `npx cf auth login`
-2. `npx cf d1 create --name remixloft` and `npx cf r2 buckets create --name remixloft-audio`
-3. `npx cf d1 migrations apply <the database ID from step 2>`
-4. In `cloudflare.config.ts`, set `ADMIN_USERNAMES`, `CONTACT_EMAIL` and, if you want donations, `DONATE_URL`.
-5. `npm run deploy`, then register the admin username straight away.
+<img src="docs/tile-together.webp" width="404" alt="Make it together. Work on one song at the same time, and chat under it."> <img src="docs/tile-notes.webp" width="404" alt="Write every note. Play it in, draw it, or start from a loop.">
+<img src="docs/tile-mix.webp" width="404" alt="Mix it and master it. Effects on every track, and a finish in one tap."> <img src="docs/tile-phone.webp" width="404" alt="Take it with you. The same studio on your phone, and an Android app.">
 
-## Staying inside the budget
+</div>
 
-`cloudflare.config.ts` holds the limits: no total for the whole site (`STORAGE_CAP_GB` is `0`; set a number to add one), 100 MB per person, 60 MB per file. Uploads are refused at the limit; making music, playing tracks and exporting keep working. `/admin` can also pause uploads. Storage can grow without a ceiling, so set a billing alert and a Workers spending limit before going public.
+<br>
 
-## Where things are
+### Start
 
-- `src/audio`: sound engine, instruments, effects, export
-- `src/studio`: the studio screen
-- `src/pages`, `src/ui`: everything else on screen
-- `worker`: accounts, posts, sync, storage limits, moderation
-- `migrations`: database tables
+**[Open the studio](https://remixloft.com/studio/new)** and make something. You don't need an account until you want to post, sync or work with someone.
 
-## Before launch
+Coming from BandLab? Download your project's stems there and [drop the zip in](https://remixloft.com/library?import). Every stem lands on its own track.
 
-- Have a lawyer read the terms, privacy and copyright pages. They are drafts.
-- Name someone to handle copyright notices and reports.
-- Check that the name is free to use.
+<details><summary>Run it from the source instead</summary>
 
-## Android app
+With Node 22 or newer:
 
-`android/` is the native app (Kotlin and Compose). Listening, profiles, groups and messages are native screens; the studio is this site's studio, opened inside the app through `src/lib/host.ts`.
+```bash
+npm install
+npm run db:local
+npm run dev
+```
 
-A release needs `android/key.properties` (`file`, `alias`, `password`) and the signing key it names. Neither is in Git. Every update has to be signed with the same key, and `public/.well-known/assetlinks.json` holds its fingerprint so remixloft.com links open in the app.
+</details>
 
-    cd android && gradle assembleRelease
+### What's in it
 
-Needs JDK 21, Gradle 8.11 and Android SDK 36.
+* **Studio.** Recording, instruments, drum kits, loops, a piano roll, effects, automation and mastering. Export MP3, WAV, stems or a project file.
+* **Community.** Post songs, remix the ones whose artists allow it, comment, follow, message and start groups.
+* **Nothing locked.** Every feature is free. Each account gets 100 MB of cloud space, and projects kept on your device don't count.
+
+### What remixloft.com keeps
+
+* **Your sound stays with you.** Recording, mixing and exporting all happen on your device.
+* **Only what you send.** A project reaches the cloud when you sync it, share it or allow remixes. A song does when you post it.
+* **Your password never arrives.** It's scrambled on your device first, and the server stores a hash of that.
+
+<sub>The recorded instruments come from free sample libraries, credited in [licences.txt](public/licences.txt). Remixloft is not connected to BandLab.</sub>
