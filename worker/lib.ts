@@ -3,6 +3,7 @@ import { exports } from "cloudflare:workers";
 import { HTTPException } from "hono/http-exception";
 import { getCookie } from "hono/cookie";
 import type { z } from "zod";
+import { badWord, hidden } from "./words.ts";
 
 export type User = {
   id: string;
@@ -66,6 +67,12 @@ export async function body<T extends z.ZodType>(c: Ctx, schema: T): Promise<z.in
   }
   return parsed.data;
 }
+
+/** Text other people can see: refuses slurs and sexual words. */
+export const clean = <T extends z.ZodType<string>>(schema: T) => schema.superRefine((s, c) => {
+  const w = badWord(s);
+  if (w) c.addIssue({ code: "custom", message: `“${hidden(w)}” isn't allowed here.` });
+});
 
 export const like = (q: string) => `%${q.replace(/[\\%_]/g, "\\$&")}%`;
 

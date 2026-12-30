@@ -148,7 +148,7 @@ export function useCloud(cloudId: string | null) {
       else if (m.t === "chat") {
         useChat.setState((s) => ({ lines: [...s.lines, m] }));
         if (useStudio.getState().panel !== "chat" && m.name !== useApp.getState().me?.username) toast(`${m.name}: ${m.text}`);
-      } else { waiting.clear(); toast(m.message, true); }
+      } else { if (!m.chat) waiting.clear(); toast(m.message, true); }
     };
 
     let un = () => {};

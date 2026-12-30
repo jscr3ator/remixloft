@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { exports } from "cloudflare:workers";
 import { z } from "zod";
-import { type App, type Ctx, body, fail, isAdmin, isBlocked, need, newId, notify, now, push } from "./lib.ts";
+import { type App, type Ctx, body, clean, fail, isAdmin, isBlocked, need, newId, notify, now, push } from "./lib.ts";
 import { deletePost, listPosts } from "./posts.ts";
 
 const findUser = (env: Env, username: string) =>
@@ -133,7 +133,7 @@ export const socialRoutes = new Hono<App>()
     const me = need(c);
     const u = await findUser(c.env, c.req.param("username"));
     if (!u || u.id === me.id || (await isBlocked(c.env, me.id, u.id))) return fail(404, "You can't message that account.");
-    const b = await body(c, z.object({ body: z.string().trim().min(1).max(2000) }));
+    const b = await body(c, z.object({ body: clean(z.string().trim().min(1).max(2000)) }));
     await c.env.DB.prepare("INSERT INTO messages (id, from_id, to_id, body, created_at) VALUES (?,?,?,?,?)").bind(newId(), me.id, u.id, b.body, now()).run();
     await push(u.id, "message");
     return c.json({ ok: true });
@@ -142,7 +142,7 @@ export const socialRoutes = new Hono<App>()
   // ---- Albums ----
   .post("/albums", async (c) => {
     const u = need(c);
-    const b = await body(c, z.object({ title: z.string().trim().min(1).max(100), about: z.string().trim().max(1000).default(""), posts: z.array(z.string()).min(1).max(60) }));
+    const b = await body(c, z.object({ title: clean(z.string().trim().min(1).max(100)), about: clean(z.string().trim().max(1000)).default(""), posts: z.array(z.string()).min(1).max(60) }));
     const id = newId();
     const add = c.env.DB.prepare("INSERT OR IGNORE INTO album_posts (album_id, post_id, position) SELECT ?1, id, ?3 FROM posts WHERE id = ?2 AND user_id = ?4");
     const { results: own } = await c.env.DB.prepare("SELECT id FROM posts WHERE user_id = ? AND id IN (SELECT value FROM json_each(?))").bind(u.id, JSON.stringify(b.posts)).all();
@@ -179,7 +179,7 @@ export const socialRoutes = new Hono<App>()
   })
   .post("/groups", async (c) => {
     const u = need(c);
-    const b = await body(c, z.object({ name: z.string().trim().min(3).max(50), about: z.string().trim().max(500).default(""), kind: z.enum(["community", "band"]) }));
+    const b = await body(c, z.object({ name: clean(z.string().trim().min(3).max(50)), about: clean(z.string().trim().max(500)).default(""), kind: z.enum(["community", "band"]) }));
     const slug = b.name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || newId().slice(0, 8);
     const id = newId();
     const r = await c.env.DB.prepare("INSERT INTO groups (id, slug, name, about, kind, owner_id, created_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT DO NOTHING").bind(id, slug, b.name, b.about, b.kind, u.id, now()).run();

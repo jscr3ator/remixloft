@@ -47,7 +47,7 @@ function Top() {
 /** Signed out there's no account menu, so its links sit here instead. */
 const Foot = () => {
   const me = useApp((s) => s.me);
-  return <footer className="foot">{!me && <><Link className="phone" href="/groups">Groups</Link><Link className="phone" href="/tools">Tools</Link><Link href="/settings">Settings</Link></>}{[["/promise", "Our promise"], ["/support", "Support"], ["/terms", "Terms"], ["/privacy", "Privacy"], ["/copyright", "Copyright"], ["/credits", "Credits"]].map(([to, l]) => <Link key={to} href={to}>{l}</Link>)}</footer>;
+  return <footer className="foot">{!me && <><Link className="phone" href="/groups">Groups</Link><Link className="phone" href="/tools">Tools</Link><Link href="/settings">Settings</Link></>}{[["/promise", "Our promise"], ["/support", "Support"], ["/terms", "Terms"], ["/privacy", "Privacy"], ["/copyright", "Copyright"], ["/rules", "Rules"], ["/credits", "Credits"]].map(([to, l]) => <Link key={to} href={to}>{l}</Link>)}</footer>;
 };
 
 const opener = (path: string) => {
@@ -96,7 +96,7 @@ export function App() {
           <Route path="/support" component={Support} />
           <Route path="/admin" component={Admin} />
           <Route path="/credits"><Credits /></Route>
-          {["promise", "terms", "privacy", "copyright"].map((d) => <Route key={d} path={`/${d}`}><Doc id={d} /></Route>)}
+          {["promise", "terms", "privacy", "copyright", "rules"].map((d) => <Route key={d} path={`/${d}`}><Doc id={d} /></Route>)}
           <Route path="/studio/*?" component={Open} />
           <Route path={/^\/(?:@|%40)(?<username>\w+)\/?$/}>{(p) => <Profile key={p.username} username={p.username!} />}</Route>
           <Route><Missing text="Page not found" /></Route>

@@ -21,4 +21,4 @@ export type ServerMsg =
   | { t: "ack"; id: number }
   | { t: "peers"; peers: { name: string; track: string | null }[] }
   | ({ t: "chat" } & ChatLine)
-  | { t: "error"; message: string };
+  | { t: "error"; message: string; chat?: boolean };

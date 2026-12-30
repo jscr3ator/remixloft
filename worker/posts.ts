@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import { type App, type Ctx, type User, body, fail, isAdmin, like, need, newId, notify, now } from "./lib.ts";
+import { type App, type Ctx, type User, body, clean, fail, isAdmin, like, need, newId, notify, now } from "./lib.ts";
 import { addRefs, collect, dropRefs } from "./storage.ts";
 import { opsSchema } from "../shared/sync.ts";
 
@@ -73,9 +73,9 @@ export const postRoutes = new Hono<App>()
   .post("/posts", async (c) => {
     const u = need(c);
     const b = await body(c, z.object({
-      title: z.string().trim().min(1).max(100),
-      body: z.string().trim().max(4000).default(""),
-      genre: z.string().trim().max(30).default(""),
+      title: clean(z.string().trim().min(1).max(100)),
+      body: clean(z.string().trim().max(4000)).default(""),
+      genre: clean(z.string().trim().max(30)).default(""),
       audio_id: z.string().max(40),
       cover_id: z.string().max(40).nullish(),
       duration: z.number().positive().max(3600),
@@ -138,9 +138,9 @@ export const postRoutes = new Hono<App>()
       .bind(id).first<{ user_id: string; audio_id: string; cover_id: string | null; title: string; body: string; genre: string; visibility: string }>();
     if (!p || p.user_id !== u.id) return fail(404, "Track not found.");
     const b = await body(c, z.object({
-      title: z.string().trim().min(1).max(100).optional(),
-      body: z.string().trim().max(4000).optional(),
-      genre: z.string().trim().max(30).optional(),
+      title: clean(z.string().trim().min(1).max(100)).optional(),
+      body: clean(z.string().trim().max(4000)).optional(),
+      genre: clean(z.string().trim().max(30)).optional(),
       cover_id: z.string().max(40).nullish(),
       visibility: z.enum(["public", "unlisted", "private"]).optional(),
     }));
@@ -196,7 +196,7 @@ export const postRoutes = new Hono<App>()
   .post("/posts/:id/comments", async (c) => {
     const u = need(c);
     const p = await visible(c);
-    const b = await body(c, z.object({ body: z.string().trim().min(1).max(1000), at_sec: z.number().min(0).max(3600).nullish() }));
+    const b = await body(c, z.object({ body: clean(z.string().trim().min(1).max(1000)), at_sec: z.number().min(0).max(3600).nullish() }));
     const id = c.req.param("id");
     await c.env.DB.batch([
       c.env.DB.prepare("INSERT INTO comments (id, post_id, user_id, body, at_sec, created_at) VALUES (?,?,?,?,?,?)").bind(newId(), id, u.id, b.body, b.at_sec ?? null, now()),

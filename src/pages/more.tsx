@@ -112,28 +112,57 @@ const DOCS: Record<string, [string, [string, string][]]> = {
     ["You can always leave", "Export stems, MIDI or the whole project any time, without an account. Projects live on your device first."],
     ["The feed isn't for sale", "Trending is recent likes, comments, remixes and plays, adjusted for age. Nobody can pay to be higher."],
     ["If money runs short, uploads pause", "We'd rather pause new uploads than charge for tools or delete people's work."]]],
-  terms: ["Terms", [
-    ["Your content", "You keep all rights. By posting, you let us store, convert and play your work so the site can show it to the people you chose. That ends when you delete it, except copies inside remixes other people already made."],
-    ["Remixing", "If you turn remixing on, other people here may copy your tracks into new projects and post the result here with credit to you. It doesn't give them any rights outside this site."],
-    ["What you can post", "Only post what you made or have permission to use. No harassment, hate, sexual content involving minors, spam or malware. We remove content and suspend accounts that break this."],
-    ["Age", "You must be 13 or older, or the minimum age for online services where you live."],
-    ["No guarantee", "The service is provided as it is. Keep your own exports of anything important."]]],
-  privacy: ["Privacy notes", [
-    ["What we store", "Your username, profile, posts, comments, messages, follows and synced projects. We never ask for an email, phone number or real name."],
-    ["Your password", "It's scrambled on your device before it's sent, so we never see it."],
-    ["What stays on your device", "Projects you haven't synced, your recordings, versions and settings."],
-    ["Messages", "Direct messages are private to the two of you, but they aren't end-to-end encrypted."],
-    ["Tracking", "One cookie keeps you signed in. No ads, no analytics and no selling data. Our host, Cloudflare, sees network addresses in order to deliver the site and block abuse."],
-    ["Deleting", "Deleting your account in Settings removes your data. Audio other people used in shared projects or remixes stays there without your name."]]],
-  copyright: ["Copyright", [
+  terms: ["Terms of service", [
+    ["What Remixloft is", "Remixloft is a free online music studio and community, run by one independent developer. By using the site, you agree to these terms and to our Community rules."],
+    ["Who can use it", "You must be 13 or older, or older if the law where you live requires it. We don't knowingly keep accounts of children under 13. If you think a child under 13 has an account, report it to us."],
+    ["Your account", "An account is a username and a password, and we don't ask for an email address, phone number or real name. Your password is scrambled on your device before it is sent to us, and your username can't be changed later. If you forget your password, you can only get back in with a recovery code you made earlier in Settings. Keep your password and recovery code safe."],
+    ["Your music", "You own your music. When you post a track, you give us permission only to store it, convert it, play it and show it on the site. That permission ends when you delete the track, except for copies inside remixes other people already made."],
+    ["Remixes", "If you turn on \"Allow remixes\", other people here can copy your tracks into new projects and post the results on Remixloft with credit to you. This gives them no rights to your music outside the site."],
+    ["Built-in sounds", "You can use the built-in loops and instruments in your own songs, including commercial songs. Some of them come from Creative Commons recordings credited on the Credits page. Don't repackage the sounds themselves as a sample pack."],
+    ["What you can post", "Only post music you made or have permission to use. Covers and samples need the right permissions too. Follow the Community rules, which cover hate, harassment, sexual content, spam, impersonation, malware and private information."],
+    ["Copyright", "If you believe your work has been posted without permission, follow our Copyright policy. Accounts that keep posting other people's work are suspended."],
+    ["Free service and storage", "The studio, exports and posting are free. Each person gets 100 MB of cloud space. Donations may be accepted later, and they are always optional."],
+    ["Content and account actions", "We can hide or delete content, suspend accounts and pause uploads. We do this to keep the site safe and working, or when someone breaks these terms or the Community rules."],
+    ["Leaving and exporting", "You can export stems, MIDI or a whole project at any time. You can edit your profile and delete posts, comments, projects or your whole account yourself. Deleting your account removes your profile, tracks, comments, messages and cloud projects. Audio other people used in shared projects or remixes stays without your name."],
+    ["No guarantee", "The service is provided as it is. We don't promise that it will never fail or lose something. Keep your own exports of anything important."],
+    ["Limits on responsibility", "As far as the law allows, we aren't responsible for losses caused by using the site or by the site being unavailable."],
+    ["Changes to these terms", "We may change these terms when we need to. When a change matters, we tell people on the site and update the date at the top."]]],
+  privacy: ["Privacy policy", [
+    ["What this policy covers", "This policy explains what Remixloft stores and what stays on your device. Remixloft is run by one independent developer."],
+    ["Account and profile", "To use an account you pick a username and password. We never ask for an email address, phone number or real name. On the server we keep your username, display name, bio, profile picture and tip link. A sign-in session lasts up to a year."],
+    ["Your music and projects", "We store synced projects and their audio, project chat, play counts and when things were made. This lets your cloud projects load when you sign in."],
+    ["Posts and community activity", "We store posts, comments, likes, follows, blocks, messages, groups, albums and reports. We also store when things were made, and notifications, which are deleted after 90 days."],
+    ["What stays on your device", "Projects you haven't synced, recordings, saved versions and settings stay on your device in your browser. They aren't sent to us unless you sync or post them."],
+    ["Passwords", "Your password is scrambled on your device before it is sent, so we never see it. A forgotten password can only be reset with a recovery code you made earlier in Settings. Keep that code safe."],
+    ["Messages", "Direct messages are not end-to-end encrypted. We don't read them as a routine. We may look when it's needed for safety, the law or fixing a fault."],
+    ["Cookies and browser storage", "We use one cookie, only to keep you signed in. We keep a few small settings in your browser storage. We don't use ads, analytics or tracking, and we don't sell or share data for advertising. We don't train AI models on people's music."],
+    ["Where data is hosted", "Cloudflare hosts everything, including files and the database. Cloudflare processes IP addresses, and we use your IP address briefly to limit repeated sign-in attempts. Cloudflare keeps short-lived technical logs that we can see for fixing faults. Files may be processed in countries other than yours."],
+    ["Your choices and rights", "You can edit your profile, export stems, MIDI or a whole project, and delete posts, comments, projects or your whole account yourself. People in places like the EU, UK and California have rights to access, correct, export, delete or object to how their data is used. Most of this can be done in the site itself. If you can't do something yourself, use Report or the contact shown on the Copyright page."],
+    ["Deleting your account", "Deleting your account removes your profile, tracks, comments, messages and cloud projects. Audio other people used in shared projects or remixes stays without your name. Chat you wrote in other people's projects stays there. Projects saved only on your device stay until you delete them. Database backups can hold deleted information for up to 30 days, then it is gone."],
+    ["Children", "You must be 13 or older to use Remixloft, or older where local law requires it. We don't knowingly keep accounts of children under 13. If you think a child under 13 has an account, report it."],
+    ["Changes to this policy", "We may update this policy when we need to. When a change matters, we tell people on the site and update the date at the top."]]],
+  copyright: ["Copyright policy", [
     ["If your work is here without permission", "Use Report on the track and choose the copyright option, or write to the address below. Say which work is yours, link the track, give a way to reach you, and state that you're the owner or act for them."],
     ["What happens next", "We hide the track while we look, and tell the person who posted it. They can object if they think it's a mistake."],
+    ["If you want to object", "If someone hid your track and you think it was a mistake, use Report or the contact on this page. Explain why the track is yours or why you have permission to use it."],
     ["Repeat cases", "Accounts that keep posting other people's work are suspended."]]],
+  rules: ["Community rules", [
+    ["The short version", "Be decent to other people. Only post music you made or have permission to use. Report anything that breaks these rules."],
+    ["No racism, hate or harassment", "Don't post racism or hate. Don't harass, bully or threaten anyone."],
+    ["No sexual content", "Don't post sexual content or nudity, including in cover pictures. Nothing sexual involving minors is allowed at all. We remove it and report it to the authorities."],
+    ["No spam or fake activity", "Don't spam. Don't use fake plays or likes to make something look more popular."],
+    ["No impersonation or malware", "Don't pretend to be someone else. Don't post malware or links to it."],
+    ["Protect private information", "Don't post other people's private information, like addresses, phone numbers or private messages."],
+    ["Only post music you have rights to", "Only post music you made or have permission to use. Covers and samples need rights too. If you're not sure, don't post it."],
+    ["Swearing in music", "Ordinary swearing in music is allowed."],
+    ["How we enforce these rules", "Anyone can report tracks, comments and people. We can hide or delete content, suspend accounts and pause uploads. A word filter automatically refuses slurs and sexual words in names, titles, descriptions, comments and messages. No filter catches everything, so reporting matters."],
+    ["Changes to these rules", "We update the date at the top when these rules change. We tell people on the site when a change matters."]]],
 };
 export function Doc({ id }: { id: string }) {
   const { data } = useLoad<Storage>(id === "copyright" ? "/storage" : null);
   const [title, parts] = DOCS[id];
-  return <main className="page narrow stack" style={{ gap: 24 }}><h1>{title}</h1>{parts.map(([h, t]) => <section key={h} className="stack" style={{ gap: 6 }}><h2>{h}</h2><p>{t}</p></section>)}{id === "copyright" && <p>{data?.contact ? <>Write to <a href={`mailto:${data.contact}`}><u>{data.contact}</u></a>.</> : "A contact address hasn't been added yet, so please use Report."}</p>}</main>;
+  const dated = id === "terms" || id === "privacy" || id === "copyright" || id === "rules";
+  return <main className="page narrow stack" style={{ gap: 24 }}><h1>{title}</h1>{dated && <p className="small mute">Last updated 30 December 2026</p>}{parts.map(([h, t]) => <section key={h} className="stack" style={{ gap: 6 }}><h2>{h}</h2><p>{t}</p></section>)}{id === "copyright" && <p>{data?.contact ? <>Write to <a href={`mailto:${data.contact}`}><u>{data.contact}</u></a>.</> : "A contact address hasn't been added yet, so please use Report."}</p>}</main>;
 }
 
 const G = "https://github.com/";

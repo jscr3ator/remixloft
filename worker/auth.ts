@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { z } from "zod";
-import { type App, type Ctx, SESSION_COOKIE, body, clientIp, fail, isAdmin, need, newId, now, randomHex, safeEqual, sha256 } from "./lib.ts";
+import { type App, type Ctx, SESSION_COOKIE, body, clean, clientIp, fail, isAdmin, need, newId, now, randomHex, safeEqual, sha256 } from "./lib.ts";
 import { addRefs, collect, dropRefs } from "./storage.ts";
 import { deletePost } from "./posts.ts";
 import { deleteProject } from "./projects.ts";
@@ -48,7 +48,7 @@ export const authRoutes = new Hono<App>()
   })
   .post("/signup", async (c) => {
     await throttle(c);
-    const b = await body(c, z.object({ username, key, agree: z.literal(true) }));
+    const b = await body(c, z.object({ username: clean(username), key, agree: z.literal(true) }));
     const id = newId();
     const salt = randomHex(16), hash = await hashKey(salt, b.key);
     const res = await c.env.DB.prepare(
@@ -114,8 +114,8 @@ export const authRoutes = new Hono<App>()
   .patch("/me", async (c) => {
     const u = need(c);
     const b = await body(c, z.object({
-      display_name: z.string().trim().min(1).max(40),
-      bio: z.string().trim().max(400),
+      display_name: clean(z.string().trim().min(1).max(40)),
+      bio: clean(z.string().trim().max(400)),
       tip_url: z.union([z.literal(""), z.url({ protocol: /^https$/ }).max(200)]),
       avatar_id: z.string().max(40).nullable(),
     }));

@@ -1,5 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { MAX_ENTITIES, type ClientMsg, type Op, type ServerMsg, clientMsgSchema } from "../shared/sync.ts";
+import { badWord, hidden } from "./words.ts";
 
 type Peer = { id: string; name: string; track: string | null };
 
@@ -74,6 +75,8 @@ export class ProjectRoom extends DurableObject<Env> {
       this.broadcast({ t: "ops", ops: msg.ops, from: peer.name }, ws);
       this.send(ws, { t: "ack", id: msg.id });
     } else if (msg.t === "chat") {
+      const bad = badWord(msg.text);
+      if (bad) return this.send(ws, { t: "error", message: `“${hidden(bad)}” isn't allowed here.`, chat: true });
       const at = Date.now();
       this.sql.exec("INSERT INTO chat (name, text, at) VALUES (?,?,?)", peer.name, msg.text, at);
       this.broadcast({ t: "chat", name: peer.name, text: msg.text, at });
