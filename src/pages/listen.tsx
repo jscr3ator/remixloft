@@ -7,10 +7,10 @@ import { attempt, signedIn, toast, useApp } from "../lib/app.ts";
 import { db } from "../lib/db.ts";
 import { GENRES, ago, clock, count } from "../lib/format.ts";
 import type { Comment, FollowPerson, Group, Page, Person, Post } from "../lib/types.ts";
-import { Session } from "../ui/session.tsx";
 import { Avatar, Badge, Art, Empty, Menu, Modal, shape } from "../ui/kit.tsx";
 import { PlayButton, Wave, play, usePlayer } from "../ui/player.tsx";
 import { Mini } from "../ui/mini.tsx";
+import { Intro, Outro } from "./landing.tsx";
 import { Actions, Facts, Feed, Lead, PersonRow, Posts, RemixOf, ReportDialog, Slim } from "../ui/post.tsx";
 import { useTint, useTints } from "../ui/tint.ts";
 
@@ -62,7 +62,7 @@ export function Home() {
   const tabs = [["fresh", "New"], ["trending", "Trending"], ...(me ? [["following", "Following"], ["liked", "Liked"]] : [])];
   return (
     <main className="page wide home">
-      {ready && !me ? <Hero /> : <h1 className="sr">Listen</h1>}
+      {ready && !me ? <Intro /> : <h1 className="sr">Listen</h1>}
       {(!top || !!top.posts.length) && <section><h2>Trending</h2><Lead posts={top && top.posts.slice(0, 6)} /></section>}
       <Recent />
       <section>
@@ -72,6 +72,7 @@ export function Home() {
           empty={<Empty title={tab === "following" ? "You're not following anyone yet" : tab === "liked" ? "No likes yet" : genre ? `No ${genre} yet` : "No songs yet"}>{byGenre ? <Link className="btn solid" href="/studio/new">Make the first one</Link> : <button className="btn" onClick={() => setTab("trending")}>See trending</button>}</Empty>} />
       </section>
       <People />
+      {ready && !me && <Outro />}
     </main>
   );
 }
@@ -90,15 +91,6 @@ function People() {
   if (!people?.length) return null;
   return <section><h2>New people</h2><div className="cards">{people.map((p) => <PersonRow key={p.id} p={p}><button className="btn sm" aria-label={`Follow ${p.display_name}`} onClick={() => signedIn() && void attempt(async () => { await api(`/users/${p.username}/follow`, { method: "POST" }); await load(); })}>Follow</button></PersonRow>)}</div></section>;
 }
-
-const Hero = () => (
-  <section className="hero">
-    <h1>Record, mix and release songs from your browser</h1>
-    <div><p>The studio is free and opens without an account</p>
-      <div className="row wrap"><Link className="btn solid" href="/studio/new">Open the studio</Link><Link className="btn" href="/library?import">Move over from BandLab</Link></div></div>
-    <Session />
-  </section>
-);
 
 export function Search() {
   const [params, setParams] = useSearchParams();
