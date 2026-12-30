@@ -125,7 +125,7 @@ export const postRoutes = new Hono<App>()
          ORDER BY c.created_at LIMIT 300`,
       ).bind(mine, c.req.param("id")).all(),
       listPosts(c, "p.parent_id = ?2", [c.req.param("id")]),
-      c.env.DB.prepare("SELECT bio, (SELECT COUNT(*) FROM follows WHERE user_id = ?1) AS followers, EXISTS (SELECT 1 FROM follows WHERE user_id = ?1 AND follower_id = ?2) AS followed FROM users WHERE id = ?1").bind(p.user_id, mine).first(),
+      c.env.DB.prepare("SELECT bio, (SELECT COUNT(*) FROM follows f JOIN users f2 ON f2.id = f.follower_id WHERE f.user_id = ?1 AND f2.banned = 0 AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.user_id = ?2 AND b.blocked_id = f2.id) OR (b.user_id = f2.id AND b.blocked_id = ?2))) AS followers, EXISTS (SELECT 1 FROM follows WHERE user_id = ?1 AND follower_id = ?2) AS followed FROM users WHERE id = ?1").bind(p.user_id, mine).first(),
       listPosts(c, "p.user_id = ?2 AND p.id != ?3", [p.user_id, c.req.param("id")]),
       listPosts(c, "p.genre = ?2 AND p.genre != '' AND p.user_id != ?3", [p.genre, p.user_id]),
     ]);

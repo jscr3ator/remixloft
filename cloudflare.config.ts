@@ -13,7 +13,9 @@ export default defineConfig(({ mode }) => ({
     domains: ["remixloft.com"],
     workersDev: true,
     previewUrls: false,
-    assets: { notFoundHandling: "single-page-application", runWorkerFirst: ["/api/*", "/track/*", "/@*", "/%40*"] },
+    assets: { notFoundHandling: "single-page-application",
+      // Song and profile links get their own title and picture. Not in development, where Vite's own files start with /@.
+      runWorkerFirst: mode === "development" ? ["/api/*"] : ["/api/*", "/track/*", "/@*", "/%40*"] },
     env: {
       ASSETS: bindings.assets(),
       DB: bindings.d1(mode === "development" ? { id: LOCAL_DB } : { name: "remixloft" }),
