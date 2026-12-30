@@ -25,16 +25,15 @@ Add `-Psite=http://localhost:5173` to point it at a site on your own computer, a
 
 ### Release it
 
-Put a signing key next to `key.properties`, which names it:
-
-```properties
-file=remixloft.jks
-alias=remixloft
-password=...
-```
+Raise `versionCode` and `versionName` in [`app/build.gradle.kts`](app/build.gradle.kts), commit, then push a matching tag:
 
 ```bash
-gradle assembleRelease
+git tag v1.1
+git push origin v1.1
 ```
 
-Neither file belongs in Git. Every update must be signed with the same key. Its fingerprint is in [`assetlinks.json`](../public/.well-known/assetlinks.json), which lets remixloft.com links open in the app.
+[GitHub builds it](../.github/workflows/android.yml), signs it and adds it to [Releases](../../../releases).
+
+The key comes from two repository secrets: `ANDROID_KEY`, the keystore in base64, and `ANDROID_KEY_PASSWORD`. Keep your own copy as well, since GitHub never shows a secret again and every update must be signed with the same key. Its fingerprint is in [`assetlinks.json`](../public/.well-known/assetlinks.json), which lets remixloft.com links open in the app.
+
+To sign on your own computer instead, put the keystore in this folder with a `key.properties` that has `file`, `alias` and `password`, and run `gradle assembleRelease`. Git ignores both.

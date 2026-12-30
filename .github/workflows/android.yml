@@ -1,0 +1,64 @@
+# Builds, signs and releases the Android app when a version tag such as v1.0 is pushed.
+# It never runs for pull requests, so the signing key stays out of reach of other people's code.
+name: Android
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the tag matches the app's version
+        run: grep -qF "versionName = \"${GITHUB_REF_NAME#v}\"" android/app/build.gradle.kts
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: 8.11.1
+
+      - name: Add the signing key
+        working-directory: android
+        env:
+          KEY: ${{ secrets.ANDROID_KEY }}
+          PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          umask 077
+          printf '%s' "$KEY" | base64 -d > remixloft.jks
+          printf 'file=remixloft.jks\nalias=remixloft\npassword=%s\n' "$PASSWORD" > key.properties
+
+      - name: Build
+        working-directory: android
+        run: gradle --console=plain assembleRelease
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f android/remixloft.jks android/key.properties
+
+      # A file signed with any other key couldn't update the app people already have.
+      - name: Check the signature
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Remixloft.apk
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          signed=$("$tools/apksigner" verify --print-certs Remixloft.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          expected=$(jq -r '.[0].target.sha256_cert_fingerprints[0]' public/.well-known/assetlinks.json | tr -d ':' | tr 'A-F' 'a-f')
+          test -n "$signed" && test "$signed" = "$expected"
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Remixloft.apk --verify-tag \
+            --title "Remixloft for Android ${GITHUB_REF_NAME#v}" \
+            --notes "Download **Remixloft.apk** on your phone and open it. Needs Android 10 or newer."
