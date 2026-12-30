@@ -12,11 +12,11 @@ Pages had no layout overflow and no console errors. The gaps below were found by
 - Finish with: `npx tsc --noEmit`, `npx vitest run`, and a check at 390 and 1280 wide. List what you did not test.
 - Claude reviews every piece before it goes live.
 
-## 0. Save a first version
+## 0. Save a first version — done, live 30 Dec 2026
 
 Nothing is committed yet, so there is no way back from a bad change and nothing for helpers to branch from. Make one commit first.
 
-## 1. People and songs (biggest gap)
+## 1. People and songs (biggest gap) — done, live 30 Dec 2026
 
 Files: `worker/social.ts`, `worker/posts.ts`, `src/pages/listen.tsx`, `src/ui/post.tsx`, `src/lib/types.ts`
 
@@ -28,7 +28,7 @@ Files: `worker/social.ts`, `worker/posts.ts`, `src/pages/listen.tsx`, `src/ui/po
 
 Done when: a test account with 25 songs and 25 followers shows all of both, on phone and computer.
 
-## 2. Account and safety
+## 2. Account and safety — done, live 30 Dec 2026
 
 Files: `worker/auth.ts`, `src/pages/you.tsx`
 
@@ -37,7 +37,7 @@ Files: `worker/auth.ts`, `src/pages/you.tsx`
 
 Done when: the old password fails, the new one works, and a second browser is signed out.
 
-## 3. Shared links
+## 3. Shared links — done, live 30 Dec 2026
 
 Files: `worker/index.ts`, a new `worker/preview.ts`, `cloudflare.config.ts`, `index.html`
 
