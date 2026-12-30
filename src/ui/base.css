@@ -55,7 +55,7 @@ button:disabled { cursor: default; opacity: 0.35; }
 .art > * { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 label.field { display: grid; gap: 6px; font-size: 13px; font-weight: 550; }
-input[type="text"], input[type="password"], input[type="search"], input[type="number"], input[type="url"], input[type="file"], textarea, select {
+input[type="text"], input[type="password"], input[type="search"], input[type="number"], input[type="url"], input[type="email"], input[type="file"], textarea, select {
   width: 100%; min-height: 42px; padding: 9px 13px; border: 1px solid transparent; border-radius: 8px; background: var(--raise); font-size: 16px; font-weight: 450; outline-offset: -1px;
 }
 input::file-selector-button { font: inherit; font-size: 14px; color: inherit; border: 0; border-radius: 6px; padding: 3px 11px; margin-right: 11px; background: var(--hover); cursor: pointer; }
