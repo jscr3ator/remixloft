@@ -104,6 +104,7 @@ export function Settings() {
   const [gone, setGone] = useState(false);
   const [rescue, setRescue] = useState<string | null>(null);
   const [pw, setPw] = useState(false);
+  const [mail, setMail] = useState(false);
   const { data: st } = useLoad<Storage>(me ? "/storage" : null);
   const blocked = useLoad<Person[]>(me ? "/blocks" : null);
   const unblocking = useRef(new Set<string>());
@@ -132,7 +133,7 @@ export function Settings() {
     }).finally(() => setBusy(false));
   };
   return <main className="page narrow stack" style={{ gap: 30 }}><h1>Settings</h1>
-    {me && <section className="stack"><h2>Password recovery</h2><button className="btn solid" style={{ justifySelf: "start" }} onClick={() => setRescue("")}>Get a recovery code</button></section>}
+    {me && <section className="stack"><h2>Password reset</h2>{me.email && <p>{me.email}{!me.email_ok && <span className="mute"> · not confirmed</span>}</p>}<div className="row wrap"><button className={me.email ? "btn" : "btn solid"} onClick={() => setMail(true)}>{!me.email ? "Add your email" : me.email_ok ? "Change email" : "Change or resend"}</button><button className="btn" onClick={() => setRescue("")}>Get a recovery code</button></div></section>}
     {me ? <form className="stack" onSubmit={saveProfile} key={me.id}><h2>Profile</h2>
       <div className="row"><Avatar user={me} size={64} /><label className="field grow">Picture<input name="avatar" type="file" accept="image/*" /></label></div>
       <label className="field">Name<input name="display_name" type="text" required maxLength={40} defaultValue={me.display_name} /></label>
@@ -149,6 +150,10 @@ export function Settings() {
       <label className="field">Current password<input name="current" type="password" required autoComplete="current-password" minLength={1} /></label>
       <label className="field">New password<input name="new" type="password" required autoComplete="new-password" minLength={10} /></label>
       <button className="btn solid" disabled={busy}>Change password</button></form></Modal>}
+    {mail && <Modal title="Your email" onClose={() => setMail(false)}><form className="stack" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget), email = String(f.get("email")).trim(); setBusy(true); void attempt(async () => { await api("/email", { json: { email, key: await passwordKey(me!.username, String(f.get("password"))) } }); setMail(false); toast(email ? "Check your inbox to confirm it." : "Email removed."); }).finally(() => { setBusy(false); void refreshMe(); }); }}>
+      <label className="field">Email<input name="email" type="email" autoComplete="email" maxLength={200} defaultValue={me!.email} required={!me!.email} /></label>
+      <label className="field">Password<input name="password" type="password" required autoComplete="current-password" /></label>
+      <button className="btn solid" disabled={busy}>Save</button></form></Modal>}
     {rescue !== null && <Modal title="Recovery code" onClose={() => setRescue(null)}>{rescue ? <>
       <p>Keep this somewhere safe. It works once, and replaces any code you made before.</p>
       <output className="code">{rescue}</output>

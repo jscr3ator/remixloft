@@ -3,7 +3,7 @@ import { api, live } from "./api.ts";
 
 export type Me = {
   id: string; username: string; display_name: string; avatar_id: string | null; bytes: number; bio: string; tip_url: string;
-  unread: number; unread_messages: number; admin: boolean; advanced: number;
+  unread: number; unread_messages: number; admin: boolean; advanced: number; email: string; email_ok: number;
 };
 type AppState = { me: Me | null; ready: boolean; toasts: { id: number; text: string; bad: boolean }[]; auth: boolean };
 export const useApp = create<AppState>(() => ({ me: null, ready: false, toasts: [], auth: false }));

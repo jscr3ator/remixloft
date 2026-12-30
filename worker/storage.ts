@@ -154,6 +154,7 @@ export async function nightly(env: Env) {
   await collect(env, results.map((r) => r.id));
   await env.DB.batch([
     env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?").bind(now()),
+    env.DB.prepare("DELETE FROM email_tokens WHERE expires_at < ?1 AND created_at < ?1").bind(now() - 86400_000),
     env.DB.prepare("DELETE FROM notifications WHERE created_at < ?").bind(now() - 90 * 86400_000),
     env.DB.prepare("UPDATE storage SET bytes = (SELECT COALESCE(SUM(size), 0) FROM assets) WHERE id = 1"),
     env.DB.prepare("UPDATE users SET bytes = (SELECT COALESCE(SUM(size), 0) FROM assets WHERE user_id = users.id)"),

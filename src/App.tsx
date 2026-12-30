@@ -5,7 +5,7 @@ import { newProject } from "./audio/model.ts";
 import { refreshMe, signedIn, useApp } from "./lib/app.ts";
 import { Album, GroupPage, Groups, Home, Missing, Profile, Search, Track } from "./pages/listen.tsx";
 import { here, openCloud, openLocal, openRemix } from "./studio/open.ts";
-import { AuthDialog } from "./ui/auth.tsx";
+import { AuthDialog, EmailLink } from "./ui/auth.tsx";
 import { Avatar, Menu } from "./ui/kit.tsx";
 import { PlayerBar, stopPlayer } from "./ui/player.tsx";
 import "./ui/site.css";
@@ -95,6 +95,8 @@ export function App() {
           <Route path="/tools" component={Tools} />
           <Route path="/support" component={Support} />
           <Route path="/admin" component={Admin} />
+          <Route path="/confirm"><EmailLink kind="confirm" /></Route>
+          <Route path="/reset"><EmailLink kind="reset" /></Route>
           <Route path="/credits"><Credits /></Route>
           {["promise", "terms", "privacy", "copyright", "rules"].map((d) => <Route key={d} path={`/${d}`}><Doc id={d} /></Route>)}
           <Route path="/studio/*?" component={Open} />

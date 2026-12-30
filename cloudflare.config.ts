@@ -20,6 +20,8 @@ export default defineConfig(({ mode }) => ({
       ASSETS: bindings.assets(),
       DB: bindings.d1(mode === "development" ? { id: LOCAL_DB } : { name: "remixloft" }),
       BUCKET: bindings.r2({ name: "remixloft-audio" }),
+      // Password reset links. 3,000 a month come with the paid plan, then $0.35 per 1,000.
+      EMAIL: bindings.sendEmail({ allowedSenderAddresses: ["noreply@remixloft.com"] }),
       AUTH_LIMIT: bindings.rateLimit({ namespace: "7101", simple: { limit: 10, period: 60 } }),
       WRITE_LIMIT: bindings.rateLimit({ namespace: "7102", simple: { limit: 120, period: 60 } }),
 
