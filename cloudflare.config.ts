@@ -13,8 +13,9 @@ export default defineConfig(({ mode }) => ({
     domains: ["remixloft.com"],
     workersDev: true,
     previewUrls: false,
-    assets: { notFoundHandling: "single-page-application", runWorkerFirst: ["/api/*"] },
+    assets: { notFoundHandling: "single-page-application", runWorkerFirst: ["/api/*", "/track/*", "/@*", "/%40*"] },
     env: {
+      ASSETS: bindings.assets(),
       DB: bindings.d1(mode === "development" ? { id: LOCAL_DB } : { name: "remixloft" }),
       BUCKET: bindings.r2({ name: "remixloft-audio" }),
       AUTH_LIMIT: bindings.rateLimit({ namespace: "7101", simple: { limit: 10, period: 60 } }),
