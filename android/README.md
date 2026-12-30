@@ -21,7 +21,7 @@ cd android
 gradle assembleDebug
 ```
 
-Add `-Psite=http://localhost:5173` to point it at a site on your own computer.
+Add `-Psite=http://localhost:5173` to point it at a site on your own computer, after `adb reverse tcp:5173 tcp:5173`.
 
 ### Release it
 

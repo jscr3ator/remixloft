@@ -39,7 +39,7 @@ npm run dev
 
 ### What's in it
 
-* **Studio.** Recording, instruments, drum kits, loops, a piano roll, effects, automation and mastering. Export MP3, WAV, stems or a project file.
+* **Studio.** Recording, instruments, drum kits, loops, a piano roll, effects, automation and mastering. Export MP3, WAV, stems, MIDI or a project file.
 * **Community.** Post songs, remix the ones whose artists allow it, comment, follow, message and start groups.
 * **Nothing locked.** Every feature is free. Each account gets 100 MB of cloud space, and projects kept on your device don't count.
 
