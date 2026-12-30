@@ -65,7 +65,14 @@ export function useCloud(cloudId: string | null) {
     let title = useStudio.getState().project!.meta.title;
     const waiting = new Map<number, Op[]>();
     const project = () => { const p = useStudio.getState().project; return p?.id === local ? p : null; };
-    const saveBase = async () => { await (await db).put("sync", { project: local, entries: [...base] }); };
+    // The song is saved in the same step. Saved later, a reload in between would make the older copy look like a new edit.
+    const saveBase = async () => {
+      const entries = [...base], p = project();
+      const tx = (await db).transaction(["projects", "sync"], "readwrite");
+      void tx.objectStore("sync").put({ project: local, entries });
+      if (p) void tx.objectStore("projects").put(p);
+      await tx.done;
+    };
 
     const flush = async () => {
       const p = project();
@@ -125,17 +132,17 @@ export function useCloud(cloudId: string | null) {
         ready = true;
         applyRemote(applyOps(base, mine));
         useChat.setState({ lines: m.chat });
-        void saveBase();
+        void saveBase().catch(() => {});
         queue();
       } else if (m.t === "ops") {
         const unsent = new Set(diff(base, flatten(p)).map((o) => o[0]));
         base = applyOps(base, m.ops);
         applyRemote(applyOps(flatten(p), m.ops.filter((o) => !unsent.has(o[0]))));
-        void saveBase();
+        void saveBase().catch(() => {});
       } else if (m.t === "ack") {
         base = applyOps(base, waiting.get(m.id) ?? []);
         waiting.delete(m.id);
-        void saveBase();
+        void saveBase().catch(() => {});
         if (!waiting.size && again) { again = false; queue(); }
       } else if (m.t === "peers") useChat.setState({ peers: m.peers });
       else if (m.t === "chat") {

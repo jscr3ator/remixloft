@@ -212,6 +212,7 @@ kbd { font: inherit; font-size: 12.5px; min-width: 24px; text-align: center; pad
   .corner .icon { display: none; }
   .sounds { flex-direction: column; gap: 10px; } .soundlist { flex: 0 0 auto; display: flex; overflow-x: auto; } .soundlist h4 { display: none; } .soundlist button, .soundlist .pickfile { white-space: nowrap; flex: none; }
   .pads { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pads .pad { min-height: 74px; }
   .dockbar { padding: 0 6px; } .dockbar .tabs svg { display: none; }
   .panel { padding: 12px; }
 }
