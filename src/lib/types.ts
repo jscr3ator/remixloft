@@ -1,4 +1,5 @@
 export type Person = { id: string; username: string; display_name: string; avatar_id: string | null };
+export type FollowPerson = Person & { followed: number | boolean };
 export type Post = {
   id: string; title: string; body: string; genre: string; audio_id: string; cover_id: string | null; hue: number; duration: number; peaks: number[];
   bpm: number | null; song_key: string | null; visibility: "public" | "unlisted" | "private"; plays: number; likes: number; comments: number; forks: number;

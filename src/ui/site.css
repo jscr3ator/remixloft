@@ -30,6 +30,7 @@
 .slim > div:hover .pb, .slim .pb:focus-visible { opacity: 1; }
 .bio { overflow-wrap: anywhere; color: var(--soft); }
 .by { color: var(--ink); font-weight: 580; } .by:hover { text-decoration: underline; }
+.linkbtn:hover { text-decoration: underline; }
 .prose { max-width: 65ch; overflow-wrap: anywhere; }
 .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; padding: 24px 20px 120px; font-size: 13.5px; color: var(--mute); }
 .foot a:hover { color: var(--ink); }

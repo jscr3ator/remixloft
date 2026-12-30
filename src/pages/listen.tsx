@@ -1,12 +1,12 @@
 import { MoreHorizontal } from "lucide-react";
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "wouter";
 import type { Project } from "../audio/model.ts";
 import { api } from "../lib/api.ts";
 import { attempt, signedIn, toast, useApp } from "../lib/app.ts";
 import { db } from "../lib/db.ts";
 import { GENRES, ago, clock, count } from "../lib/format.ts";
-import type { Comment, Group, Page, Person, Post } from "../lib/types.ts";
+import type { Comment, FollowPerson, Group, Page, Person, Post } from "../lib/types.ts";
 import { Session } from "../ui/session.tsx";
 import { Avatar, Badge, Art, Empty, Menu, Modal, shape } from "../ui/kit.tsx";
 import { PlayButton, Wave, play, usePlayer } from "../ui/player.tsx";
@@ -20,6 +20,35 @@ export function useLoad<T>(path: string | null) {
   const load = useCallback(() => (path ? api<T>(path).then((d) => { setData(d); setError(""); }, (e: Error) => setError(e.message)) : Promise.resolve()), [path]);
   useEffect(() => { setData(null); void load(); }, [load]);
   return { data, error, load, setData };
+}
+const joinPosts = (posts: Post[], add: Post[]) => [...posts, ...add.filter((x) => !posts.some((y) => y.id === x.id))];
+const pageAt = (path: string, offset: number) => `${path}${path.includes("?") ? "&" : "?"}offset=${offset}`;
+/** A list that comes in pages. Reloading keeps as many as were showing, and answers for an older address are ignored. */
+function usePaged<T extends Page>(path: string | null, all = false) {
+  const [data, setData] = useState<T | null>(null);
+  const [error, setError] = useState("");
+  const shown = useRef(0), turn = useRef(0);
+  const load = useCallback(async () => {
+    const mine = ++turn.current;
+    if (!path) return;
+    try {
+      let d = await api<T>(pageAt(path, 0));
+      while (d.next !== null && (all || d.posts.length < shown.current)) {
+        const p = await api<T>(pageAt(path, d.next));
+        d = { ...d, posts: joinPosts(d.posts, p.posts), next: p.next };
+      }
+      if (mine === turn.current) { setData(d); setError(""); }
+    } catch (e) { if (mine === turn.current) setError((e as Error).message); }
+  }, [path, all]);
+  const loadMore = () => void attempt(async () => {
+    const mine = turn.current;
+    if (!path || !data || data.next === null) return;
+    const p = await api<T>(pageAt(path, data.next));
+    if (mine === turn.current) setData((old) => old && { ...old, posts: joinPosts(old.posts, p.posts), next: p.next });
+  });
+  useEffect(() => { shown.current = data?.posts.length ?? 0; }, [data]);
+  useEffect(() => { setData(null); shown.current = 0; void load(); }, [load]);
+  return { data, error, load, more: data && data.next !== null ? loadMore : undefined };
 }
 export const Missing = ({ text }: { text: string }) => <main className="page"><Empty title={text || "Loading…"}>{text && <Link className="btn" href="/">Go home</Link>}</Empty></main>;
 
@@ -74,7 +103,7 @@ const Hero = () => (
 export function Search() {
   const [params, setParams] = useSearchParams();
   const q = params.get("q") ?? "";
-  const { data, error, load } = useLoad<Page & { users: Person[]; groups: Group[] }>(q ? `/search?q=${encodeURIComponent(q)}` : null);
+  const { data, error, load, more } = usePaged<Page & { users: Person[]; groups: Group[] }>(q ? `/search?q=${encodeURIComponent(q)}` : null);
   return (
     <main className="page wide">
       <form role="search" onSubmit={(e) => { e.preventDefault(); setParams({ q: String(new FormData(e.currentTarget).get("q")) }); }} className="row here" style={{ marginBottom: 20 }}>
@@ -84,7 +113,7 @@ export function Search() {
       {data && <div className="stack" style={{ gap: 26 }}>
         {!!data.users.length && <section className="stack"><h2>People</h2><div className="cards">{data.users.map((u) => <PersonRow key={u.id} p={u} />)}</div></section>}
         {!!data.groups.length && <section className="stack"><h2>Groups</h2><div className="cards">{data.groups.map((g) => <GroupCard key={g.slug} g={g} />)}</div></section>}
-        <section className="stack"><h2>Tracks</h2><Posts posts={data.posts} onGone={load} empty={<p className="mute">No tracks match “{q}”.</p>} /></section>
+        <section className="stack"><h2>Tracks</h2><Posts posts={data.posts} onGone={load} more={more} empty={<p className="mute">No tracks match “{q}”.</p>} /></section>
       </div>}
     </main>
   );
@@ -117,7 +146,7 @@ export function Track({ id }: { id: string }) {
           <p className="mute"><Facts post={p} /></p><p className="mute">{ago(p.created_at)} · {count(p.plays, "play")}</p></div>
           <RemixOf post={p} />
           <div className="row listen"><PlayButton post={p} size={60} /><div className="grow"><Wave post={p} height={96} marks={comments.filter((c) => c.at_sec !== null).map((c) => ({ at: c.at_sec!, label: `${c.display_name}: ${c.body}` }))} /><div className="row small mute mono"><span className="grow">{clock(now)}</span>{clock(p.duration)}</div></div></div>
-          <Actions post={p} onGone={() => go("/")} />
+          <Actions post={p} onGone={() => go("/")} onSaved={load} />
         </div>
       </section>
       <div className="cols two"><div className="stack gap">
@@ -144,7 +173,66 @@ export function Track({ id }: { id: string }) {
   );
 }
 
-type ProfileData = Page & { user: Person & { bio: string; tip_url: string; followers: number; following: number; followed: number; blocked: number }; albums: { id: string; title: string; tracks: number }[]; groups: Group[] };
+type ProfileData = Page & { user: Person & { bio: string; tip_url: string; followers: number; following: number; followed: number; blocked: number; plays: number }; albums: { id: string; title: string; tracks: number }[]; groups: Group[] };
+
+function FollowList({ username, kind, close, onChanged }: { username: string; kind: "followers" | "following"; close: () => void; onChanged: () => Promise<void> }) {
+  const me = useApp((s) => s.me);
+  const [people, setPeople] = useState<FollowPerson[] | null>(null);
+  const [next, setNext] = useState<number | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState("");
+  const loaded = useRef(0);
+  const path = `/users/${encodeURIComponent(username)}/${kind}`;
+  const load = useCallback(async () => {
+    try {
+      let r = await api<{ people: FollowPerson[]; next: number | null }>(`${path}?offset=0`);
+      let list = r.people;
+      while (r.next !== null && list.length < loaded.current) {
+        r = await api<{ people: FollowPerson[]; next: number | null }>(`${path}?offset=${r.next}`);
+        list = [...list, ...r.people.filter((x) => !list.some((y) => y.id === x.id))];
+      }
+      loaded.current = list.length;
+      setPeople(list); setNext(r.next); setError("");
+    } catch (e) { setError((e as Error).message); }
+  }, [path]);
+  useEffect(() => { loaded.current = 0; setPeople(null); setNext(null); setError(""); void load(); }, [load]);
+  const more = async () => {
+    if (next === null) return;
+    try {
+      const r = await api<{ people: FollowPerson[]; next: number | null }>(`${path}?offset=${next}`);
+      setPeople((old) => {
+        if (!old) return r.people;
+        const list = [...old, ...r.people.filter((x) => !old.some((y) => y.id === x.id))];
+        loaded.current = list.length;
+        return list;
+      });
+      setNext(r.next); setError("");
+    } catch (e) { setError((e as Error).message); }
+  };
+  const toggle = (p: FollowPerson) => {
+    if (!signedIn()) return;
+    setBusy(p.id);
+    void attempt(async () => { await api(`/users/${encodeURIComponent(p.username)}/follow`, { method: "POST" }); await load(); await onChanged(); }).finally(() => setBusy(""));
+  };
+  return <Modal title={kind === "followers" ? "Followers" : "Following"} onClose={close}>
+    {people === null ? <p className="mute">{error || "Loading…"}</p> : people.length === 0 ? <Empty title={kind === "followers" ? "No followers yet" : "Not following anyone yet"} /> : <>
+      <div className="cards">{people.map((p) => <PersonRow key={p.id} p={p} onOpen={close}>
+        {me?.id !== p.id && <button className={`btn sm${p.followed ? "" : " solid"}`} disabled={!!busy} aria-label={`${p.followed ? "Unfollow" : "Follow"} ${p.display_name}`} onClick={() => toggle(p)}>{p.followed ? "Following" : "Follow"}</button>}
+      </PersonRow>)}</div>
+      {next !== null && <button className="btn" onClick={() => void more()}>Show more</button>}
+    </>}
+    {error && people && <p className="small mute">{error}</p>}
+  </Modal>;
+}
+
+function AlbumDialog({ username, close, go }: { username: string; close: () => void; go: (to: string) => void }) {
+  const { data } = usePaged<ProfileData>(`/users/${encodeURIComponent(username)}`, true);
+  const posts = data?.posts ?? [];
+  return <Modal title="New album" onClose={close}><form className="stack" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); void attempt(async () => { const picked = f.getAll("p"); if (!picked.length) throw new Error("Pick at least one track."); const r = await api<{ id: string }>("/albums", { json: { title: f.get("title"), about: f.get("about"), posts: picked } }); go(`/album/${r.id}`); }); }}>
+    <label className="field">Title<input name="title" type="text" required maxLength={100} /></label><label className="field">About<textarea name="about" maxLength={1000} /></label>
+    {data === null ? <p className="mute">Loading…</p> : posts.length ? posts.map((p) => <label key={p.id} className="check"><input type="checkbox" name="p" value={p.id} />{p.title}</label>) : <p className="mute">Post a track first.</p>}
+    <button className="btn solid" disabled={!posts.length}>Create album</button></form></Modal>;
+}
 /** Your songs laid end to end like clips on a timeline, each as wide as it is long. */
 function Banner({ posts }: { posts: Post[] }) {
   const from = posts.filter((p) => p.peaks.length).slice(0, 6), tints = useTints(from), all = from.reduce((n, p) => n + p.duration, 0) || 1;
@@ -153,10 +241,10 @@ function Banner({ posts }: { posts: Post[] }) {
 }
 
 export function Profile({ username }: { username: string }) {
-  const { data, error, load } = useLoad<ProfileData>(`/users/${encodeURIComponent(username)}`);
+  const { data, error, load, more } = usePaged<ProfileData>(`/users/${encodeURIComponent(username)}`);
   const me = useApp((s) => s.me);
   const [, go] = useLocation();
-  const [dialog, setDialog] = useState<"report" | "album" | null>(null);
+  const [dialog, setDialog] = useState<"report" | "album" | "followers" | "following" | null>(null);
   if (!data) return <Missing text={error} />;
   const u = data.user, mine = me?.id === u.id;
   const act = (what: string) => signedIn() && void attempt(async () => { await api(`/users/${u.username}/${what}`, { method: "POST" }); await load(); });
@@ -165,7 +253,7 @@ export function Profile({ username }: { username: string }) {
       <section className="who">
         <Banner posts={data.posts} />
         <div className="id"><Avatar user={u} size={124} />
-          <div className="grow"><h1>{u.display_name}</h1><p className="mute">@{u.username} · {count(u.followers, "follower")} · {u.following.toLocaleString()} following · {count(data.posts.reduce((n, p) => n + p.plays, 0), "play")}</p></div>
+          <div className="grow"><h1>{u.display_name}</h1><p className="mute">@{u.username} · <button className="linkbtn" onClick={() => setDialog("followers")}>{count(u.followers, "follower")}</button> · <button className="linkbtn" onClick={() => setDialog("following")}>{u.following.toLocaleString()} following</button> · {count(u.plays, "play")}</p></div>
           <div className="row wrap">
             {mine ? <><Link className="btn" href="/settings">Edit profile</Link><button className="btn" onClick={() => setDialog("album")}>New album</button></> : <>
               <button className={`btn ${u.followed ? "" : "solid"}`} onClick={() => act("follow")}>{u.followed ? "Following" : "Follow"}</button>
@@ -176,21 +264,20 @@ export function Profile({ username }: { username: string }) {
       </section>
       <div className="stack" style={{ gap: 34 }}>
         {u.bio && <p className="bio prose" style={{ whiteSpace: "pre-wrap" }}>{u.bio}</p>}
-        <Posts posts={data.posts} onGone={load} empty={<Empty title="No tracks yet">{mine && <Link className="btn solid" href="/studio/new">Make one</Link>}</Empty>} />
+        <Posts posts={data.posts} onGone={load} more={more} empty={<Empty title="No tracks yet">{mine && <Link className="btn solid" href="/studio/new">Make one</Link>}</Empty>} />
         {!!data.albums.length && <section className="stack"><h2>Albums</h2><div className="cards">{data.albums.map((a, i) => <Link key={a.id} href={`/album/${a.id}`} className="row person"><Badge text={a.title} color={i} size={44} square /><span className="grow"><strong className="cut" style={{ display: "block" }}>{a.title}</strong><span className="small mute">{count(a.tracks, "track")}</span></span></Link>)}</div></section>}
         {!!data.groups.length && <section className="stack"><h2>Groups</h2><div className="row wrap">{data.groups.map((g) => <Link key={g.slug} className="btn sm" href={`/groups/${g.slug}`}>{g.name}</Link>)}</div></section>}
       </div>
       {dialog === "report" && <ReportDialog kind="user" id={u.id} close={() => setDialog(null)} />}
-      {dialog === "album" && <Modal title="New album" onClose={() => setDialog(null)}><form className="stack" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); void attempt(async () => { const posts = f.getAll("p"); if (!posts.length) throw new Error("Pick at least one track."); const r = await api<{ id: string }>("/albums", { json: { title: f.get("title"), about: f.get("about"), posts } }); go(`/album/${r.id}`); }); }}>
-        <label className="field">Title<input name="title" type="text" required maxLength={100} /></label><label className="field">About<textarea name="about" maxLength={1000} /></label>
-        {data.posts.length ? data.posts.map((p) => <label key={p.id} className="check"><input type="checkbox" name="p" value={p.id} />{p.title}</label>) : <p className="mute">Post a track first.</p>}
-        <button className="btn solid" disabled={!data.posts.length}>Create album</button></form></Modal>}
+      {dialog === "followers" && <FollowList username={u.username} kind="followers" close={() => setDialog(null)} onChanged={load} />}
+      {dialog === "following" && <FollowList username={u.username} kind="following" close={() => setDialog(null)} onChanged={load} />}
+      {dialog === "album" && <AlbumDialog username={u.username} close={() => setDialog(null)} go={go} />}
     </main>
   );
 }
 
 export function Album({ id }: { id: string }) {
-  const { data, error, load } = useLoad<Page & { album: { id: string; title: string; about: string; user_id: string; username: string; display_name: string } }>(`/albums/${id}`);
+  const { data, error, load } = usePaged<Page & { album: { id: string; title: string; about: string; user_id: string; username: string; display_name: string } }>(`/albums/${id}`, true);
   const me = useApp((s) => s.me);
   const [, go] = useLocation();
   if (!data) return <Missing text={error} />;
@@ -213,7 +300,7 @@ export function Groups() {
       <label className="field">About<textarea name="about" maxLength={500} /></label><button className="btn solid">Create</button></form></Modal>}</main>;
 }
 export function GroupPage({ slug }: { slug: string }) {
-  const { data, error, load } = useLoad<Page & { group: Group; members: Person[] }>(`/groups/${encodeURIComponent(slug)}`);
+  const { data, error, load, more } = usePaged<Page & { group: Group; members: Person[] }>(`/groups/${encodeURIComponent(slug)}`);
   const me = useApp((s) => s.me);
   const [, go] = useLocation();
   if (!data) return <Missing text={error} />;
@@ -221,7 +308,7 @@ export function GroupPage({ slug }: { slug: string }) {
   const leave = (id: string, end = false) => void attempt(async () => { await api(`/groups/${slug}/members/${id}`, { method: "DELETE" }); end ? go("/groups") : await load(); });
   return <main className="page wide"><header className="stack" style={{ marginBottom: 24 }}><h1>{g.name}</h1><p className="mute">{g.kind === "band" ? "Band" : "Community"} · {count(members.length, "member")}</p>{g.about && <p className="prose">{g.about}</p>}
     <div className="row">{owner ? <button className="btn" onClick={() => confirm(`Delete ${g.name}? Tracks stay on their owners' profiles.`) && leave(me!.id, true)}>Delete group</button> : g.joined ? <button className="btn" onClick={() => leave(me!.id)}>Leave</button> : g.kind === "community" && <button className="btn solid" onClick={() => signedIn() && void attempt(async () => { await api(`/groups/${slug}/members`, { json: {} }); await load(); })}>Join</button>}</div></header>
-    <Posts posts={data.posts} onGone={load} empty={<Empty title="No tracks here yet">{g.joined && <Link className="btn" href="/library">Post a track</Link>}</Empty>} />
+    <Posts posts={data.posts} onGone={load} more={more} empty={<Empty title="No tracks here yet">{g.joined && <Link className="btn" href="/library">Post a track</Link>}</Empty>} />
     <section className="stack" style={{ marginTop: 30 }}><h2>Members</h2>
       {owner && <form className="row" onSubmit={(e) => { e.preventDefault(); const f = e.currentTarget; void attempt(async () => { const result = await api<{ status: string }>(`/groups/${slug}/members`, { json: { username: new FormData(f).get("u") } }); f.reset(); await load(); toast(result.status === "member" ? "Already a member" : "Added."); }); }}><input name="u" type="text" aria-label="Username" placeholder="Add someone by username" required /><button className="btn solid">Add</button></form>}
       <div className="cards">{members.map((m) => <PersonRow key={m.id} p={m}>{owner && m.id !== me!.id && <button className="btn sm" onClick={() => leave(m.id)}>Remove</button>}</PersonRow>)}</div></section></main>;
