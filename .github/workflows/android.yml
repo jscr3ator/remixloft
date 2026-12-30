@@ -40,7 +40,10 @@ jobs:
 
       - name: Build
         working-directory: android
-        run: gradle --console=plain assembleRelease
+        # gradle.properties keeps memory low for small computers. This one has plenty.
+        run: >
+          gradle --console=plain assembleRelease
+          "-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC"
 
       - name: Remove the signing key
         if: always()
