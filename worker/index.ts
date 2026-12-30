@@ -6,6 +6,7 @@ import { nightly, storageRoutes } from "./storage.ts";
 import { projectRoutes } from "./projects.ts";
 import { postRoutes } from "./posts.ts";
 import { adminRoutes, socialRoutes } from "./social.ts";
+import { preview } from "./preview.ts";
 
 export { ProjectRoom, UserHub } from "./rooms.ts";
 
@@ -25,6 +26,9 @@ app.onError((err, c) => {
 });
 
 export default {
-  fetch: app.fetch,
+  fetch: (request, env, ctx) => {
+    const path = new URL(request.url).pathname;
+    return path === "/api" || path.startsWith("/api/") ? app.fetch(request, env, ctx) : preview(request, env);
+  },
   scheduled: (_event, env) => nightly(env),
 } satisfies ExportedHandler<Env>;
