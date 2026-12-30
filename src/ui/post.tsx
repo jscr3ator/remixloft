@@ -1,19 +1,22 @@
 import { Heart, MessageCircle, MoreHorizontal, Share2, Shuffle } from "lucide-react";
 import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
+import { uploadBlob } from "../audio/files.ts";
 import { api } from "../lib/api.ts";
 import { attempt, signedIn, toast, useApp } from "../lib/app.ts";
-import { ago, clock } from "../lib/format.ts";
+import { GENRES, ago, clock } from "../lib/format.ts";
+import { shrinkImage } from "../lib/image.ts";
 import type { Page, Post } from "../lib/types.ts";
 import { Avatar, Art, Empty, Menu, Modal } from "./kit.tsx";
 import { PlayButton, Wave, stopPlayer, usePlayer } from "./player.tsx";
 import { useTint } from "./tint.ts";
 
-export function Actions({ post, onGone }: { post: Post; onGone?: () => void }) {
+export function Actions({ post, onGone, onSaved }: { post: Post; onGone?: () => void; onSaved?: () => void }) {
   const me = useApp((s) => s.me);
   const [, go] = useLocation();
   const [like, setLike] = useState({ on: !!post.liked, n: post.likes });
   const [report, setReport] = useState(false);
+  const [edit, setEdit] = useState(false);
   useEffect(() => setLike({ on: !!post.liked, n: post.likes }), [post]);
   const toggle = () => {
     if (!signedIn()) return;
@@ -34,12 +37,39 @@ export function Actions({ post, onGone }: { post: Post; onGone?: () => void }) {
         {!!post.forkable && <button className="tight" onClick={() => signedIn() && go(`/studio/remix/${post.id}`)}>Remix</button>}
         <button className="tight" onClick={() => void share()}>Share</button>
         <Link href={`/@${post.username}`}>Go to {post.display_name}</Link>
+        {me?.id === post.user_id && <button onClick={() => setEdit(true)}>Edit</button>}
         {me?.id !== post.user_id && <button onClick={() => signedIn() && setReport(true)}>Report</button>}
         {(me?.id === post.user_id || me?.admin) && <button className="bad" onClick={() => { if (confirm(`Delete "${post.title}"? This can't be undone.`)) void attempt(async () => { await api(`/posts/${post.id}`, { method: "DELETE" }); if (usePlayer.getState().post?.id === post.id) stopPlayer(); toast("Deleted."); onGone?.(); }); }}>Delete track</button>}
       </Menu>
       {report && <ReportDialog kind="post" id={post.id} close={() => setReport(false)} />}
+      {edit && <EditDialog post={post} close={() => setEdit(false)} onSaved={onSaved} />}
     </div>
   );
+}
+
+function EditDialog({ post, close, onSaved }: { post: Post; close: () => void; onSaved?: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setBusy(true);
+    void attempt(async () => {
+      const img = f.get("cover") as File;
+      const cover_id = img?.size ? await uploadBlob(await shrinkImage(img, 800)) : undefined;
+      await api(`/posts/${post.id}`, { method: "PATCH", json: { title: f.get("title"), body: f.get("body"), genre: f.get("genre"), cover_id, visibility: f.get("visibility") } });
+      toast("Saved.");
+      close();
+      onSaved?.();
+    }).finally(() => setBusy(false));
+  };
+  return <Modal title="Edit track" onClose={close}><form className="stack" onSubmit={submit}>
+    <label className="field">Title<input name="title" type="text" required maxLength={100} defaultValue={post.title} /></label>
+    <label className="field">Description or lyrics<textarea name="body" maxLength={4000} defaultValue={post.body} /></label>
+    <label className="field">Genre<select name="genre" defaultValue={post.genre}><option value="">None</option>{post.genre && !GENRES.includes(post.genre) && <option>{post.genre}</option>}{GENRES.map((g) => <option key={g}>{g}</option>)}</select></label>
+    <label className="field">Who can hear it<select name="visibility" defaultValue={post.visibility}><option value="public">Everyone</option><option value="unlisted">Anyone with the link</option><option value="private">Only me</option></select></label>
+    <label className="field">Cover image<input name="cover" type="file" accept="image/*" /></label>
+    <button className="btn solid" disabled={busy}>{busy ? "Saving…" : "Save"}</button>
+  </form></Modal>;
 }
 
 export function ReportDialog({ kind, id, close }: { kind: "post" | "user" | "comment"; id: string; close: () => void }) {
@@ -65,7 +95,7 @@ function PostRow({ post, queue, onGone }: { post: Post; queue: Post[]; onGone: (
       <Wave post={post} queue={queue} height={34} />
       <p className="when small mono">{clock(post.duration)}{!!post.bpm && <span className="mute">{Math.round(post.bpm)} BPM</span>}</p>
       <p className="kind small"><span className="cut">{post.genre}</span><span className="mute">{post.song_key}</span></p>
-      <Actions post={post} onGone={onGone} />
+      <Actions post={post} onGone={onGone} onSaved={onGone} />
     </article>
   );
 }
@@ -98,6 +128,6 @@ export function Posts({ posts, empty, onGone, more }: { posts: Post[]; empty?: R
   if (!posts.length) return <>{empty}</>;
   return <div className="feed">{posts.map((p) => <PostRow key={p.id} post={p} queue={posts} onGone={onGone} />)}{more && <button className="btn more" onClick={more}>Show more</button>}</div>;
 }
-export const PersonRow = ({ p, children }: { p: { username: string; display_name: string; avatar_id: string | null }; children?: ReactNode }) => (
-  <div className="row person"><Link href={`/@${p.username}`} className="row grow"><Avatar user={p} size={44} /><span className="grow"><strong className="cut" style={{ display: "block" }}>{p.display_name}</strong><span className="small mute">{p.username}</span></span></Link>{children}</div>
+export const PersonRow = ({ p, children, onOpen }: { p: { username: string; display_name: string; avatar_id: string | null }; children?: ReactNode; onOpen?: () => void }) => (
+  <div className="row person"><Link href={`/@${p.username}`} className="row grow" onClick={onOpen}><Avatar user={p} size={44} /><span className="grow"><strong className="cut" style={{ display: "block" }}>{p.display_name}</strong><span className="small mute">{p.username}</span></span></Link>{children}</div>
 );

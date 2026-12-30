@@ -1,12 +1,31 @@
 import { Hono } from "hono";
 import { exports } from "cloudflare:workers";
 import { z } from "zod";
-import { type App, body, fail, isAdmin, isBlocked, need, newId, notify, now, push } from "./lib.ts";
+import { type App, type Ctx, body, fail, isAdmin, isBlocked, need, newId, notify, now, push } from "./lib.ts";
 import { deletePost, listPosts } from "./posts.ts";
 
 const findUser = (env: Env, username: string) =>
   env.DB.prepare("SELECT id, username, display_name, bio, tip_url, avatar_id, created_at FROM users WHERE username = ? AND banned = 0")
     .bind(username).first<{ id: string; username: string }>();
+
+async function followList(c: Ctx, username: string, dir: "followers" | "following") {
+  const me = c.get("user")?.id ?? "";
+  const user = await findUser(c.env, username);
+  if (!user) return fail(404, "No one with that username.");
+  if (await isBlocked(c.env, me, user.id)) return c.json({ people: [], next: null });
+  const offset = Math.min(Math.max(0, Number(c.req.query("offset")) || 0), 3000);
+  const join = dir === "followers" ? "f.follower_id" : "f.user_id";
+  const match = dir === "followers" ? "f.user_id = ?2" : "f.follower_id = ?2";
+  const { results } = await c.env.DB.prepare(
+    `SELECT u.id, u.username, u.display_name, u.avatar_id,
+       EXISTS (SELECT 1 FROM follows f2 WHERE f2.user_id = u.id AND f2.follower_id = ?1) AS followed
+     FROM follows f JOIN users u ON u.id = ${join}
+     WHERE ${match} AND u.banned = 0
+       AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.user_id = ?1 AND b.blocked_id = u.id) OR (b.user_id = u.id AND b.blocked_id = ?1))
+     ORDER BY f.created_at DESC, u.id DESC LIMIT 31 OFFSET ?3`,
+  ).bind(me, user.id, offset).all();
+  return c.json({ people: results.slice(0, 30), next: results.length > 30 && offset < 3000 ? offset + 30 : null });
+}
 
 export const socialRoutes = new Hono<App>()
   .get("/live", async (c) => {
@@ -32,10 +51,15 @@ export const socialRoutes = new Hono<App>()
     const me = c.get("user")?.id ?? "";
     const user = await findUser(c.env, c.req.param("username"));
     if (!user) return fail(404, "No one with that username.");
+    const unblocked = "NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.user_id = ?2 AND b.blocked_id = u.id) OR (b.user_id = u.id AND b.blocked_id = ?2))";
     const [stats, posts, albums, groups] = await Promise.all([
       c.env.DB.prepare(
-        `SELECT (SELECT COUNT(*) FROM follows WHERE user_id = ?1) AS followers, (SELECT COUNT(*) FROM follows WHERE follower_id = ?1) AS following,
-          EXISTS (SELECT 1 FROM follows WHERE user_id = ?1 AND follower_id = ?2) AS followed, EXISTS (SELECT 1 FROM blocks WHERE user_id = ?2 AND blocked_id = ?1) AS blocked`,
+        `SELECT
+          (SELECT COUNT(*) FROM follows f JOIN users u ON u.id = f.follower_id WHERE f.user_id = ?1 AND u.banned = 0 AND ${unblocked}) AS followers,
+          (SELECT COUNT(*) FROM follows f JOIN users u ON u.id = f.user_id WHERE f.follower_id = ?1 AND u.banned = 0 AND ${unblocked}) AS following,
+          EXISTS (SELECT 1 FROM follows WHERE user_id = ?1 AND follower_id = ?2) AS followed,
+          EXISTS (SELECT 1 FROM blocks WHERE user_id = ?2 AND blocked_id = ?1) AS blocked,
+          (SELECT COALESCE(SUM(plays), 0) FROM posts WHERE user_id = ?1 AND removed = 0 AND (visibility = 'public' OR ?2 = ?1)) AS plays`,
       ).bind(user.id, me).first(),
       listPosts(c, "p.user_id = ?2", [user.id], "p.created_at DESC", me !== user.id),
       c.env.DB.prepare("SELECT id, title, about, (SELECT COUNT(*) FROM album_posts WHERE album_id = albums.id) AS tracks FROM albums WHERE user_id = ? ORDER BY created_at DESC").bind(user.id).all(),
@@ -43,6 +67,8 @@ export const socialRoutes = new Hono<App>()
     ]);
     return c.json({ user: { ...user, ...stats }, ...posts, albums: albums.results, groups: groups.results });
   })
+  .get("/users/:username/followers", (c) => followList(c, c.req.param("username"), "followers"))
+  .get("/users/:username/following", (c) => followList(c, c.req.param("username"), "following"))
   .post("/users/:username/follow", async (c) => {
     const me = need(c);
     const u = await findUser(c.env, c.req.param("username"));
@@ -129,9 +155,9 @@ export const socialRoutes = new Hono<App>()
   })
   .get("/albums/:id", async (c) => {
     const album = await c.env.DB.prepare("SELECT a.id, a.title, a.about, a.created_at, u.id AS user_id, u.username, u.display_name FROM albums a JOIN users u ON u.id = a.user_id WHERE a.id = ?")
-      .bind(c.req.param("id")).first();
+      .bind(c.req.param("id")).first<{ user_id: string }>();
     if (!album) return fail(404, "Album not found.");
-    const list = await listPosts(c, "p.id IN (SELECT post_id FROM album_posts WHERE album_id = ?2)", [c.req.param("id")], "(SELECT position FROM album_posts WHERE album_id = ?2 AND post_id = p.id)");
+    const list = await listPosts(c, "p.id IN (SELECT post_id FROM album_posts WHERE album_id = ?2)", [c.req.param("id")], "(SELECT position FROM album_posts WHERE album_id = ?2 AND post_id = p.id)", c.get("user")?.id !== album.user_id);
     return c.json({ album, ...list });
   })
   .delete("/albums/:id", async (c) => {

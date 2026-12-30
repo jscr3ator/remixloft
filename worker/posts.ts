@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import { type App, type Ctx, type User, body, fail, isAdmin, like, need, newId, notify, now } from "./lib.ts";
-import { addRefs, dropRefs } from "./storage.ts";
+import { addRefs, collect, dropRefs } from "./storage.ts";
 import { opsSchema } from "../shared/sync.ts";
 
 const COLUMNS = `p.id, p.title, p.body, p.genre, p.audio_id, p.cover_id, p.hue, p.duration, p.peaks, p.bpm, p.song_key, p.visibility,
@@ -29,7 +29,7 @@ export async function listPosts(c: Ctx, where: string, args: unknown[], order = 
     `SELECT ${COLUMNS} ${FROM} WHERE p.removed = 0 AND ${publicOnly ? "p.visibility = 'public'" : "1"} AND ${NOT_BLOCKED} AND (${where})
      ORDER BY ${order} LIMIT ${PAGE + 1} OFFSET ?${n + 1}`,
   ).bind(c.get("user")?.id ?? "", ...args, offset).all<Row>();
-  return { posts: results.slice(0, PAGE).map(shape), next: results.length > PAGE ? offset + PAGE : null };
+  return { posts: results.slice(0, PAGE).map(shape), next: results.length > PAGE && offset < 2000 ? offset + PAGE : null };
 }
 
 async function visible(c: Ctx) {
@@ -119,14 +119,50 @@ export const postRoutes = new Hono<App>()
     const mine = c.get("user")?.id ?? "";
     const [comments, remixes, artist, theirs, near] = await Promise.all([
       c.env.DB.prepare(
-        "SELECT c.id, c.body, c.at_sec, c.created_at, u.id AS user_id, u.username, u.display_name, u.avatar_id FROM comments c JOIN users u ON u.id = c.user_id WHERE c.post_id = ? ORDER BY c.created_at LIMIT 300",
-      ).bind(c.req.param("id")).all(),
+        `SELECT c.id, c.body, c.at_sec, c.created_at, u.id AS user_id, u.username, u.display_name, u.avatar_id
+         FROM comments c JOIN users u ON u.id = c.user_id
+         WHERE c.post_id = ?2 AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.user_id = ?1 AND b.blocked_id = c.user_id) OR (b.user_id = c.user_id AND b.blocked_id = ?1))
+         ORDER BY c.created_at LIMIT 300`,
+      ).bind(mine, c.req.param("id")).all(),
       listPosts(c, "p.parent_id = ?2", [c.req.param("id")]),
       c.env.DB.prepare("SELECT bio, (SELECT COUNT(*) FROM follows WHERE user_id = ?1) AS followers, EXISTS (SELECT 1 FROM follows WHERE user_id = ?1 AND follower_id = ?2) AS followed FROM users WHERE id = ?1").bind(p.user_id, mine).first(),
       listPosts(c, "p.user_id = ?2 AND p.id != ?3", [p.user_id, c.req.param("id")]),
       listPosts(c, "p.genre = ?2 AND p.genre != '' AND p.user_id != ?3", [p.genre, p.user_id]),
     ]);
     return c.json({ post: shape(p), comments: comments.results, remixes: remixes.posts, artist, theirs: theirs.posts.slice(0, 5), near: near.posts.slice(0, 5) });
+  })
+  .patch("/posts/:id", async (c) => {
+    const u = need(c);
+    const id = c.req.param("id");
+    const p = await c.env.DB.prepare("SELECT user_id, audio_id, cover_id, title, body, genre, visibility FROM posts WHERE id = ? AND removed = 0")
+      .bind(id).first<{ user_id: string; audio_id: string; cover_id: string | null; title: string; body: string; genre: string; visibility: string }>();
+    if (!p || p.user_id !== u.id) return fail(404, "Track not found.");
+    const b = await body(c, z.object({
+      title: z.string().trim().min(1).max(100).optional(),
+      body: z.string().trim().max(4000).optional(),
+      genre: z.string().trim().max(30).optional(),
+      cover_id: z.string().max(40).nullish(),
+      visibility: z.enum(["public", "unlisted", "private"]).optional(),
+    }));
+    const swap = b.cover_id !== undefined && b.cover_id !== p.cover_id, cover = swap ? b.cover_id! : p.cover_id;
+    if (swap && cover) await addRefs(c, [cover], "post", id);
+    // Lets go of a file only if the song isn't using it, whichever of two edits at once came last.
+    const unref = (asset: string | null) => c.env.DB.prepare("DELETE FROM asset_refs WHERE asset_id = ?1 AND kind = 'post' AND ref_id = ?2 AND NOT EXISTS (SELECT 1 FROM posts WHERE id = ?2 AND (audio_id = ?1 OR cover_id = ?1))").bind(asset, id);
+    const tidy = (asset: string | null) => (asset ? collect(c.env, [asset]).catch((e) => console.error(e)) : undefined);
+    let saved = false;
+    try {
+      const [r] = await c.env.DB.batch([
+        c.env.DB.prepare("UPDATE posts SET title = ?1, body = ?2, genre = ?3, visibility = ?4, cover_id = CASE WHEN ?5 THEN ?6 ELSE cover_id END WHERE id = ?7 AND (NOT ?5 OR cover_id IS ?8)")
+          .bind(b.title ?? p.title, b.body ?? p.body, b.genre ?? p.genre, b.visibility ?? p.visibility, swap ? 1 : 0, cover, id, p.cover_id),
+        ...(swap ? [unref(p.cover_id)] : []),
+      ]);
+      saved = !!r.meta.changes;
+    } finally {
+      if (swap && !saved && cover) { await unref(cover).run(); await tidy(cover); }
+    }
+    if (!saved) fail(409, "This track was just changed somewhere else. Try again.");
+    if (swap) await tidy(p.cover_id);
+    return c.json({ ok: true });
   })
   .delete("/posts/:id", async (c) => {
     const u = need(c);
