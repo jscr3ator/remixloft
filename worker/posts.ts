@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { type App, type Ctx, type User, body, clean, fail, isAdmin, like, need, newId, notify, now } from "./lib.ts";
 import { addRefs, collect, dropRefs } from "./storage.ts";
+import { type Candidate, type Taste, genreKey, rank } from "../shared/rank.ts";
 import { opsSchema } from "../shared/sync.ts";
 
 const COLUMNS = `p.id, p.title, p.body, p.genre, p.audio_id, p.cover_id, p.hue, p.duration, p.peaks, p.bpm, p.song_key, p.visibility,
@@ -32,6 +33,34 @@ export async function listPosts(c: Ctx, where: string, args: unknown[], order = 
   return { posts: results.slice(0, PAGE).map(shape), next: results.length > PAGE && offset < 2000 ? offset + PAGE : null };
 }
 
+/** Songs picked for one listener, from what they've liked, commented on, remixed, posted, followed and joined. Nothing extra is recorded about them. */
+async function forYou(c: Ctx, me: string) {
+  const offset = Math.min(Math.max(0, Number(c.req.query("offset")) || 0), 700);
+  const db = c.env.DB, pick = `p.id, p.user_id, p.genre, p.group_id, p.created_at, p.plays, p.likes, p.comments, p.forks,
+    EXISTS (SELECT 1 FROM likes l WHERE l.post_id = p.id AND l.user_id = ?1) AS liked,
+    (SELECT COUNT(*) FROM likes l JOIN follows f ON f.user_id = l.user_id AND f.follower_id = ?1 WHERE l.post_id = p.id) AS friends`;
+  const open = `p.removed = 0 AND p.visibility = 'public' AND ${NOT_BLOCKED}`;
+  const [acts, follows, groups, recent, shared] = await db.batch<Record<string, unknown>>([
+    db.prepare(`SELECT genre, user_id, w FROM (SELECT p.genre, p.user_id, 3 AS w FROM likes l JOIN posts p ON p.id = l.post_id WHERE l.user_id = ?1 ORDER BY l.created_at DESC LIMIT 150)
+      UNION ALL SELECT genre, user_id, 2 FROM (SELECT DISTINCT p.id, p.genre, p.user_id FROM comments c JOIN posts p ON p.id = c.post_id WHERE c.user_id = ?1 LIMIT 80)
+      UNION ALL SELECT genre, user_id, 4 FROM (SELECT p.genre, p.user_id FROM posts m JOIN posts p ON p.id = m.parent_id WHERE m.user_id = ?1 LIMIT 50)
+      UNION ALL SELECT genre, user_id, 2 FROM (SELECT genre, user_id FROM posts WHERE user_id = ?1 ORDER BY created_at DESC LIMIT 30)`).bind(me),
+    db.prepare("SELECT user_id FROM follows WHERE follower_id = ?1 LIMIT 1000").bind(me),
+    db.prepare("SELECT group_id FROM group_members WHERE user_id = ?1 LIMIT 200").bind(me),
+    db.prepare(`SELECT ${pick} FROM posts p WHERE ${open} ORDER BY p.created_at DESC LIMIT 600`).bind(me),
+    db.prepare(`SELECT ${pick} FROM posts p WHERE ${open} AND p.id IN (SELECT l.post_id FROM follows f JOIN likes l ON l.user_id = f.user_id WHERE f.follower_id = ?1 ORDER BY l.created_at DESC LIMIT 100)`).bind(me),
+  ]);
+  const taste: Taste = { genres: new Map(), artists: new Map(), follows: new Set(follows.results.map((r) => r.user_id as string)), groups: new Set(groups.results.map((r) => r.group_id as string)) };
+  for (const { genre, user_id, w } of acts.results as { genre: string; user_id: string; w: number }[]) {
+    if (genre) taste.genres.set(genreKey(genre), (taste.genres.get(genreKey(genre)) ?? 0) + w);
+    if (user_id !== me) taste.artists.set(user_id, (taste.artists.get(user_id) ?? 0) + w);
+  }
+  const songs = [...new Map([...recent.results, ...shared.results].map((r) => [r.id, r as Candidate])).values()];
+  const order = rank(songs, taste, me, now()), ids = order.slice(offset, offset + PAGE);
+  const { results } = await db.prepare(`SELECT ${COLUMNS} ${FROM} WHERE p.id IN (SELECT value FROM json_each(?2)) AND ${open}`).bind(me, JSON.stringify(ids)).all<Row & { id: string }>();
+  return { posts: ids.flatMap((id) => results.filter((r) => r.id === id)).map(shape), next: order.length > offset + PAGE ? offset + PAGE : null };
+}
+
 async function visible(c: Ctx) {
   const id = c.req.param("id")!;
   const uid = c.get("user")?.id ?? "";
@@ -46,6 +75,7 @@ const canManage = (c: Ctx, user: User, ownerId: string) => user.id === ownerId |
 export const postRoutes = new Hono<App>()
   .get("/feed", async (c) => {
     const tab = c.req.query("tab");
+    if (tab === "foryou") return c.json(await forYou(c, need(c).id));
     if (tab === "following") {
       const u = need(c);
       return c.json(await listPosts(c, "p.user_id = ?1 OR p.user_id IN (SELECT user_id FROM follows WHERE follower_id = ?1) OR p.group_id IN (SELECT group_id FROM group_members WHERE user_id = ?2)", [u.id]));
@@ -56,8 +86,8 @@ export const postRoutes = new Hono<App>()
     }
     const genre = c.req.query("genre");
     if (tab === "fresh") return c.json(await listPosts(c, genre ? "p.genre = ?2" : "1", genre ? [genre] : []));
-    // Recent activity, divided by age, so new tracks get a turn. No paid placement.
-    const score = `(p.likes * 3 + p.comments * 4 + p.forks * 6 + p.plays * 0.2 + 2) / ((${now()} - p.created_at) / 3600000.0 + 6)`;
+    // Recent activity, divided by age, so new tracks get a turn. Plays are capped by how many people reacted, so replaying a song can't push it up. No paid placement.
+    const score = `(p.likes * 3 + p.comments * 4 + p.forks * 6 + MIN(p.plays, 50 + 20 * (p.likes + p.comments + p.forks)) * 0.2 + 2) / ((${now()} - p.created_at) / 3600000.0 + 6)`;
     return c.json(await listPosts(c, genre ? "p.genre = ?2" : "1", genre ? [genre] : [], `${score} DESC`));
   })
   .get("/search", async (c) => {

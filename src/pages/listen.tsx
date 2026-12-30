@@ -55,11 +55,12 @@ export const Missing = ({ text }: { text: string }) => <main className="page"><E
 export function Home() {
   const me = useApp((s) => s.me);
   const ready = useApp((s) => s.ready);
-  const [tab, setTab] = useState("fresh");
+  const [picked, setTab] = useState("");
+  const tab = picked || (me ? "foryou" : "fresh");
   const [genre, setGenre] = useState("");
   const { data: top } = useLoad<Page>("/feed?tab=trending");
   const byGenre = tab === "trending" || tab === "fresh";
-  const tabs = [["fresh", "New"], ["trending", "Trending"], ...(me ? [["following", "Following"], ["liked", "Liked"]] : [])];
+  const tabs = [...(me ? [["foryou", "For you"]] : []), ["fresh", "New"], ["trending", "Trending"], ...(me ? [["following", "Following"], ["liked", "Liked"]] : [])];
   return (
     <main className="page wide home">
       {ready && !me ? <><Intro /><Community /></> : <h1 className="sr">Listen</h1>}
@@ -68,8 +69,8 @@ export function Home() {
       <section>
         <header className="browse"><div className="tabs" role="group" aria-label="Songs">{tabs.map(([id, l]) => <button key={id} className={tab === id ? "on" : ""} aria-pressed={tab === id} onClick={() => setTab(id)}>{l}</button>)}</div>
           {byGenre && <select aria-label="Genre" value={genre} onChange={(e) => setGenre(e.target.value)}><option value="">All genres</option>{GENRES.map((g) => <option key={g}>{g}</option>)}</select>}</header>
-        <Feed key={tab + genre + me?.id} path={`/feed?tab=${tab}${genre && byGenre ? `&genre=${encodeURIComponent(genre)}` : ""}`}
-          empty={<Empty title={tab === "following" ? "You're not following anyone yet" : tab === "liked" ? "No likes yet" : genre ? `No ${genre} yet` : "No songs yet"}>{byGenre ? <Link className="btn solid" href="/studio/new">Make the first one</Link> : <button className="btn" onClick={() => setTab("trending")}>See trending</button>}</Empty>} />
+        {ready && <Feed key={tab + genre + me?.id} path={`/feed?tab=${tab}${genre && byGenre ? `&genre=${encodeURIComponent(genre)}` : ""}`}
+          empty={<Empty title={tab === "following" ? "You're not following anyone yet" : tab === "liked" ? "No likes yet" : genre ? `No ${genre} yet` : "No songs yet"}>{byGenre || tab === "foryou" ? <Link className="btn solid" href="/studio/new">Make the first one</Link> : <button className="btn" onClick={() => setTab("trending")}>See trending</button>}</Empty>} />}
       </section>
       {ready && !me && <Outro />}
     </main>

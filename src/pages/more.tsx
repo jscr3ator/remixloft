@@ -110,7 +110,7 @@ const DOCS: Record<string, [string, [string, string][]]> = {
     ["The studio stays free", "Every instrument, effect, mastering style, track and export format is open to everyone. There is no paid tier to move them into."],
     ["Your music stays yours", "You own what you make. We only store and play it so the site can work, and we don't train AI models on it."],
     ["You can always leave", "Export stems, MIDI or the whole project any time, without an account. Projects live on your device first."],
-    ["The feed isn't for sale", "Trending is recent likes, comments, remixes and plays, adjusted for age. Nobody can pay to be higher."],
+    ["The feed isn't for sale", "Trending is recent likes, comments, remixes and plays, adjusted for age. For you starts from your own likes, comments, remixes, posts, follows and groups, and keeps places for new artists. Nobody can pay to be higher."],
     ["If money runs short, uploads pause", "We'd rather pause new uploads than charge for tools or delete people's work."]]],
   terms: ["Terms of service", [
     ["What Remixloft is", "Remixloft is a free online music studio and community, run by one independent developer. By using the site, you agree to these terms and to our Community rules."],
@@ -131,7 +131,7 @@ const DOCS: Record<string, [string, [string, string][]]> = {
     ["What this policy covers", "This policy explains what Remixloft stores and what stays on your device. Remixloft is run by one independent developer."],
     ["Account and profile", "To use an account you pick a username and password. We never ask for a phone number or real name. On the server we keep your username, display name, bio, profile picture and tip link. A sign-in session lasts up to a year."],
     ["Your music and projects", "We store synced projects and their audio, project chat, play counts and when things were made. This lets your cloud projects load when you sign in."],
-    ["Posts and community activity", "We store posts, comments, likes, follows, blocks, messages, groups, albums and reports. We also store when things were made, and notifications, which are deleted after 90 days."],
+    ["Posts and community activity", "We store posts, comments, likes, follows, blocks, messages, groups, albums and reports. We also store when things were made, and notifications, which are deleted after 90 days. Your likes, comments, remixes, posts, follows and groups also decide which songs For you shows you. We don't keep a list of what you play."],
     ["What stays on your device", "Projects you haven't synced, recordings, saved versions and settings stay on your device in your browser. They aren't sent to us unless you sync or post them."],
     ["Passwords", "Your password is scrambled on your device before it is sent, so we never see it. A forgotten password can be reset by email or with a recovery code you made earlier in Settings. Keep that code safe."],
     ["Your email", "Adding an email is optional. We only use it to confirm it's yours and to send password reset links. It's never shown to other people, and we don't send marketing. You can change or remove it in Settings."],
