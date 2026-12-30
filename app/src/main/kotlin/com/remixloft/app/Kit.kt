@@ -1,7 +1,6 @@
 package com.remixloft.app
 
 import android.graphics.Bitmap
-import android.text.format.DateUtils
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -63,6 +62,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.imageLoader
 import coil.request.ImageRequest
@@ -86,7 +87,7 @@ val Genres = listOf("Hip-hop", "R&B", "Pop", "Rock", "Electronic", "House", "Lo-
 fun clock(s: Double) = "${(s / 60).toInt()}:${"%02d".format((s % 60).toInt())}"
 fun ago(t: Long): String { val s = (System.currentTimeMillis() - t) / 1000
     return when { s < 60 -> "just now"; s < 3600 -> "${s / 60} min ago"; s < 86400 -> "${s / 3600} h ago"; s < 7 * 86400 -> "${s / 86400} d ago"
-        else -> DateUtils.formatDateTime(null, t, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or if (s > 300 * 86400) DateUtils.FORMAT_SHOW_YEAR else DateUtils.FORMAT_NO_YEAR) } }
+else -> java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), if (s > 300 * 86400) "dMMMy" else "dMMM"), java.util.Locale.getDefault()).format(java.util.Date(t)) } }
 fun count(n: Int, one: String, many: String = "${one}s") = "%,d %s".format(n, if (n == 1) one else many)
 fun fileSize(b: Long) = when { b >= 1L shl 30 -> "%.1f GB".format(b / 1073741824.0); b >= 1 shl 20 -> "${(b / 1048576.0).roundToInt()} MB"; else -> "${(b + 1023) / 1024} KB" }
 
@@ -104,7 +105,7 @@ fun fileSize(b: Long) = when { b >= 1L shl 30 -> "%.1f GB".format(b / 1073741824
 /** The one button. [solid] for the main action on a screen, otherwise quiet grey. */
 @Composable fun Btn(text: String, modifier: Modifier = Modifier, solid: Boolean = false, bad: Boolean = false, busy: Boolean = false, enabled: Boolean = true, small: Boolean = false, @DrawableRes icon: Int? = null, onClick: () -> Unit) {
     val ink = if (solid) C.onSolid else if (bad) C.bad else C.ink
-    Row(modifier.alpha(if (enabled) 1f else 0.4f).heightIn(min = if (small) 38.dp else 48.dp).clip(Round8).background(if (solid) C.solid else C.raise).clickable(enabled && !busy, role = Role.Button, onClick = onClick).padding(horizontal = if (small) 14.dp else 18.dp), Arrangement.Center, Alignment.CenterVertically) {
+    Row(modifier.alpha(if (enabled) 1f else 0.4f).heightIn(min = if (small) 40.dp else 48.dp).clip(Round8).background(if (solid) C.solid else C.raise).clickable(enabled && !busy, role = Role.Button, onClick = onClick).padding(horizontal = if (small) 14.dp else 18.dp), Arrangement.Center, Alignment.CenterVertically) {
         if (busy) CircularProgressIndicator(Modifier.size(18.dp), ink, strokeWidth = 2.dp) else {
             if (icon != null) { Ico(icon, null, 18.dp, ink); Spacer(Modifier.width(8.dp)) }
             Txt(text, T.strong.copy(fontSize = if (small) 14.sp else 15.sp), ink, lines = 1)
@@ -118,7 +119,7 @@ fun fileSize(b: Long) = when { b >= 1L shl 30 -> "%.1f GB".format(b / 1073741824
         BasicTextField(value, { v -> onChange(if (max > 0) v.take(max) else v) }, Modifier.fillMaxWidth().semantics { if (label.isEmpty()) contentDescription = hint }, enabled = enabled, singleLine = lines == 1, minLines = lines, maxLines = if (lines == 1) 1 else lines + 4,
             textStyle = T.body.copy(color = C.ink), cursorBrush = SolidColor(C.ink), visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = KeyboardOptions(capitalization = if (caps) KeyboardCapitalization.Sentences else KeyboardCapitalization.None, autoCorrectEnabled = caps, keyboardType = if (secret) KeyboardType.Password else type, imeAction = action),
-            keyboardActions = KeyboardActions { if (onDone != null) onDone() else defaultKeyboardAction(action) },
+            keyboardActions = KeyboardActions(onAny = { if (onDone != null) onDone() else defaultKeyboardAction(action) }),
             decorationBox = { inner -> Box(Modifier.background(C.raise, Round8).heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 12.dp), Alignment.CenterStart) { if (value.isEmpty() && hint.isNotEmpty()) Txt(hint, T.body, C.mute, lines = 1); inner() } })
     }
 }
@@ -126,7 +127,7 @@ fun fileSize(b: Long) = when { b >= 1L shl 30 -> "%.1f GB".format(b / 1073741824
 @Composable fun Tabs(options: List<Pair<String, String>>, picked: String, modifier: Modifier = Modifier, onPick: (String) -> Unit) =
     Row(modifier, Arrangement.spacedBy(8.dp)) { options.forEach { (id, name) -> Chip(name, id == picked) { onPick(id) } } }
 @Composable fun Chip(text: String, on: Boolean = false, onClick: () -> Unit) =
-    Box(Modifier.height(38.dp).clip(Round8).background(if (on) C.solid else C.raise).clickable(role = Role.Tab, onClick = onClick).padding(horizontal = 14.dp), Alignment.Center) { Txt(text, T.strong.copy(fontSize = 14.sp), if (on) C.onSolid else C.ink, lines = 1) }
+    Box(Modifier.height(40.dp).clip(Round8).background(if (on) C.solid else C.raise).clickable(role = Role.Tab, onClick = onClick).padding(horizontal = 14.dp), Alignment.Center) { Txt(text, T.strong.copy(fontSize = 14.sp), if (on) C.onSolid else C.ink, lines = 1) }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun Sheet(title: String, onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) =
@@ -161,7 +162,13 @@ class Loaded<T>(private val f: suspend () -> T) {
     fun reload() { Session.scope.launch { load() } }
 }
 /** Loads now and again whenever a key changes. Old data stays on screen while it reloads. */
-@Composable fun <T> rememberLoaded(vararg keys: Any?, f: suspend () -> T): Loaded<T> { val l = remember(*keys) { Loaded(f) }; LaunchedEffect(l) { l.load() }; return l }
+@Composable fun <T> rememberLoaded(vararg keys: Any?, f: suspend () -> T): Loaded<T> {
+    // Kept with the screen, so going back shows what was there at once instead of a spinner.
+    val keep = viewModel<Keep>(); val at = listOf(currentCompositeKeyHash, *keys)
+    @Suppress("UNCHECKED_CAST") val l = remember(at) { keep.all.getOrPut(at) { Loaded(f) } as Loaded<T> }
+    LaunchedEffect(l) { l.load() }; return l
+}
+class Keep : ViewModel() { val all = mutableMapOf<List<Any?>, Loaded<*>>() }
 /** Shows a spinner, an error with a retry, or the content. */
 @Composable fun <T> Show(l: Loaded<T>, content: @Composable (T) -> Unit) { val d = l.data
     when { d != null -> content(d); l.error.isNotEmpty() -> Empty(l.error) { Btn("Try again") { l.reload() } }; else -> Loading() } }
@@ -174,6 +181,8 @@ class Loaded<T>(private val f: suspend () -> T) {
         else Text(username.take(1).uppercase(), color = Color(0xFF141413), fontWeight = FontWeight(600), fontSize = with(LocalDensity.current) { (size * 0.44f).toSp() }, lineHeight = 1.em)
     }
 }
+/** Keeps lines as close as asked: by default the first and last keep the font's own height. */
+private val Tight = TextStyle(lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None))
 private val Sleeves = listOf(0xFFDD9A2B to 0xFF1D1A14, 0xFF3D3170 to 0xFFEADDC4, 0xFF1D5B64 to 0xFFF0D9A8, 0xFFD4502F to 0xFFF5E8D3, 0xFF2A5A3E to 0xFFECD9A0, 0xFF2A4B98 to 0xFFF1E4CF, 0xFFE3A0BA to 0xFF561830, 0xFFD8D2C4 to 0xFF26241F).map { Color(it.first) to Color(it.second) }
 /** A song's cover, or a typeset sleeve with its title when it has none. Give it a size: `Modifier.size(56.dp)`. */
 @Composable fun Art(p: Post, modifier: Modifier = Modifier) {
@@ -186,7 +195,7 @@ private val Sleeves = listOf(0xFFDD9A2B to 0xFF1D1A14, 0xFF3D3170 to 0xFFEADDC4,
         val px = maxWidth / 100; val size = minOf(50.0, 88 / (wide * 0.45), 76.0 / lines.size / 0.86).toFloat()
         val sp = with(LocalDensity.current) { (px * size).toSp() }
         Box(Modifier.fillMaxSize().rotate(if (seed == 2) -90f else 0f)) {
-            Column(Modifier.align(if (seed == 1) Alignment.BottomStart else Alignment.TopStart).padding(horizontal = px * 6, vertical = px * 5)) { lines.forEach { Text(it, color = ink, fontFamily = Narrowest, fontWeight = FontWeight(650), fontSize = sp, lineHeight = sp * 0.86f, letterSpacing = (-0.02).em, maxLines = 1, softWrap = false) } }
+            Text(lines.joinToString("\n"), Modifier.align(if (seed == 1) Alignment.BottomStart else Alignment.TopStart).padding(horizontal = px * 6, vertical = px * 5), color = ink, fontFamily = Narrowest, fontWeight = FontWeight(650), fontSize = sp, lineHeight = sp * 0.86f, letterSpacing = (-0.02).em, maxLines = lines.size, softWrap = false, style = Tight)
             if (px * 4.6f > 5.dp) { val tiny = with(LocalDensity.current) { (px * 4.6f).toSp() }; Text(p.display_name, Modifier.align(if (seed == 2) Alignment.BottomEnd else if (seed == 1) Alignment.TopStart else Alignment.BottomStart).padding(px * 6), color = ink, fontWeight = FontWeight(500), fontSize = tiny, lineHeight = tiny * 1.2f, maxLines = 1) }
         }
     }

@@ -61,9 +61,16 @@ object Player {
         if (media != null) return
         val f = MediaController.Builder(context, SessionToken(context, ComponentName(context, PlayerService::class.java))).buildAsync()
         f.addListener({
-            media = runCatching { f.get() }.getOrNull()?.also { it.addListener(watch) }
+            media = runCatching { f.get() }.getOrNull()?.also { it.addListener(watch); restore(it) }
             later?.invoke(); later = null
         }, MoreExecutors.directExecutor())
+    }
+    /** Music keeps going after Android clears the app from memory, so pick up what's playing when it comes back. */
+    private fun restore(m: MediaController) {
+        if (post != null || later != null || m.mediaItemCount == 0) return
+        queue = (0 until m.mediaItemCount).mapNotNull { i -> m.getMediaItemAt(i).mediaMetadata.extras?.getString("post")?.let { runCatching { json.decodeFromString(Post.serializer(), it) }.getOrNull() } }
+        post = queue.find { it.id == m.currentMediaItem?.mediaId } ?: return
+        time = m.currentPosition / 1000.0; if (m.currentPosition > 10_000) counted = post!!.id; watch.onIsPlayingChanged(m.isPlaying)
     }
     private val watch = object : Media.Listener {
         override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -85,7 +92,7 @@ object Player {
         val songs = if (list.any { it.id == p.id }) list.distinctBy { it.id } else listOf(p)
         if (post?.id != p.id || m.mediaItemCount == 0) {
             queue = songs; post = p; counted = ""; time = at
-            m.setMediaItems(songs.map { s -> MediaItem.Builder().setMediaId(s.id).setUri(assetUrl(s.audio_id)).setMediaMetadata(MediaMetadata.Builder().setTitle(s.title).setArtist(s.display_name).apply { s.cover_id?.let { setArtworkUri(Uri.parse(assetUrl(it))) } }.build()).build() }, songs.indexOfFirst { it.id == p.id }, (at * 1000).toLong())
+            m.setMediaItems(songs.map { s -> MediaItem.Builder().setMediaId(s.id).setUri(assetUrl(s.audio_id)).setMediaMetadata(MediaMetadata.Builder().setTitle(s.title).setArtist(s.display_name).setExtras(android.os.Bundle().apply { putString("post", json.encodeToString(Post.serializer(), s)) }).apply { s.cover_id?.let { setArtworkUri(Uri.parse(assetUrl(it))) } }.build()).build() }, songs.indexOfFirst { it.id == p.id }, (at * 1000).toLong())
             m.prepare()
         } else if (at > 0 || m.playbackState == Media.STATE_ENDED) { m.seekTo((at * 1000).toLong()); time = at }
         if (m.playbackState == Media.STATE_IDLE) m.prepare()

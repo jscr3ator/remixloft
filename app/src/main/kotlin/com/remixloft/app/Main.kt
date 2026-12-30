@@ -46,20 +46,33 @@ class MainActivity : ComponentActivity() {
     private var link by mutableStateOf<String?>(null)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val none = android.graphics.Color.TRANSPARENT
-        enableEdgeToEdge(if (Look.theme == "light") SystemBarStyle.light(none, none) else SystemBarStyle.dark(none), if (Look.theme == "light") SystemBarStyle.light(none, none) else SystemBarStyle.dark(none))
         if (savedInstanceState == null) link = intent.data?.let(::routeOf)
+        StudioHost.preload(applicationContext)
         Player.connect(applicationContext)
-        setContent { AppTheme { Root(link) { link = null } } }
+        setContent { Bars(); AppTheme { Root(link) { link = null } } }
     }
+    /** Clock and battery icons that stay readable when the theme changes. */
+    @Composable private fun Bars() { val dark = if (Look.theme == "") androidx.compose.foundation.isSystemInDarkTheme() else Look.theme != "light"; val none = android.graphics.Color.TRANSPARENT
+        DisposableEffect(dark) { val s = if (dark) SystemBarStyle.dark(none) else SystemBarStyle.light(none, none); enableEdgeToEdge(s, s); onDispose {} } }
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); intent.data?.let { link = routeOf(it) } }
     override fun onStart() { super.onStart(); attempt { Session.refresh() } }
 }
-/** Turns a remixloft.com address into one of the app's routes. */
-fun routeOf(u: Uri): String? { val s = u.pathSegments; if (s.isEmpty()) return null
-    return when { s[0].startsWith("@") -> "user/${s[0].drop(1)}"; s[0] in setOf("confirm", "reset") -> "email/${s[0]}/${Uri.encode(u.fragment ?: "")}"; s[0] in setOf("promise", "terms", "privacy", "copyright", "rules") -> "doc/${s[0]}"
-        s[0] == "groups" && s.size > 1 -> "group/${s[1]}"; s[0] == "studio" -> "studio/" + s.drop(1).joinToString("/").ifEmpty { "new" }; s[0] in setOf("track", "album") && s.size > 1 -> "${s[0]}/${s[1]}"; s[0] == "messages" && s.size > 1 -> "messages/${s[1]}"
-        s[0] in setOf("search", "library", "groups", "messages", "notifications", "settings", "tools", "support", "admin", "credits") -> s[0]; else -> null } }
+/** Turns a remixloft.com address into one of the app's routes, or null when it isn't one. Other apps can send anything here. */
+fun routeOf(u: Uri): String? {
+    val home = Uri.parse(SITE); if (u.scheme != home.scheme || u.host != home.host) return null
+    val s = u.pathSegments.filter { it.isNotBlank() }; if (s.isEmpty()) return null
+    val a = s[0]; val b = s.getOrNull(1)?.let(Uri::encode); val code = u.fragment.orEmpty()
+    return when {
+        a.startsWith("@") -> if (a.length > 1) "user/${Uri.encode(a.drop(1))}" else null
+        a == "confirm" || a == "reset" -> if (code.isNotEmpty()) "email/$a/${Uri.encode(code)}" else null
+        a in setOf("promise", "terms", "privacy", "copyright", "rules") -> "doc/$a"
+        a == "studio" -> when (s.size) { 1 -> "studio/new"; 2 -> "studio/$b"; 3 -> "studio/$b/${Uri.encode(s[2])}"; else -> null }
+        a == "groups" && b != null -> "group/$b"
+        a == "track" || a == "album" || a == "messages" && b != null -> b?.let { "$a/$it" }
+        a in setOf("search", "library", "groups", "messages", "notifications", "settings", "tools", "support", "admin", "credits") -> a
+        else -> null
+    }
+}
 
 private val Tabs = listOf(Triple("home", "Listen", R.drawable.i_headphones), Triple("search", "Search", R.drawable.i_search), Triple("studio", "Create", R.drawable.i_plus), Triple("library", "Projects", R.drawable.i_layers), Triple("groups", "Groups", R.drawable.i_users))
 
