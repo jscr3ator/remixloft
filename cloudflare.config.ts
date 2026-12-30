@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => ({
       // Any https donation page (Ko-fi, Open Collective, Stripe link). Empty hides the button.
       DONATE_URL: bindings.text("" as string),
       // Where copyright and abuse notices go. Shown on the Copyright page.
-      CONTACT_EMAIL: bindings.text("" as string),
+      CONTACT_EMAIL: bindings.text("legal@remixloft.com" as string),
     },
     exports: {
       ProjectRoom: exports.durableObject({ storage: "sqlite" }),
