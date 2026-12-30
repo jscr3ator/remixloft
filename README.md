@@ -6,7 +6,7 @@
 
 A full music studio, free in your browser.
 
-[Start](#start)  ·  [Android app](android/README.md)  ·  [Host it yourself](docs/guide.md)
+[Start](#start)  ·  [Android app](../../releases/latest)  ·  [Host it yourself](docs/guide.md)
 
 <br>
 
@@ -22,6 +22,8 @@ A full music studio, free in your browser.
 ### Start
 
 **[Open the studio](https://remixloft.com/studio/new)** and make something. You don't need an account until you want to post, sync or work with someone.
+
+On Android 10 or newer, **[download the app](../../releases/latest/download/Remixloft.apk)** and open it. [Building it](android/README.md) takes one command.
 
 Coming from BandLab? Download your project's stems there and [drop the zip in](https://remixloft.com/library?import). Every stem lands on its own track.
 
