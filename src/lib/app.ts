@@ -18,7 +18,7 @@ export function toast(text: string, bad = false) {
 export async function attempt<T>(f: () => Promise<T>): Promise<T | undefined> {
   try { return await f(); } catch (e) { toast((e as Error).message, true); return undefined; }
 }
-export const askSignIn = () => useApp.setState({ auth: true });
+export const askSignIn = () => { if (window.RemixNative) window.RemixNative.postMessage(JSON.stringify({ kind: "auth", data: "" })); else useApp.setState({ auth: true }); };
 export const signedIn = () => { if (useApp.getState().me) return true; askSignIn(); return false; };
 
 /** Extra studio tools. Saved on the account rather than the device, so it needs a sign-in. */

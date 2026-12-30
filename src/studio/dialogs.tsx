@@ -20,10 +20,13 @@ import { shareProject } from "./cloud.ts";
 import { STYLES, startIdea } from "./starter.ts";
 import { edit, setProject, useStudio } from "./store.ts";
 
+import { native, nativeSave } from "../lib/native.ts";
+
 type P = { close: () => void };
 const project = () => useStudio.getState().project!;
 const safe = (s: string) => s.replace(/[^\p{L}\p{N} _-]/gu, "").trim() || "Untitled";
 export function save(blob: Blob, name: string) {
+  if (native) { void nativeSave(blob, name).catch(() => toast("Could not save to Downloads.", true)); return; }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = name;

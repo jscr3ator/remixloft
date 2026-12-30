@@ -9,6 +9,7 @@ import { AuthDialog, EmailLink } from "./ui/auth.tsx";
 import { Avatar, Menu } from "./ui/kit.tsx";
 import { PlayerBar, stopPlayer } from "./ui/player.tsx";
 import "./ui/site.css";
+import { native, send, setNativeNavigate } from "./lib/native.ts";
 
 const Studio = lazy(() => import("./studio/Studio.tsx").then((m) => ({ default: m.Studio })));
 const you = () => import("./pages/you.tsx");
@@ -67,6 +68,19 @@ class Catch extends Component<{ children: ReactNode }, { bad: boolean }> {
   render() { return this.state.bad ? <main className="page"><div className="empty"><h1>Something broke</h1><p>Your work is saved on this device. Reload to carry on.</p><button className="btn solid" onClick={() => location.reload()}>Reload</button></div></main> : this.props.children; }
 }
 
+function NativeApp() {
+  const [at, go] = useLocation();
+  useEffect(() => { setNativeNavigate(go); return () => setNativeNavigate(null); }, [go]);
+  useEffect(() => {
+    send("at", at);
+    if (at !== "/app" && !at.startsWith("/studio/") && at !== "/tools") {
+      send("route", at + location.search);
+      go("/app", { replace: true });
+    }
+  }, [at, go]);
+  return <Suspense fallback={null}>{at.startsWith("/studio/") ? <Open /> : at === "/tools" ? <Tools /> : null}</Suspense>;
+}
+
 export function App() {
   const toasts = useApp((s) => s.toasts);
   const tray = useRef<HTMLDivElement>(null);
@@ -79,6 +93,7 @@ export function App() {
   useEffect(() => { scrollTo(0, 0); }, [at]);
   return (
     <Catch>
+      {native ? <NativeApp /> : <>
       {!studio && <Top />}
       <Suspense fallback={<main className="page"><p className="mute">Loading…</p></main>}>
         <Switch>
@@ -104,8 +119,9 @@ export function App() {
           <Route><Missing text="Page not found" /></Route>
         </Switch>
       </Suspense>
-      {!studio && <><Foot /><PlayerBar /></>}
+      {!studio && !native && <><Foot /><PlayerBar /></>}
       {auth && <AuthDialog />}
+      </>}
       <div className="toasts" role="status" popover="manual" ref={tray}>{toasts.map((t) => <div key={t.id} className={t.bad ? "bad" : ""}>{t.text.replace(/^([^.]*)\.$/, "$1")}</div>)}</div>
     </Catch>
   );

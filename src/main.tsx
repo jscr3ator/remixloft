@@ -1,4 +1,5 @@
 import "./ui/base.css";
+import "./lib/native.ts";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
 import { tidyAssets } from "./lib/db.ts";

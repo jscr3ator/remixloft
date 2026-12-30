@@ -16,6 +16,15 @@ import { Mini } from "../ui/mini.tsx";
 import { PersonRow } from "../ui/post.tsx";
 import { useLoad } from "./listen.tsx";
 
+export async function duplicateProject(p: Project) {
+  await (await db).put("projects", { ...p, id: uid(), cloudId: undefined, meta: { ...p.meta, title: `${p.meta.title} copy`.slice(0, 100) }, updatedAt: Date.now() });
+}
+export async function openProjectFiles(files: File[], go: (path: string) => void) {
+  if (!files.length) return;
+  if (files.length === 1 && /\.(remixloft|stemline)\.zip$/.test(files[0].name)) return go(`/studio/${(await importProjectFile(files[0])).id}`);
+  stash.files = await prepareFiles(files);
+  go("/studio/new");
+}
 type CloudProject = { id: string; title: string; updated_at: number; mine: number; owner: string; members: number; bytes: number };
 export function Library() {
   const [local, setLocal] = useState<Project[] | null>(null);
@@ -34,9 +43,7 @@ export function Library() {
     if (!files.length || reading) return;
     setReading(true);
     void attempt(async () => {
-      if (files.length === 1 && /\.(remixloft|stemline)\.zip$/.test(files[0].name)) return go(`/studio/${(await importProjectFile(files[0])).id}`);
-      stash.files = await prepareFiles(files);
-      go("/studio/new");
+      await openProjectFiles(files, go);
     }).finally(() => setReading(false));
   };
   const here = new Set(local?.map((p) => p.cloudId));
@@ -49,7 +56,7 @@ export function Library() {
       <div className="projects">
         {local?.map((p) => { const c = cloud.find((x) => x.id === p.cloudId); return <article key={p.id}><Link href={`/studio/${p.id}`}><Mini p={p} /></Link><div className="row"><div className="grow"><h3 className="cut"><Link href={`/studio/${p.id}`}>{p.meta.title || "Untitled"}</Link></h3><p className="small mute">{ago(p.updatedAt)} · {clock(projectBeats(p) * secPerBeat(p.meta))}{p.cloudId ? c && c.members > 1 ? ` · ${count(c.members, "person", "people")}` : " · Synced" : ""}</p></div>
           <Menu label={`${p.meta.title} options`} trigger={<MoreHorizontal size={18} />} place="up">
-            <button onClick={() => void (async () => { await (await db).put("projects", { ...p, id: uid(), cloudId: undefined, meta: { ...p.meta, title: `${p.meta.title} copy`.slice(0, 100) }, updatedAt: Date.now() }); await load(); })()}>Duplicate</button>
+            <button onClick={() => void (async () => { await duplicateProject(p); await load(); })()}>Duplicate</button>
             <button className="bad" onClick={() => { if (confirm(`Remove "${p.meta.title}" from this device?${p.cloudId ? " The cloud copy stays." : " There's no other copy, and this can't be undone."}`)) void deleteLocal(p.id).then(load); }}>Remove from this device</button>
             {c && <button className="bad" onClick={() => removeCloud(c.id, p.meta.title, !!c.mine)}>{c.mine ? "Delete cloud copy" : "Leave project"}</button>}</Menu></div></article>; })}
         {away.map((c) => <article key={c.id}><Link href={`/studio/cloud/${c.id}`} className="mini away">In the cloud</Link><div className="row"><div className="grow"><h3 className="cut"><Link href={`/studio/cloud/${c.id}`}>{c.title}</Link></h3><p className="small mute">{ago(c.updated_at)} · {c.mine ? size(c.bytes) : `with ${c.owner}`}</p></div><Menu label={`${c.title} options`} trigger={<MoreHorizontal size={18} />} place="up"><button className="bad" onClick={() => removeCloud(c.id, c.title, !!c.mine)}>{c.mine ? "Delete" : "Leave project"}</button></Menu></div></article>)}
