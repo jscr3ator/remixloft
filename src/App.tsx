@@ -48,7 +48,7 @@ function Top() {
 /** Signed out there's no account menu, so its links sit here instead. */
 const Foot = () => {
   const me = useApp((s) => s.me);
-  return <footer className="foot">{!me && <><Link className="phone" href="/groups">Groups</Link><Link className="phone" href="/tools">Tools</Link><Link href="/settings">Settings</Link></>}{[["/promise", "Our promise"], ["/support", "Support"], ["/terms", "Terms"], ["/privacy", "Privacy"], ["/copyright", "Copyright"], ["/rules", "Rules"], ["/credits", "Credits"]].map(([to, l]) => <Link key={to} href={to}>{l}</Link>)}</footer>;
+  return <footer className="foot">{!me && <><Link className="phone" href="/groups">Groups</Link><Link className="phone" href="/tools">Tools</Link><Link href="/settings">Settings</Link></>}{[["/promise", "Our promise"], ["/support", "Support"], ["/terms", "Terms"], ["/privacy", "Privacy"], ["/copyright", "Copyright"], ["/rules", "Rules"], ["/credits", "Credits"]].map(([to, l]) => <Link key={to} href={to}>{l}</Link>)}<a href="https://github.com/jscr3ator/remixloft" target="_blank" rel="noreferrer">GitHub</a></footer>;
 };
 
 const opener = (path: string) => {

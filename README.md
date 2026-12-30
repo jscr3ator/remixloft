@@ -51,4 +51,4 @@ npm run dev
 * **Only what you send.** A project reaches the cloud when you sync it, share it or allow remixes. A song does when you post it.
 * **Your password never arrives.** It's scrambled on your device first, and the server stores a hash of that.
 
-<sub>The recorded instruments come from free sample libraries, credited in [licences.txt](public/licences.txt). Remixloft is not connected to BandLab.</sub>
+<sub>Free and open source under the [MIT licence](LICENSE). The recorded instruments come from free sample libraries and stay under their own licences, listed in [licences.txt](public/licences.txt). Remixloft is not connected to BandLab.</sub>
