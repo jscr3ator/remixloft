@@ -16,9 +16,11 @@ const key = z.string().regex(/^[0-9a-f]{64}$/);
 const hashKey = (salt: string, k: string) => sha256(`${salt}:${k}`);
 const YEAR = 365 * 86400_000;
 
-async function startSession(c: Ctx, userId: string) {
+/** `hash` is the password hash that was just checked, so a password changed in the same moment wins. */
+async function startSession(c: Ctx, userId: string, hash: string) {
   const token = randomHex(32);
-  await c.env.DB.prepare("INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?,?,?)").bind(await sha256(token), userId, now() + YEAR).run();
+  const made = await c.env.DB.prepare("INSERT INTO sessions (token_hash, user_id, expires_at) SELECT ?, id, ? FROM users WHERE id = ? AND pass_hash = ?").bind(await sha256(token), now() + YEAR, userId, hash).run();
+  if (!made.meta.changes) fail(401, "Wrong username or password.");
   setCookie(c, SESSION_COOKIE, token, {
     httpOnly: true, sameSite: "Lax", path: "/", maxAge: YEAR / 1000, secure: new URL(c.req.url).protocol === "https:",
   });
@@ -37,16 +39,23 @@ export const authRoutes = new Hono<App>()
     ).bind(u.id).first();
     return c.json({ user: { ...u, ...row, admin: isAdmin(c.env, u) } });
   })
+  .get("/blocks", async (c) => {
+    const u = need(c);
+    const { results } = await c.env.DB.prepare(
+      "SELECT u.id, u.username, u.display_name, u.avatar_id FROM blocks b JOIN users u ON u.id = b.blocked_id WHERE b.user_id = ? AND u.banned = 0 ORDER BY u.username",
+    ).bind(u.id).all();
+    return c.json(results);
+  })
   .post("/signup", async (c) => {
     await throttle(c);
     const b = await body(c, z.object({ username, key, agree: z.literal(true) }));
     const id = newId();
-    const salt = randomHex(16);
+    const salt = randomHex(16), hash = await hashKey(salt, b.key);
     const res = await c.env.DB.prepare(
       "INSERT INTO users (id, username, display_name, pass_salt, pass_hash, recovery_hash, created_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT DO NOTHING",
-    ).bind(id, b.username, b.username, salt, await hashKey(salt, b.key), "", now()).run();
+    ).bind(id, b.username, b.username, salt, hash, "", now()).run();
     if (!res.meta.changes) fail(409, "That username is taken.");
-    await startSession(c, id);
+    await startSession(c, id, hash);
     return c.json({ ok: true });
   })
   // Optional, from Settings. Making a new code replaces the old one; an empty hash never matches.
@@ -60,6 +69,20 @@ export const authRoutes = new Hono<App>()
     await c.env.DB.prepare("UPDATE users SET recovery_hash = ? WHERE id = ?").bind(await sha256(code), u.id).run();
     return c.json({ code });
   })
+  .post("/password", async (c) => {
+    await throttle(c);
+    const u = need(c);
+    const b = await body(c, z.object({ key, new_key: key }));
+    const row = await c.env.DB.prepare("SELECT pass_salt, pass_hash FROM users WHERE id = ?").bind(u.id).first<{ pass_salt: string; pass_hash: string }>();
+    if (!row || !safeEqual(row.pass_hash, await hashKey(row.pass_salt, b.key))) return fail(401, "Wrong password.");
+    const salt = randomHex(16), hash = await hashKey(salt, b.new_key);
+    const [saved] = await c.env.DB.batch([
+      c.env.DB.prepare("UPDATE users SET pass_salt = ?, pass_hash = ? WHERE id = ? AND pass_hash = ?").bind(salt, hash, u.id, row.pass_hash),
+      c.env.DB.prepare("DELETE FROM sessions WHERE user_id = ?1 AND token_hash != ?2 AND EXISTS (SELECT 1 FROM users WHERE id = ?1 AND pass_hash = ?3)").bind(u.id, await sha256(getCookie(c, SESSION_COOKIE)!), hash),
+    ]);
+    if (!saved.meta.changes) fail(409, "Your password was just changed somewhere else.");
+    return c.json({ ok: true });
+  })
   .post("/login", async (c) => {
     await throttle(c);
     const b = await body(c, z.object({ username, key }));
@@ -67,19 +90,19 @@ export const authRoutes = new Hono<App>()
       .first<{ id: string; pass_salt: string; pass_hash: string; banned: number }>();
     if (!u || !safeEqual(u.pass_hash, await hashKey(u.pass_salt, b.key))) return fail(401, "Wrong username or password.");
     if (u.banned) fail(403, "This account has been suspended.");
-    await startSession(c, u.id);
+    await startSession(c, u.id, u.pass_hash);
     return c.json({ ok: true });
   })
   .post("/recover", async (c) => {
     await throttle(c);
     const b = await body(c, z.object({ username, code: z.string().max(80), key }));
-    const salt = randomHex(16);
+    const salt = randomHex(16), hash = await hashKey(salt, b.key);
     const u = await c.env.DB.prepare(
       "UPDATE users SET pass_salt = ?, pass_hash = ?, recovery_hash = '' WHERE username = ? AND recovery_hash = ? RETURNING id",
-    ).bind(salt, await hashKey(salt, b.key), b.username, await sha256(b.code.replace(/[^0-9a-f]/gi, "").toLowerCase())).first<{ id: string }>();
+    ).bind(salt, hash, b.username, await sha256(b.code.replace(/[^0-9a-f]/gi, "").toLowerCase())).first<{ id: string }>();
     if (!u) return fail(401, "That username and recovery code don't match.");
     await c.env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(u.id).run();
-    await startSession(c, u.id);
+    await startSession(c, u.id, hash);
     return c.json({ ok: true });
   })
   .post("/logout", async (c) => {

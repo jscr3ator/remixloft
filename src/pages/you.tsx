@@ -13,6 +13,7 @@ import { importProjectFile, prepareFiles } from "../studio/import.ts";
 import { stash } from "../studio/open.ts";
 import { Avatar, Empty, Menu, Modal } from "../ui/kit.tsx";
 import { Mini } from "../ui/mini.tsx";
+import { PersonRow } from "../ui/post.tsx";
 import { useLoad } from "./listen.tsx";
 
 type CloudProject = { id: string; title: string; updated_at: number; mine: number; owner: string; members: number; bytes: number };
@@ -102,8 +103,22 @@ export function Settings() {
   const [busy, setBusy] = useState(false);
   const [gone, setGone] = useState(false);
   const [rescue, setRescue] = useState<string | null>(null);
+  const [pw, setPw] = useState(false);
   const { data: st } = useLoad<Storage>(me ? "/storage" : null);
+  const blocked = useLoad<Person[]>(me ? "/blocks" : null);
+  const unblocking = useRef(new Set<string>());
   const pick = (t: string) => { localStorage.setItem("theme", t); document.documentElement.dataset.theme = t; setTheme(t); };
+  const unblock = (username: string) => {
+    if (unblocking.current.has(username)) return;
+    unblocking.current.add(username);
+    void attempt(async () => {
+      try {
+        const r = await api<{ blocked: boolean }>(`/users/${encodeURIComponent(username)}/block`, { method: "POST" });
+        if (r.blocked) throw new Error("Couldn't unblock.");
+        blocked.setData((all) => all && all.filter((p) => p.username !== username));
+      } finally { unblocking.current.delete(username); }
+    });
+  };
   const saveProfile = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -128,7 +143,12 @@ export function Settings() {
     <section className="stack"><h2>Appearance</h2><div className="tabs">{["light", "dark"].map((t) => <button key={t} className={theme === t ? "on" : ""} aria-pressed={theme === t} onClick={() => pick(t)}>{t === "light" ? "Light" : "Dark"}</button>)}</div></section>
     <section className="stack"><h2>Studio</h2><label className="check"><input type="checkbox" checked={!!me?.advanced} onChange={(e) => void setAdvanced(e.target.checked)} />Advanced mode</label></section>
     {me && st && <section className="stack"><h2>Your cloud space</h2><Gauge used={st.mine} cap={st.quota} /><p className="small mute">{size(st.mine)} of {size(st.quota)} used</p></section>}
-    {me && <section className="stack"><h2>Account</h2><div className="row wrap"><button className="btn" onClick={() => void attempt(async () => { await api("/logout", { method: "POST" }); await refreshMe(); go("/"); })}>Sign out</button><button className="btn" style={{ color: "var(--bad)" }} onClick={() => setGone(true)}>Delete account</button></div></section>}
+    {me && <section className="stack"><h2>Account</h2><div className="row wrap"><button className="btn" onClick={() => setPw(true)}>Change password</button><button className="btn" onClick={() => void attempt(async () => { await api("/logout", { method: "POST" }); await refreshMe(); go("/"); })}>Sign out</button><button className="btn" style={{ color: "var(--bad)" }} onClick={() => setGone(true)}>Delete account</button></div></section>}
+    {me && !!blocked.data?.length && <section className="stack"><h2>Blocked</h2><div className="cards">{blocked.data.map((p) => <PersonRow key={p.id} p={p}><button className="btn sm" onClick={() => unblock(p.username)}>Unblock</button></PersonRow>)}</div></section>}
+    {pw && <Modal title="Change password" onClose={() => setPw(false)}><form className="stack" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); const current = String(f.get("current")), next = String(f.get("new")); setBusy(true); void attempt(async () => { await api("/password", { json: { key: await passwordKey(me!.username, current), new_key: await passwordKey(me!.username, next) } }); setPw(false); toast("Password changed."); }).finally(() => setBusy(false)); }}>
+      <label className="field">Current password<input name="current" type="password" required autoComplete="current-password" minLength={1} /></label>
+      <label className="field">New password<input name="new" type="password" required autoComplete="new-password" minLength={10} /></label>
+      <button className="btn solid" disabled={busy}>Change password</button></form></Modal>}
     {rescue !== null && <Modal title="Recovery code" onClose={() => setRescue(null)}>{rescue ? <>
       <p>Keep this somewhere safe. It works once, and replaces any code you made before.</p>
       <output className="code">{rescue}</output>
