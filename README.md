@@ -37,3 +37,13 @@ Live at remixloft.com. These are the steps for a fresh account.
 - Have a lawyer read the terms, privacy and copyright pages. They are drafts.
 - Name someone to handle copyright notices and reports.
 - Check that the name is free to use.
+
+## Android app
+
+`android/` is the native app (Kotlin and Compose). Listening, profiles, groups and messages are native screens; the studio is this site's studio, opened inside the app through `src/lib/host.ts`.
+
+A release needs `android/key.properties` (`file`, `alias`, `password`) and the signing key it names. Neither is in Git. Every update has to be signed with the same key, and `public/.well-known/assetlinks.json` holds its fingerprint so remixloft.com links open in the app.
+
+    cd android && gradle assembleRelease
+
+Needs JDK 21, Gradle 8.11 and Android SDK 36.
