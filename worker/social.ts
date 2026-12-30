@@ -173,7 +173,7 @@ export const socialRoutes = new Hono<App>()
     const { results } = await c.env.DB.prepare(
       `SELECT g.id, g.slug, g.name, g.about, g.kind, (SELECT COUNT(*) FROM group_members WHERE group_id = g.id) AS members,
         EXISTS (SELECT 1 FROM group_members WHERE group_id = g.id AND user_id = ?) AS joined
-       FROM groups g ORDER BY joined DESC, members DESC LIMIT 100`,
+       FROM groups g JOIN users o ON o.id = g.owner_id AND o.banned = 0 ORDER BY joined DESC, members DESC LIMIT 100`,
     ).bind(me).all();
     return c.json(results);
   })
@@ -189,10 +189,10 @@ export const socialRoutes = new Hono<App>()
   })
   .get("/groups/:slug", async (c) => {
     const me = c.get("user")?.id ?? "";
-    const g = await c.env.DB.prepare("SELECT id, slug, name, about, kind, owner_id FROM groups WHERE slug = ?").bind(c.req.param("slug")).first<{ id: string }>();
+    const g = await c.env.DB.prepare("SELECT g.id, g.slug, g.name, g.about, g.kind, g.owner_id FROM groups g JOIN users o ON o.id = g.owner_id AND o.banned = 0 WHERE g.slug = ?").bind(c.req.param("slug")).first<{ id: string }>();
     if (!g) return fail(404, "Group not found.");
     const [members, posts] = await Promise.all([
-      c.env.DB.prepare("SELECT u.id, u.username, u.display_name, u.avatar_id FROM group_members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? ORDER BY m.created_at LIMIT 200").bind(g.id).all<{ id: string }>(),
+      c.env.DB.prepare("SELECT u.id, u.username, u.display_name, u.avatar_id FROM group_members m JOIN users u ON u.id = m.user_id AND u.banned = 0 WHERE m.group_id = ? ORDER BY m.created_at LIMIT 200").bind(g.id).all<{ id: string }>(),
       listPosts(c, "p.group_id = ?2", [g.id]),
     ]);
     return c.json({ group: { ...g, joined: members.results.some((m) => m.id === me) }, members: members.results, ...posts });
