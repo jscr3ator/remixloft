@@ -4,7 +4,7 @@ import { refreshMe } from "./app.ts";
 import { closeProject, persist, stopRecording, useStudio } from "../studio/store.ts";
 import { engine } from "../audio/engine.ts";
 import { setDialog, useDialog } from "../studio/keys.ts";
-import { nav, send } from "./native.ts";
+import { nav, navReady, send } from "./native.ts";
 
 async function projects() {
   const all = await (await db).getAll('projects');
@@ -25,7 +25,7 @@ async function leaveStudio() {
   const style = document.createElement('style'); style.textContent = '[data-native] button:has(.lucide-maximize){display:none}'; document.head.appendChild(style);
   void projects();
   if (!navigator.share) navigator.share = async (data) => { send('share', [data?.title, data?.text, data?.url].filter(Boolean).join('\n')); };
-  document.addEventListener('click', (e) => { const target = e.target as Element | null; if (target?.closest('[aria-label="Back to library"]')) { e.preventDefault(); e.stopPropagation(); window.nativeCommand?.('back'); } }, true);
+  document.addEventListener('click', (e) => { const target = e.target as Element | null; if (target?.closest('[aria-label="Back to library"]')) { e.preventDefault(); e.stopPropagation(); window.nativeCommand?.('leave'); } }, true);
   useStudio.subscribe((s, old) => { if (s.saved && (!old.saved || s.project !== old.project)) void projects(); if (s.playing !== old.playing || s.recording !== old.recording) send('awake', String(!!(s.playing || s.recording))); });
   window.nativeCommand = (kind, data = '') => { void (async () => {
     if (kind === 'open') { await leaveStudio(); nav.go?.(data); }
@@ -37,7 +37,8 @@ async function leaveStudio() {
       if (useDialog.getState().open) { setDialog(null); return; }
       if (useStudio.getState().panel) { useStudio.setState({ panel: null }); return; }
       await leaveStudio(); send('leave');
-    } else if (kind === 'theme' && (data === 'light' || data === 'dark')) { localStorage.setItem('theme', data); document.documentElement.dataset.theme = data; }
+    } else if (kind === 'leave') { await leaveStudio(); send('leave'); }
+    else if (kind === 'theme' && (data === 'light' || data === 'dark')) { localStorage.setItem('theme', data); document.documentElement.dataset.theme = data; }
     else if (kind === 'pause') { if (useStudio.getState().recording) await stopRecording(); engine.stop(); useStudio.setState({ playing: false }); await persist(); }
     else if (kind === 'refresh') await refreshMe();
     else if (kind === 'projects') await projects();
@@ -47,4 +48,5 @@ async function leaveStudio() {
     else if (kind === 'import') { const list = JSON.parse(data) as {url: string; name: string; type: string}[]; const files = await Promise.all(list.map(async f => { const r = await fetch(f.url); if (!r.ok) throw new Error('Import failed'); return new File([await r.blob()], f.name, { type: f.type }); })); await leaveStudio(); const { openProjectFiles } = await import('../pages/you.tsx'); await openProjectFiles(files, path => nav.go?.(path)); send('imported'); }
   })().catch(() => { if (kind === 'import') send('imported'); send('error', 'Something went wrong. Try again.'); }); };
 }
-send("ready");
+// Opening a project needs the page's router, which is up a moment after this file.
+void navReady.then(() => send("ready"));

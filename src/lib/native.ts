@@ -6,7 +6,9 @@ export const send = (kind: string, data = "") => bridge?.postMessage(JSON.string
 export const native = !!bridge;
 type Go = (path: string, options?: { replace?: boolean }) => void;
 export const nav: { go: Go | null } = { go: null };
-export const setNativeNavigate = (go: Go | null) => { nav.go = go; };
+let mounted = () => {};
+export const navReady = new Promise<void>((done) => { mounted = done; });
+export const setNativeNavigate = (go: Go | null) => { nav.go = go; if (go) mounted(); };
 let reply: ((value: string) => void) | null = null;
 if (bridge) bridge.onmessage = (event) => { reply?.(String(event.data)); reply = null; };
 function exchange(kind: string, data = ""): Promise<void> {
