@@ -1,0 +1,182 @@
+import { Hono } from "hono";
+import { z } from "zod";
+import { type App, type Ctx, type User, body, fail, isAdmin, like, need, newId, notify, now } from "./lib.ts";
+import { addRefs, dropRefs } from "./storage.ts";
+import { opsSchema } from "../shared/sync.ts";
+
+const COLUMNS = `p.id, p.title, p.body, p.genre, p.audio_id, p.cover_id, p.hue, p.duration, p.peaks, p.bpm, p.song_key, p.visibility,
+  p.plays, p.likes, p.comments, p.forks, p.created_at, p.parent_id, p.source_json IS NOT NULL AS forkable,
+  u.id AS user_id, u.username, u.display_name, u.avatar_id,
+  g.slug AS group_slug, g.name AS group_name,
+  (SELECT pp.title || char(31) || pu.username FROM posts pp JOIN users pu ON pu.id = pp.user_id WHERE pp.id = p.parent_id AND pp.removed = 0) AS parent,
+  EXISTS (SELECT 1 FROM likes l WHERE l.post_id = p.id AND l.user_id = ?1) AS liked`;
+const FROM = "FROM posts p JOIN users u ON u.id = p.user_id LEFT JOIN groups g ON g.id = p.group_id";
+const NOT_BLOCKED = "NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.user_id = ?1 AND b.blocked_id = p.user_id) OR (b.user_id = p.user_id AND b.blocked_id = ?1))";
+const PAGE = 20;
+
+type Row = Record<string, unknown> & { peaks: string };
+const shape = (r: Row) => ({ ...r, peaks: JSON.parse(r.peaks) as number[] });
+
+export async function deletePost(env: Env, id: string) {
+  await dropRefs(env, ["post", "source"], id);
+  await env.DB.prepare("DELETE FROM posts WHERE id = ?").bind(id).run();
+}
+
+export async function listPosts(c: Ctx, where: string, args: unknown[], order = "p.created_at DESC", publicOnly = true) {
+  const offset = Math.min(Math.max(0, Number(c.req.query("offset")) || 0), 2000);
+  const n = args.length + 1;
+  const { results } = await c.env.DB.prepare(
+    `SELECT ${COLUMNS} ${FROM} WHERE p.removed = 0 AND ${publicOnly ? "p.visibility = 'public'" : "1"} AND ${NOT_BLOCKED} AND (${where})
+     ORDER BY ${order} LIMIT ${PAGE + 1} OFFSET ?${n + 1}`,
+  ).bind(c.get("user")?.id ?? "", ...args, offset).all<Row>();
+  return { posts: results.slice(0, PAGE).map(shape), next: results.length > PAGE ? offset + PAGE : null };
+}
+
+async function visible(c: Ctx) {
+  const id = c.req.param("id")!;
+  const uid = c.get("user")?.id ?? "";
+  const row = await c.env.DB.prepare(
+    `SELECT ${COLUMNS} ${FROM} WHERE p.id = ?2 AND p.removed = 0 AND (p.visibility != 'private' OR p.user_id = ?1) AND ${NOT_BLOCKED}`,
+  ).bind(uid, id).first<Row & { user_id: string; title: string }>();
+  return row ?? fail(404, "That track isn't available.");
+}
+
+const canManage = (c: Ctx, user: User, ownerId: string) => user.id === ownerId || isAdmin(c.env, user);
+
+export const postRoutes = new Hono<App>()
+  .get("/feed", async (c) => {
+    const tab = c.req.query("tab");
+    if (tab === "following") {
+      const u = need(c);
+      return c.json(await listPosts(c, "p.user_id = ?1 OR p.user_id IN (SELECT user_id FROM follows WHERE follower_id = ?1) OR p.group_id IN (SELECT group_id FROM group_members WHERE user_id = ?2)", [u.id]));
+    }
+    if (tab === "liked") {
+      const u = need(c);
+      return c.json(await listPosts(c, "p.id IN (SELECT post_id FROM likes WHERE user_id = ?2)", [u.id]));
+    }
+    const genre = c.req.query("genre");
+    if (tab === "fresh") return c.json(await listPosts(c, genre ? "p.genre = ?2" : "1", genre ? [genre] : []));
+    // Recent activity, divided by age, so new tracks get a turn. No paid placement.
+    const score = `(p.likes * 3 + p.comments * 4 + p.forks * 6 + p.plays * 0.2 + 2) / ((${now()} - p.created_at) / 3600000.0 + 6)`;
+    return c.json(await listPosts(c, genre ? "p.genre = ?2" : "1", genre ? [genre] : [], `${score} DESC`));
+  })
+  .get("/search", async (c) => {
+    const q = (c.req.query("q") ?? "").trim().slice(0, 60);
+    if (!q) return c.json({ posts: [], next: null, users: [], groups: [] });
+    const [posts, users, groups] = await Promise.all([
+      listPosts(c, "p.title LIKE ?2 ESCAPE '\\' OR p.genre LIKE ?2 ESCAPE '\\' OR u.username LIKE ?2 ESCAPE '\\'", [like(q)], "p.likes DESC, p.created_at DESC"),
+      c.env.DB.prepare("SELECT id, username, display_name, avatar_id FROM users WHERE banned = 0 AND (username LIKE ?1 ESCAPE '\\' OR display_name LIKE ?1 ESCAPE '\\') LIMIT 12").bind(like(q)).all(),
+      c.env.DB.prepare("SELECT slug, name, about, kind FROM groups WHERE name LIKE ?1 ESCAPE '\\' LIMIT 12").bind(like(q)).all(),
+    ]);
+    return c.json({ ...posts, users: users.results, groups: groups.results });
+  })
+  .post("/posts", async (c) => {
+    const u = need(c);
+    const b = await body(c, z.object({
+      title: z.string().trim().min(1).max(100),
+      body: z.string().trim().max(4000).default(""),
+      genre: z.string().trim().max(30).default(""),
+      audio_id: z.string().max(40),
+      cover_id: z.string().max(40).nullish(),
+      duration: z.number().positive().max(3600),
+      peaks: z.array(z.number().min(0).max(1)).min(8).max(200),
+      bpm: z.number().min(20).max(400).nullish(),
+      song_key: z.string().max(20).nullish(),
+      visibility: z.enum(["public", "unlisted", "private"]),
+      group_id: z.string().max(40).nullish(),
+      parent_id: z.string().max(40).nullish(),
+      source: opsSchema.nullish(),
+      source_assets: z.array(z.string()).max(400).default([]),
+      rights: z.literal(true),
+    }));
+    const source = b.source ? JSON.stringify(b.source) : null;
+    if (source && source.length > 1_500_000) fail(413, "This project is too large to share for remixing. Post it without remixing turned on.");
+    if (b.group_id && !(await c.env.DB.prepare("SELECT 1 FROM group_members WHERE group_id = ? AND user_id = ?").bind(b.group_id, u.id).first())) fail(403, "Join that group before posting to it.");
+    const parent = b.parent_id
+      ? await c.env.DB.prepare("SELECT id, user_id FROM posts WHERE id = ? AND removed = 0").bind(b.parent_id).first<{ id: string; user_id: string }>()
+      : null;
+    const id = newId();
+    await c.env.DB.prepare(
+      `INSERT INTO posts (id, user_id, group_id, title, body, genre, audio_id, cover_id, hue, duration, peaks, bpm, song_key, source_json, parent_id, visibility, created_at)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+    ).bind(id, u.id, b.group_id ?? null, b.title, b.body, b.genre, b.audio_id, b.cover_id ?? null, Math.floor(Math.random() * 8), b.duration,
+      JSON.stringify(b.peaks), b.bpm ?? null, b.song_key ?? null, source, parent?.id ?? null, b.visibility, now()).run();
+    try {
+      await addRefs(c, b.cover_id ? [b.audio_id, b.cover_id] : [b.audio_id], "post", id);
+      if (source) await addRefs(c, b.source_assets, "source", id);
+    } catch (e) {
+      await deletePost(c.env, id);
+      throw e;
+    }
+    if (parent) {
+      await c.env.DB.prepare("UPDATE posts SET forks = forks + 1 WHERE id = ?").bind(parent.id).run();
+      await notify(c.env, parent.user_id, u.id, "remix", id, b.title);
+    }
+    return c.json({ id });
+  })
+  .get("/posts/:id", async (c) => {
+    const p = await visible(c);
+    const mine = c.get("user")?.id ?? "";
+    const [comments, remixes, artist, theirs, near] = await Promise.all([
+      c.env.DB.prepare(
+        "SELECT c.id, c.body, c.at_sec, c.created_at, u.id AS user_id, u.username, u.display_name, u.avatar_id FROM comments c JOIN users u ON u.id = c.user_id WHERE c.post_id = ? ORDER BY c.created_at LIMIT 300",
+      ).bind(c.req.param("id")).all(),
+      listPosts(c, "p.parent_id = ?2", [c.req.param("id")]),
+      c.env.DB.prepare("SELECT bio, (SELECT COUNT(*) FROM follows WHERE user_id = ?1) AS followers, EXISTS (SELECT 1 FROM follows WHERE user_id = ?1 AND follower_id = ?2) AS followed FROM users WHERE id = ?1").bind(p.user_id, mine).first(),
+      listPosts(c, "p.user_id = ?2 AND p.id != ?3", [p.user_id, c.req.param("id")]),
+      listPosts(c, "p.genre = ?2 AND p.genre != '' AND p.user_id != ?3", [p.genre, p.user_id]),
+    ]);
+    return c.json({ post: shape(p), comments: comments.results, remixes: remixes.posts, artist, theirs: theirs.posts.slice(0, 5), near: near.posts.slice(0, 5) });
+  })
+  .delete("/posts/:id", async (c) => {
+    const u = need(c);
+    const p = await c.env.DB.prepare("SELECT user_id FROM posts WHERE id = ?").bind(c.req.param("id")).first<{ user_id: string }>();
+    if (!p || !canManage(c, u, p.user_id)) return fail(404, "Track not found.");
+    await deletePost(c.env, c.req.param("id"));
+    return c.json({ ok: true });
+  })
+  .get("/posts/:id/source", async (c) => {
+    need(c);
+    const p = await visible(c);
+    const row = await c.env.DB.prepare("SELECT source_json FROM posts WHERE id = ?").bind(c.req.param("id")).first<{ source_json: string | null }>();
+    if (!row?.source_json) return fail(403, "The artist hasn't opened this track for remixing.");
+    return c.json({ title: p.title, ops: JSON.parse(row.source_json) });
+  })
+  .post("/posts/:id/play", async (c) => {
+    await c.env.DB.prepare("UPDATE posts SET plays = plays + 1 WHERE id = ? AND removed = 0").bind(c.req.param("id")).run();
+    return c.json({ ok: true });
+  })
+  .post("/posts/:id/like", async (c) => {
+    const u = need(c);
+    const p = await visible(c);
+    const id = c.req.param("id");
+    const del = await c.env.DB.prepare("DELETE FROM likes WHERE post_id = ? AND user_id = ?").bind(id, u.id).run();
+    const liked = !del.meta.changes;
+    if (liked) await c.env.DB.prepare("INSERT OR IGNORE INTO likes (post_id, user_id, created_at) VALUES (?,?,?)").bind(id, u.id, now()).run();
+    const row = await c.env.DB.prepare("UPDATE posts SET likes = (SELECT COUNT(*) FROM likes WHERE post_id = ?1) WHERE id = ?1 RETURNING likes").bind(id).first<{ likes: number }>();
+    if (liked) await notify(c.env, p.user_id, u.id, "like", id, p.title);
+    return c.json({ liked, likes: row?.likes ?? 0 });
+  })
+  .post("/posts/:id/comments", async (c) => {
+    const u = need(c);
+    const p = await visible(c);
+    const b = await body(c, z.object({ body: z.string().trim().min(1).max(1000), at_sec: z.number().min(0).max(3600).nullish() }));
+    const id = c.req.param("id");
+    await c.env.DB.batch([
+      c.env.DB.prepare("INSERT INTO comments (id, post_id, user_id, body, at_sec, created_at) VALUES (?,?,?,?,?,?)").bind(newId(), id, u.id, b.body, b.at_sec ?? null, now()),
+      c.env.DB.prepare("UPDATE posts SET comments = comments + 1 WHERE id = ?").bind(id),
+    ]);
+    await notify(c.env, p.user_id, u.id, "comment", id, b.body.slice(0, 120));
+    return c.json({ ok: true });
+  })
+  .delete("/comments/:id", async (c) => {
+    const u = need(c);
+    const row = await c.env.DB.prepare("SELECT c.user_id, c.post_id, p.user_id AS owner FROM comments c JOIN posts p ON p.id = c.post_id WHERE c.id = ?")
+      .bind(c.req.param("id")).first<{ user_id: string; post_id: string; owner: string }>();
+    if (!row || !(canManage(c, u, row.user_id) || row.owner === u.id)) return fail(404, "Comment not found.");
+    await c.env.DB.batch([
+      c.env.DB.prepare("DELETE FROM comments WHERE id = ?").bind(c.req.param("id")),
+      c.env.DB.prepare("UPDATE posts SET comments = MAX(0, comments - 1) WHERE id = ?").bind(row.post_id),
+    ]);
+    return c.json({ ok: true });
+  });

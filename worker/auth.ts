@@ -1,0 +1,144 @@
+import { Hono } from "hono";
+import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { z } from "zod";
+import { type App, type Ctx, SESSION_COOKIE, body, clientIp, fail, isAdmin, need, newId, now, randomHex, safeEqual, sha256 } from "./lib.ts";
+import { addRefs, collect, dropRefs } from "./storage.ts";
+import { deletePost } from "./posts.ts";
+import { deleteProject } from "./projects.ts";
+
+/*
+ * The browser stretches the password (PBKDF2, 600k rounds, salted by username) and sends only the
+ * 256-bit result, so a leaked database still costs 600k rounds per guess while this Worker stays
+ * inside the free plan's CPU budget. Usernames are therefore permanent.
+ */
+const username = z.string().regex(/^[a-zA-Z0-9_]{3,24}$/, "use 3–24 letters, numbers or underscores");
+const key = z.string().regex(/^[0-9a-f]{64}$/);
+const hashKey = (salt: string, k: string) => sha256(`${salt}:${k}`);
+const YEAR = 365 * 86400_000;
+
+async function startSession(c: Ctx, userId: string) {
+  const token = randomHex(32);
+  await c.env.DB.prepare("INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?,?,?)").bind(await sha256(token), userId, now() + YEAR).run();
+  setCookie(c, SESSION_COOKIE, token, {
+    httpOnly: true, sameSite: "Lax", path: "/", maxAge: YEAR / 1000, secure: new URL(c.req.url).protocol === "https:",
+  });
+}
+const throttle = async (c: Ctx) => {
+  if (!(await c.env.AUTH_LIMIT.limit({ key: clientIp(c) })).success) fail(429, "Too many attempts. Wait a minute and try again.");
+};
+
+export const authRoutes = new Hono<App>()
+  .get("/me", async (c) => {
+    const u = c.get("user");
+    if (!u) return c.json({ user: null });
+    const row = await c.env.DB.prepare(
+      `SELECT bio, tip_url, advanced, (SELECT COUNT(*) FROM notifications WHERE user_id = ?1 AND read = 0) AS unread,
+        (SELECT COUNT(*) FROM messages WHERE to_id = ?1 AND read = 0) AS unread_messages FROM users WHERE id = ?1`,
+    ).bind(u.id).first();
+    return c.json({ user: { ...u, ...row, admin: isAdmin(c.env, u) } });
+  })
+  .post("/signup", async (c) => {
+    await throttle(c);
+    const b = await body(c, z.object({ username, key, agree: z.literal(true) }));
+    const id = newId();
+    const salt = randomHex(16);
+    const res = await c.env.DB.prepare(
+      "INSERT INTO users (id, username, display_name, pass_salt, pass_hash, recovery_hash, created_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT DO NOTHING",
+    ).bind(id, b.username, b.username, salt, await hashKey(salt, b.key), "", now()).run();
+    if (!res.meta.changes) fail(409, "That username is taken.");
+    await startSession(c, id);
+    return c.json({ ok: true });
+  })
+  // Optional, from Settings. Making a new code replaces the old one; an empty hash never matches.
+  .post("/recovery-code", async (c) => {
+    await throttle(c);
+    const u = need(c);
+    const { key: k } = await body(c, z.object({ key }));
+    const row = await c.env.DB.prepare("SELECT pass_salt, pass_hash FROM users WHERE id = ?").bind(u.id).first<{ pass_salt: string; pass_hash: string }>();
+    if (!row || !safeEqual(row.pass_hash, await hashKey(row.pass_salt, k))) fail(401, "Wrong password.");
+    const code = randomHex(16);
+    await c.env.DB.prepare("UPDATE users SET recovery_hash = ? WHERE id = ?").bind(await sha256(code), u.id).run();
+    return c.json({ code });
+  })
+  .post("/login", async (c) => {
+    await throttle(c);
+    const b = await body(c, z.object({ username, key }));
+    const u = await c.env.DB.prepare("SELECT id, pass_salt, pass_hash, banned FROM users WHERE username = ?").bind(b.username)
+      .first<{ id: string; pass_salt: string; pass_hash: string; banned: number }>();
+    if (!u || !safeEqual(u.pass_hash, await hashKey(u.pass_salt, b.key))) return fail(401, "Wrong username or password.");
+    if (u.banned) fail(403, "This account has been suspended.");
+    await startSession(c, u.id);
+    return c.json({ ok: true });
+  })
+  .post("/recover", async (c) => {
+    await throttle(c);
+    const b = await body(c, z.object({ username, code: z.string().max(80), key }));
+    const salt = randomHex(16);
+    const u = await c.env.DB.prepare(
+      "UPDATE users SET pass_salt = ?, pass_hash = ?, recovery_hash = '' WHERE username = ? AND recovery_hash = ? RETURNING id",
+    ).bind(salt, await hashKey(salt, b.key), b.username, await sha256(b.code.replace(/[^0-9a-f]/gi, "").toLowerCase())).first<{ id: string }>();
+    if (!u) return fail(401, "That username and recovery code don't match.");
+    await c.env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(u.id).run();
+    await startSession(c, u.id);
+    return c.json({ ok: true });
+  })
+  .post("/logout", async (c) => {
+    const token = getCookie(c, SESSION_COOKIE);
+    if (token) await c.env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256(token)).run();
+    deleteCookie(c, SESSION_COOKIE, { path: "/" });
+    return c.json({ ok: true });
+  })
+  .patch("/me", async (c) => {
+    const u = need(c);
+    const b = await body(c, z.object({
+      display_name: z.string().trim().min(1).max(40),
+      bio: z.string().trim().max(400),
+      tip_url: z.union([z.literal(""), z.url({ protocol: /^https$/ }).max(200)]),
+      avatar_id: z.string().max(40).nullable(),
+    }));
+    if (b.avatar_id !== u.avatar_id) {
+      if (b.avatar_id) await addRefs(c, [b.avatar_id], "avatar", u.id);
+      if (u.avatar_id) {
+        await c.env.DB.prepare("DELETE FROM asset_refs WHERE asset_id = ? AND kind = 'avatar' AND ref_id = ?").bind(u.avatar_id, u.id).run();
+        await collect(c.env, [u.avatar_id]);
+      }
+    }
+    await c.env.DB.prepare("UPDATE users SET display_name = ?, bio = ?, tip_url = ?, avatar_id = ? WHERE id = ?")
+      .bind(b.display_name, b.bio, b.tip_url, b.avatar_id, u.id).run();
+    return c.json({ ok: true });
+  })
+  .patch("/me/advanced", async (c) => {
+    const u = need(c);
+    const { on } = await body(c, z.object({ on: z.boolean() }));
+    await c.env.DB.prepare("UPDATE users SET advanced = ? WHERE id = ?").bind(on ? 1 : 0, u.id).run();
+    return c.json({ ok: true });
+  })
+  .delete("/me", async (c) => {
+    const u = need(c);
+    const { key: k } = await body(c, z.object({ key }));
+    const row = await c.env.DB.prepare("SELECT pass_salt, pass_hash FROM users WHERE id = ?").bind(u.id).first<{ pass_salt: string; pass_hash: string }>();
+    if (!row || !safeEqual(row.pass_hash, await hashKey(row.pass_salt, k))) fail(401, "Wrong password.");
+    const posts = await c.env.DB.prepare("SELECT id FROM posts WHERE user_id = ?").bind(u.id).all<{ id: string }>();
+    for (const p of posts.results) await deletePost(c.env, p.id);
+    const projects = await c.env.DB.prepare("SELECT id FROM projects WHERE owner_id = ?").bind(u.id).all<{ id: string }>();
+    for (const p of projects.results) await deleteProject(c.env, p.id);
+    await dropRefs(c.env, ["avatar"], u.id);
+    // Files other people still use in shared projects or remixes would vanish with the account, so
+    // the row is anonymised instead of deleted when any remain.
+    const left = await c.env.DB.prepare("SELECT 1 FROM assets a JOIN asset_refs r ON r.asset_id = a.id WHERE a.user_id = ?").bind(u.id).first();
+    if (left) {
+      await c.env.DB.batch([
+        c.env.DB.prepare("UPDATE users SET username = ?1, display_name = 'Deleted user', bio = '', tip_url = '', avatar_id = NULL, pass_hash = '', recovery_hash = '', banned = 1 WHERE id = ?2").bind(`deleted_${u.id.slice(0, 12)}`, u.id),
+        ...["sessions", "likes", "comments", "blocks", "project_members", "group_members", "notifications"].map((t) => c.env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(u.id)),
+        c.env.DB.prepare("DELETE FROM follows WHERE user_id = ?1 OR follower_id = ?1").bind(u.id),
+        c.env.DB.prepare("DELETE FROM messages WHERE from_id = ?1 OR to_id = ?1").bind(u.id),
+        c.env.DB.prepare("DELETE FROM groups WHERE owner_id = ?").bind(u.id),
+      ]);
+    } else {
+      const mine = await c.env.DB.prepare("SELECT id FROM assets WHERE user_id = ?").bind(u.id).all<{ id: string }>();
+      await collect(c.env, mine.results.map((a) => a.id));
+      await c.env.DB.prepare("DELETE FROM users WHERE id = ?").bind(u.id).run();
+    }
+    deleteCookie(c, SESSION_COOKIE, { path: "/" });
+    return c.json({ ok: true });
+  });

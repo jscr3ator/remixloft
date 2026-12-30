@@ -1,0 +1,6477 @@
+{
+ "instruments": [
+  {
+   "id": "rec-grand",
+   "name": "Concert grand",
+   "group": "Keys",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": false,
+   "licence": "licences/SalamanderGrandPiano.txt",
+   "files": [
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A0v2.flac",
+     "bytes": 2179707,
+     "root": 21,
+     "keys": [
+      0,
+      24
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#1v2.flac",
+     "bytes": 2497323,
+     "root": 27,
+     "keys": [
+      25,
+      30
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A1v2.flac",
+     "bytes": 2186772,
+     "root": 33,
+     "keys": [
+      31,
+      36
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#2v2.flac",
+     "bytes": 2295789,
+     "root": 39,
+     "keys": [
+      37,
+      42
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A2v2.flac",
+     "bytes": 1856830,
+     "root": 45,
+     "keys": [
+      43,
+      48
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#3v2.flac",
+     "bytes": 1580308,
+     "root": 51,
+     "keys": [
+      49,
+      54
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A3v2.flac",
+     "bytes": 1568956,
+     "root": 57,
+     "keys": [
+      55,
+      60
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#4v2.flac",
+     "bytes": 1365324,
+     "root": 63,
+     "keys": [
+      61,
+      66
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A4v2.flac",
+     "bytes": 1308537,
+     "root": 69,
+     "keys": [
+      67,
+      72
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#5v2.flac",
+     "bytes": 1226144,
+     "root": 75,
+     "keys": [
+      73,
+      78
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A5v2.flac",
+     "bytes": 692482,
+     "root": 81,
+     "keys": [
+      79,
+      84
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#6v2.flac",
+     "bytes": 745050,
+     "root": 87,
+     "keys": [
+      85,
+      90
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A6v2.flac",
+     "bytes": 571359,
+     "root": 93,
+     "keys": [
+      91,
+      96
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#7v2.flac",
+     "bytes": 497381,
+     "root": 99,
+     "keys": [
+      97,
+      102
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A7v2.flac",
+     "bytes": 330590,
+     "root": 105,
+     "keys": [
+      103,
+      127
+     ],
+     "range": [
+      0,
+      44
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A0v6.flac",
+     "bytes": 2634082,
+     "root": 21,
+     "keys": [
+      0,
+      24
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#1v6.flac",
+     "bytes": 2851218,
+     "root": 27,
+     "keys": [
+      25,
+      30
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A1v6.flac",
+     "bytes": 2691797,
+     "root": 33,
+     "keys": [
+      31,
+      36
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#2v6.flac",
+     "bytes": 2571610,
+     "root": 39,
+     "keys": [
+      37,
+      42
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A2v6.flac",
+     "bytes": 1877093,
+     "root": 45,
+     "keys": [
+      43,
+      48
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#3v6.flac",
+     "bytes": 1745644,
+     "root": 51,
+     "keys": [
+      49,
+      54
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A3v6.flac",
+     "bytes": 1763993,
+     "root": 57,
+     "keys": [
+      55,
+      60
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#4v6.flac",
+     "bytes": 1526123,
+     "root": 63,
+     "keys": [
+      61,
+      66
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A4v6.flac",
+     "bytes": 1412851,
+     "root": 69,
+     "keys": [
+      67,
+      72
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#5v6.flac",
+     "bytes": 1274068,
+     "root": 75,
+     "keys": [
+      73,
+      78
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A5v6.flac",
+     "bytes": 1023382,
+     "root": 81,
+     "keys": [
+      79,
+      84
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#6v6.flac",
+     "bytes": 748419,
+     "root": 87,
+     "keys": [
+      85,
+      90
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A6v6.flac",
+     "bytes": 651860,
+     "root": 93,
+     "keys": [
+      91,
+      96
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#7v6.flac",
+     "bytes": 461818,
+     "root": 99,
+     "keys": [
+      97,
+      102
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A7v6.flac",
+     "bytes": 360892,
+     "root": 105,
+     "keys": [
+      103,
+      127
+     ],
+     "range": [
+      45,
+      70
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A0v10.flac",
+     "bytes": 2799401,
+     "root": 21,
+     "keys": [
+      0,
+      22
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C1v10.flac",
+     "bytes": 2522080,
+     "root": 24,
+     "keys": [
+      23,
+      25
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#1v10.flac",
+     "bytes": 2876881,
+     "root": 27,
+     "keys": [
+      26,
+      28
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#1v10.flac",
+     "bytes": 2690006,
+     "root": 30,
+     "keys": [
+      29,
+      31
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A1v10.flac",
+     "bytes": 2709073,
+     "root": 33,
+     "keys": [
+      32,
+      34
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C2v10.flac",
+     "bytes": 2571694,
+     "root": 36,
+     "keys": [
+      35,
+      37
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#2v10.flac",
+     "bytes": 2606773,
+     "root": 39,
+     "keys": [
+      38,
+      40
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#2v10.flac",
+     "bytes": 2343261,
+     "root": 42,
+     "keys": [
+      41,
+      43
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A2v10.flac",
+     "bytes": 1931380,
+     "root": 45,
+     "keys": [
+      44,
+      46
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C3v10.flac",
+     "bytes": 1745075,
+     "root": 48,
+     "keys": [
+      47,
+      49
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#3v10.flac",
+     "bytes": 1809266,
+     "root": 51,
+     "keys": [
+      50,
+      52
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#3v10.flac",
+     "bytes": 1816439,
+     "root": 54,
+     "keys": [
+      53,
+      55
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A3v10.flac",
+     "bytes": 1758312,
+     "root": 57,
+     "keys": [
+      56,
+      58
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C4v10.flac",
+     "bytes": 1817704,
+     "root": 60,
+     "keys": [
+      59,
+      61
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#4v10.flac",
+     "bytes": 1553345,
+     "root": 63,
+     "keys": [
+      62,
+      64
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#4v10.flac",
+     "bytes": 1495027,
+     "root": 66,
+     "keys": [
+      65,
+      67
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A4v10.flac",
+     "bytes": 1442501,
+     "root": 69,
+     "keys": [
+      68,
+      70
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C5v10.flac",
+     "bytes": 1545522,
+     "root": 72,
+     "keys": [
+      71,
+      73
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#5v10.flac",
+     "bytes": 1299972,
+     "root": 75,
+     "keys": [
+      74,
+      76
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#5v10.flac",
+     "bytes": 1147890,
+     "root": 78,
+     "keys": [
+      77,
+      79
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A5v10.flac",
+     "bytes": 1123676,
+     "root": 81,
+     "keys": [
+      80,
+      82
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C6v10.flac",
+     "bytes": 692563,
+     "root": 84,
+     "keys": [
+      83,
+      85
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#6v10.flac",
+     "bytes": 783385,
+     "root": 87,
+     "keys": [
+      86,
+      88
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#6v10.flac",
+     "bytes": 696164,
+     "root": 90,
+     "keys": [
+      89,
+      91
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A6v10.flac",
+     "bytes": 677301,
+     "root": 93,
+     "keys": [
+      92,
+      94
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C7v10.flac",
+     "bytes": 459825,
+     "root": 96,
+     "keys": [
+      95,
+      97
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#7v10.flac",
+     "bytes": 489991,
+     "root": 99,
+     "keys": [
+      98,
+      100
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#7v10.flac",
+     "bytes": 573186,
+     "root": 102,
+     "keys": [
+      101,
+      103
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A7v10.flac",
+     "bytes": 377699,
+     "root": 105,
+     "keys": [
+      104,
+      106
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C8v10.flac",
+     "bytes": 412965,
+     "root": 108,
+     "keys": [
+      107,
+      127
+     ],
+     "range": [
+      71,
+      100
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A0v14.flac",
+     "bytes": 2730478,
+     "root": 21,
+     "keys": [
+      0,
+      22
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C1v14.flac",
+     "bytes": 2584712,
+     "root": 24,
+     "keys": [
+      23,
+      25
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#1v14.flac",
+     "bytes": 2933400,
+     "root": 27,
+     "keys": [
+      26,
+      28
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#1v14.flac",
+     "bytes": 2765040,
+     "root": 30,
+     "keys": [
+      29,
+      31
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A1v14.flac",
+     "bytes": 2782403,
+     "root": 33,
+     "keys": [
+      32,
+      34
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C2v14.flac",
+     "bytes": 2642260,
+     "root": 36,
+     "keys": [
+      35,
+      37
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#2v14.flac",
+     "bytes": 2621999,
+     "root": 39,
+     "keys": [
+      38,
+      40
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#2v14.flac",
+     "bytes": 2405155,
+     "root": 42,
+     "keys": [
+      41,
+      43
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A2v14.flac",
+     "bytes": 1991765,
+     "root": 45,
+     "keys": [
+      44,
+      46
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C3v14.flac",
+     "bytes": 1801932,
+     "root": 48,
+     "keys": [
+      47,
+      49
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#3v14.flac",
+     "bytes": 1842436,
+     "root": 51,
+     "keys": [
+      50,
+      52
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#3v14.flac",
+     "bytes": 1830639,
+     "root": 54,
+     "keys": [
+      53,
+      55
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A3v14.flac",
+     "bytes": 1814660,
+     "root": 57,
+     "keys": [
+      56,
+      58
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C4v14.flac",
+     "bytes": 1787908,
+     "root": 60,
+     "keys": [
+      59,
+      61
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#4v14.flac",
+     "bytes": 1691587,
+     "root": 63,
+     "keys": [
+      62,
+      64
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#4v14.flac",
+     "bytes": 1571127,
+     "root": 66,
+     "keys": [
+      65,
+      67
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A4v14.flac",
+     "bytes": 1480560,
+     "root": 69,
+     "keys": [
+      68,
+      70
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C5v14.flac",
+     "bytes": 1534248,
+     "root": 72,
+     "keys": [
+      71,
+      73
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#5v14.flac",
+     "bytes": 1371140,
+     "root": 75,
+     "keys": [
+      74,
+      76
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#5v14.flac",
+     "bytes": 1238210,
+     "root": 78,
+     "keys": [
+      77,
+      79
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A5v14.flac",
+     "bytes": 1162414,
+     "root": 81,
+     "keys": [
+      80,
+      82
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C6v14.flac",
+     "bytes": 709598,
+     "root": 84,
+     "keys": [
+      83,
+      85
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#6v14.flac",
+     "bytes": 784144,
+     "root": 87,
+     "keys": [
+      86,
+      88
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#6v14.flac",
+     "bytes": 703793,
+     "root": 90,
+     "keys": [
+      89,
+      91
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A6v14.flac",
+     "bytes": 691884,
+     "root": 93,
+     "keys": [
+      92,
+      94
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C7v14.flac",
+     "bytes": 427030,
+     "root": 96,
+     "keys": [
+      95,
+      97
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/D#7v14.flac",
+     "bytes": 493124,
+     "root": 99,
+     "keys": [
+      98,
+      100
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/F#7v14.flac",
+     "bytes": 580297,
+     "root": 102,
+     "keys": [
+      101,
+      103
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/A7v14.flac",
+     "bytes": 363441,
+     "root": 105,
+     "keys": [
+      104,
+      106
+     ],
+     "range": [
+      101,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/SalamanderGrandPiano",
+     "path": "Samples/C8v14.flac",
+     "bytes": 455589,
+     "root": 108,
+     "keys": [
+      107,
+      127
+     ],
+     "range": [
+      101,
+      127
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rec-upright",
+   "name": "Upright piano",
+   "group": "Keys",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": false,
+   "licence": "listings/VSCO-2-CE.licence.txt",
+   "files": [
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C1_f_RR1.wav",
+     "bytes": 3130978,
+     "root": 24,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C1_pp_RR1.wav",
+     "bytes": 1331494,
+     "root": 24,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C2_f_RR1.wav",
+     "bytes": 3811820,
+     "root": 36,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+     "bytes": 1866674,
+     "root": 36,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C3_f_RR1.wav",
+     "bytes": 3518256,
+     "root": 48,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+     "bytes": 1252962,
+     "root": 48,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C4_f_RR1.wav",
+     "bytes": 3262386,
+     "root": 60,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+     "bytes": 1948154,
+     "root": 60,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C5_f_RR1.wav",
+     "bytes": 1910466,
+     "root": 72,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+     "bytes": 1573878,
+     "root": 72,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C6_f_RR1.wav",
+     "bytes": 1184214,
+     "root": 84,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C6_pp_RR1.wav",
+     "bytes": 1019544,
+     "root": 84,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C7_f_RR1.wav",
+     "bytes": 670740,
+     "root": 96,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_C7_pp_RR1.wav",
+     "bytes": 502340,
+     "root": 96,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G1_pp_RR1.wav",
+     "bytes": 1363468,
+     "root": 31,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G2_f_RR1.wav",
+     "bytes": 3562426,
+     "root": 43,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+     "bytes": 2302416,
+     "root": 43,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G3_f_RR1.wav",
+     "bytes": 3996466,
+     "root": 55,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+     "bytes": 1805230,
+     "root": 55,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G4_f_RR1.wav",
+     "bytes": 2362410,
+     "root": 67,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+     "bytes": 1840722,
+     "root": 67,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G5_f_RR1.wav",
+     "bytes": 1538602,
+     "root": 79,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G5_pp_RR1.wav",
+     "bytes": 1531990,
+     "root": 79,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G6_f_RR1.wav",
+     "bytes": 810946,
+     "root": 91,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G6_pp_RR1.wav",
+     "bytes": 623248,
+     "root": 91,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G7_f_RR1.wav",
+     "bytes": 502066,
+     "root": 103,
+     "velocity": 2,
+     "instrument": "rec-upright",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Upright Nr1/UR1_G7_pp_RR1.wav",
+     "bytes": 297872,
+     "root": 103,
+     "velocity": 1,
+     "instrument": "rec-upright",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-tines",
+   "name": "Electric piano",
+   "group": "Keys",
+   "gain": 1,
+   "release": 0.25,
+   "loop": false,
+   "files": [
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_029__F1_1-ST.flac",
+     "bytes": 640325,
+     "root": 29,
+     "keys": [
+      0,
+      32
+     ],
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_029__F1_3-ST.flac",
+     "bytes": 588582,
+     "root": 29,
+     "keys": [
+      0,
+      32
+     ],
+     "range": [
+      51,
+      95
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_029__F1_5-ST.flac",
+     "bytes": 796998,
+     "root": 29,
+     "keys": [
+      0,
+      32
+     ],
+     "range": [
+      96,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_035__B1_1-ST.flac",
+     "bytes": 731690,
+     "root": 35,
+     "keys": [
+      33,
+      37
+     ],
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_035__B1_3-ST.flac",
+     "bytes": 691975,
+     "root": 35,
+     "keys": [
+      33,
+      37
+     ],
+     "range": [
+      51,
+      95
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_035__B1_5-ST.flac",
+     "bytes": 996861,
+     "root": 35,
+     "keys": [
+      33,
+      37
+     ],
+     "range": [
+      96,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_040__E2_1-ST.flac",
+     "bytes": 574713,
+     "root": 40,
+     "keys": [
+      38,
+      42
+     ],
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_040__E2_3-ST.flac",
+     "bytes": 846363,
+     "root": 40,
+     "keys": [
+      38,
+      42
+     ],
+     "range": [
+      51,
+      95
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_040__E2_5-ST.flac",
+     "bytes": 1078705,
+     "root": 40,
+     "keys": [
+      38,
+      42
+     ],
+     "range": [
+      96,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_045__A2_1-ST.flac",
+     "bytes": 734554,
+     "root": 45,
+     "keys": [
+      43,
+      47
+     ],
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_045__A2_3-ST.flac",
+     "bytes": 772088,
+     "root": 45,
+     "keys": [
+      43,
+      47
+     ],
+     "range": [
+      51,
+      95
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_045__A2_5-ST.flac",
+     "bytes": 1070015,
+     "root": 45,
+     "keys": [
+      43,
+      47
+     ],
+     "range": [
+      96,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_050__D3_1-ST.flac",
+     "bytes": 549049,
+     "root": 50,
+     "keys": [
+      48,
+      52
+     ],
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_050__D3_3-ST.flac",
+     "bytes": 770154,
+     "root": 50,
+     "keys": [
+      48,
+      52
+     ],
+     "range": [
+      51,
+      95
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_050__D3_5-ST.flac",
+     "bytes": 901889,
+     "root": 50,
+     "keys": [
+      48,
+      52
+     ],
+     "range": [
+      96,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_055__G3_1-ST.flac",
+     "bytes": 622122,
+     "root": 55,
+     "keys": [
+      53,
+      57
+     ],
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_055__G3_3-ST.flac",
+     "bytes": 832801,
+     "root": 55,
+     "keys": [
+      53,
+      57
+     ],
+     "range": [
+      51,
+      95
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_055__G3_5-ST.flac",
+     "bytes": 890176,
+     "root": 55,
+     "keys": [
+      53,
+      57
+     ],
+     "range": [
+      96,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_059__B3_1-ST.flac",
+     "bytes": 497213,
+     "root": 59,
+     "keys": [
+      58,
+      60
+     ],
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_059__B3_3-ST.flac",
+     "bytes": 528039,
+     "root": 59,
+     "keys": [
+      58,
+      60
+     ],
+     "range": [
+      51,
+      95
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_059__B3_5-ST.flac",
+     "bytes": 762569,
+     "root": 59,
+     "keys": [
+      58,
+      60
+     ],
+     "range": [
+      96,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_062__D4_1-ST.flac",
+     "bytes": 545833,
+     "root": 62,
+     "keys": [
+      61,
+      63
+     ],
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_062__D4_3-ST.flac",
+     "bytes": 696791,
+     "root": 62,
+     "keys": [
+      61,
+      63
+     ],
+     "range": [
+      51,
+      95
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_062__D4_5-ST.flac",
+     "bytes": 781779,
+     "root": 62,
+     "keys": [
+      61,
+      63
+     ],
+     "range": [
+      96,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_065__F4_1-ST.flac",
+     "bytes": 480416,
+     "root": 65,
+     "keys": [
+      64,
+      68
+     ],
+     "range": [
+      0,
+      50
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_065__F4_3-ST.flac",
+     "bytes": 638913,
+     "root": 65,
+     "keys": [
+      64,
+      68
+     ],
+     "range": [
+      51,
+      95
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_065__F4_5-ST.flac",
+     "bytes": 662367,
+     "root": 65,
+     "keys": [
+      64,
+      68
+     ],
+     "range": [
+      96,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_071__B4_2-ST.flac",
+     "bytes": 480913,
+     "root": 71,
+     "keys": [
+      69,
+      73
+     ],
+     "range": [
+      0,
+      68
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_071__B4_4-ST.flac",
+     "bytes": 557889,
+     "root": 71,
+     "keys": [
+      69,
+      73
+     ],
+     "range": [
+      69,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_071__B4_5-ST.flac",
+     "bytes": 578647,
+     "root": 71,
+     "keys": [
+      69,
+      73
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_076__E5_2-ST.flac",
+     "bytes": 279539,
+     "root": 76,
+     "keys": [
+      74,
+      78
+     ],
+     "range": [
+      0,
+      68
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_076__E5_4-ST.flac",
+     "bytes": 247701,
+     "root": 76,
+     "keys": [
+      74,
+      78
+     ],
+     "range": [
+      69,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_076__E5_5-ST.flac",
+     "bytes": 234128,
+     "root": 76,
+     "keys": [
+      74,
+      78
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_081__A5_2-ST.flac",
+     "bytes": 296091,
+     "root": 81,
+     "keys": [
+      79,
+      83
+     ],
+     "range": [
+      0,
+      68
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_081__A5_4-ST.flac",
+     "bytes": 357431,
+     "root": 81,
+     "keys": [
+      79,
+      83
+     ],
+     "range": [
+      69,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_081__A5_5-ST.flac",
+     "bytes": 383241,
+     "root": 81,
+     "keys": [
+      79,
+      83
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_086__D6_2-ST.flac",
+     "bytes": 285907,
+     "root": 86,
+     "keys": [
+      84,
+      88
+     ],
+     "range": [
+      0,
+      68
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_086__D6_4-ST.flac",
+     "bytes": 328009,
+     "root": 86,
+     "keys": [
+      84,
+      88
+     ],
+     "range": [
+      69,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_086__D6_5-ST.flac",
+     "bytes": 319402,
+     "root": 86,
+     "keys": [
+      84,
+      88
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_091__G6_2-ST.flac",
+     "bytes": 133235,
+     "root": 91,
+     "keys": [
+      89,
+      93
+     ],
+     "range": [
+      0,
+      68
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_091__G6_4-ST.flac",
+     "bytes": 143478,
+     "root": 91,
+     "keys": [
+      89,
+      93
+     ],
+     "range": [
+      69,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_091__G6_5-ST.flac",
+     "bytes": 160431,
+     "root": 91,
+     "keys": [
+      89,
+      93
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_096__C7_2-ST.flac",
+     "bytes": 63617,
+     "root": 96,
+     "keys": [
+      94,
+      127
+     ],
+     "range": [
+      0,
+      68
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_096__C7_4-ST.flac",
+     "bytes": 65104,
+     "root": 96,
+     "keys": [
+      94,
+      127
+     ],
+     "range": [
+      69,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/jlearman.jRhodes3d",
+     "path": "jRhodes3d-st/A_096__C7_5-ST.flac",
+     "bytes": 64058,
+     "root": 96,
+     "keys": [
+      94,
+      127
+     ],
+     "range": [
+      106,
+      127
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rec-reeds",
+   "name": "Reed piano",
+   "group": "Keys",
+   "gain": 1,
+   "release": 0.2,
+   "loop": false,
+   "files": [
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/a1pp.flac",
+     "bytes": 48339,
+     "root": 33,
+     "keys": [
+      0,
+      34
+     ],
+     "range": [
+      0,
+      42
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/a1mp.flac",
+     "bytes": 57475,
+     "root": 33,
+     "keys": [
+      0,
+      34
+     ],
+     "range": [
+      43,
+      76
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/a1f.flac",
+     "bytes": 82944,
+     "root": 33,
+     "keys": [
+      0,
+      34
+     ],
+     "range": [
+      77,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/a1ff.flac",
+     "bytes": 105352,
+     "root": 33,
+     "keys": [
+      0,
+      34
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/c2f.flac",
+     "bytes": 92770,
+     "root": 36,
+     "keys": [
+      35,
+      38
+     ],
+     "range": [
+      0,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/c2ff.flac",
+     "bytes": 116608,
+     "root": 36,
+     "keys": [
+      35,
+      38
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/e2mp.flac",
+     "bytes": 44472,
+     "root": 40,
+     "keys": [
+      39,
+      42
+     ],
+     "range": [
+      0,
+      76
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/f2f.flac",
+     "bytes": 89272,
+     "root": 41,
+     "keys": [
+      39,
+      42
+     ],
+     "range": [
+      77,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/f2ff.flac",
+     "bytes": 125681,
+     "root": 41,
+     "keys": [
+      39,
+      42
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/ab2pp.flac",
+     "bytes": 66420,
+     "root": 44,
+     "keys": [
+      43,
+      45
+     ],
+     "range": [
+      0,
+      42
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/a2mp.flac",
+     "bytes": 47711,
+     "root": 45,
+     "keys": [
+      43,
+      45
+     ],
+     "range": [
+      43,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/b2f.flac",
+     "bytes": 76172,
+     "root": 47,
+     "keys": [
+      46,
+      49
+     ],
+     "range": [
+      0,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/b2ff.flac",
+     "bytes": 94318,
+     "root": 47,
+     "keys": [
+      46,
+      49
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/eb3pp.flac",
+     "bytes": 42992,
+     "root": 51,
+     "keys": [
+      50,
+      53
+     ],
+     "range": [
+      0,
+      42
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/eb3mp.flac",
+     "bytes": 45305,
+     "root": 51,
+     "keys": [
+      50,
+      53
+     ],
+     "range": [
+      43,
+      76
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/e3f.flac",
+     "bytes": 56270,
+     "root": 52,
+     "keys": [
+      50,
+      53
+     ],
+     "range": [
+      77,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/e3ff.flac",
+     "bytes": 75586,
+     "root": 52,
+     "keys": [
+      50,
+      53
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/ab3pp.flac",
+     "bytes": 26084,
+     "root": 56,
+     "keys": [
+      54,
+      58
+     ],
+     "range": [
+      0,
+      42
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/ab3mp.flac",
+     "bytes": 56479,
+     "root": 56,
+     "keys": [
+      54,
+      58
+     ],
+     "range": [
+      43,
+      76
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/ab3f.flac",
+     "bytes": 60967,
+     "root": 56,
+     "keys": [
+      54,
+      58
+     ],
+     "range": [
+      77,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/ab3ff.flac",
+     "bytes": 80959,
+     "root": 56,
+     "keys": [
+      54,
+      58
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db4pp.flac",
+     "bytes": 35255,
+     "root": 61,
+     "keys": [
+      59,
+      63
+     ],
+     "range": [
+      0,
+      42
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db4mp.flac",
+     "bytes": 47182,
+     "root": 61,
+     "keys": [
+      59,
+      63
+     ],
+     "range": [
+      43,
+      76
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db4f.flac",
+     "bytes": 64401,
+     "root": 61,
+     "keys": [
+      59,
+      63
+     ],
+     "range": [
+      77,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db4ff.flac",
+     "bytes": 77533,
+     "root": 61,
+     "keys": [
+      59,
+      63
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/e4ff.flac",
+     "bytes": 74051,
+     "root": 64,
+     "keys": [
+      64,
+      66
+     ],
+     "range": [
+      90,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/gb4mp.flac",
+     "bytes": 37773,
+     "root": 66,
+     "keys": [
+      64,
+      66
+     ],
+     "range": [
+      0,
+      89
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/g4pp.flac",
+     "bytes": 27051,
+     "root": 67,
+     "keys": [
+      67,
+      69
+     ],
+     "range": [
+      0,
+      58
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/g4ff.flac",
+     "bytes": 54754,
+     "root": 67,
+     "keys": [
+      67,
+      69
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/ab4f.flac",
+     "bytes": 67295,
+     "root": 68,
+     "keys": [
+      67,
+      69
+     ],
+     "range": [
+      59,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/b4mp.flac",
+     "bytes": 25935,
+     "root": 71,
+     "keys": [
+      70,
+      72
+     ],
+     "range": [
+      0,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db5pp.flac",
+     "bytes": 15919,
+     "root": 73,
+     "keys": [
+      73,
+      76
+     ],
+     "range": [
+      0,
+      42
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db5mp.flac",
+     "bytes": 31992,
+     "root": 73,
+     "keys": [
+      73,
+      76
+     ],
+     "range": [
+      43,
+      76
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db5f.flac",
+     "bytes": 58401,
+     "root": 73,
+     "keys": [
+      73,
+      76
+     ],
+     "range": [
+      77,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db5ff.flac",
+     "bytes": 48573,
+     "root": 73,
+     "keys": [
+      73,
+      76
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/g5mp.flac",
+     "bytes": 23809,
+     "root": 79,
+     "keys": [
+      77,
+      82
+     ],
+     "range": [
+      0,
+      76
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/g5f.flac",
+     "bytes": 35062,
+     "root": 79,
+     "keys": [
+      77,
+      82
+     ],
+     "range": [
+      77,
+      105
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/g5ff.flac",
+     "bytes": 30552,
+     "root": 79,
+     "keys": [
+      77,
+      82
+     ],
+     "range": [
+      106,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db6mp.flac",
+     "bytes": 38353,
+     "root": 85,
+     "keys": [
+      83,
+      88
+     ],
+     "range": [
+      0,
+      76
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/db6f.flac",
+     "bytes": 34214,
+     "root": 85,
+     "keys": [
+      83,
+      88
+     ],
+     "range": [
+      77,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/ab6mp.flac",
+     "bytes": 31738,
+     "root": 92,
+     "keys": [
+      89,
+      127
+     ],
+     "range": [
+      0,
+      76
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Wurlitzer EP200/Samples/ab6f.flac",
+     "bytes": 39063,
+     "root": 92,
+     "keys": [
+      89,
+      127
+     ],
+     "range": [
+      77,
+      127
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rec-pianet",
+   "name": "Soft electric piano",
+   "group": "Keys",
+   "gain": 1,
+   "release": 0.15,
+   "loop": false,
+   "files": [
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/29_F1_P.flac",
+     "bytes": 647177,
+     "root": 29,
+     "keys": [
+      0,
+      31
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/29_F1_FF.flac",
+     "bytes": 610186,
+     "root": 29,
+     "keys": [
+      0,
+      31
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/33_A1_P.flac",
+     "bytes": 466932,
+     "root": 33,
+     "keys": [
+      32,
+      35
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/33_A1_FF.flac",
+     "bytes": 505871,
+     "root": 33,
+     "keys": [
+      32,
+      35
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/37_C#2_P.flac",
+     "bytes": 365694,
+     "root": 37,
+     "keys": [
+      36,
+      39
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/37_C#2_FF.flac",
+     "bytes": 320302,
+     "root": 37,
+     "keys": [
+      36,
+      39
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/41_F2_P.flac",
+     "bytes": 294158,
+     "root": 41,
+     "keys": [
+      40,
+      43
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/41_F2_FF.flac",
+     "bytes": 280441,
+     "root": 41,
+     "keys": [
+      40,
+      43
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/45_A2_P.flac",
+     "bytes": 284619,
+     "root": 45,
+     "keys": [
+      44,
+      46
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/45_A2_FF.flac",
+     "bytes": 259508,
+     "root": 45,
+     "keys": [
+      44,
+      46
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/47_B2_FF.flac",
+     "bytes": 307765,
+     "root": 47,
+     "keys": [
+      47,
+      48
+     ],
+     "range": [
+      0,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/49_C#3_P.flac",
+     "bytes": 277358,
+     "root": 49,
+     "keys": [
+      49,
+      50
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/49_C#3_FF.flac",
+     "bytes": 239383,
+     "root": 49,
+     "keys": [
+      49,
+      50
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/52_E3_P.flac",
+     "bytes": 235799,
+     "root": 52,
+     "keys": [
+      51,
+      54
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/53_F3_FF.flac",
+     "bytes": 148301,
+     "root": 53,
+     "keys": [
+      51,
+      54
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/57_A3_P.flac",
+     "bytes": 265167,
+     "root": 57,
+     "keys": [
+      55,
+      59
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/57_A3_FF.flac",
+     "bytes": 280356,
+     "root": 57,
+     "keys": [
+      55,
+      59
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/61_C#4_P.flac",
+     "bytes": 212004,
+     "root": 61,
+     "keys": [
+      60,
+      63
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/61_C#4_FF.flac",
+     "bytes": 249248,
+     "root": 61,
+     "keys": [
+      60,
+      63
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/65_F4_P.flac",
+     "bytes": 157540,
+     "root": 65,
+     "keys": [
+      64,
+      67
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/65_F4_FF.flac",
+     "bytes": 179811,
+     "root": 65,
+     "keys": [
+      64,
+      67
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/69_A4_P.flac",
+     "bytes": 144325,
+     "root": 69,
+     "keys": [
+      68,
+      71
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/69_A4_FF.flac",
+     "bytes": 117369,
+     "root": 69,
+     "keys": [
+      68,
+      71
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/73_C#5_P.flac",
+     "bytes": 150197,
+     "root": 73,
+     "keys": [
+      72,
+      75
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/73_C#5_FF.flac",
+     "bytes": 148957,
+     "root": 73,
+     "keys": [
+      72,
+      75
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/77_F5_P.flac",
+     "bytes": 106330,
+     "root": 77,
+     "keys": [
+      76,
+      79
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/77_F5_FF.flac",
+     "bytes": 107843,
+     "root": 77,
+     "keys": [
+      76,
+      79
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/81_A5_P.flac",
+     "bytes": 123349,
+     "root": 81,
+     "keys": [
+      80,
+      83
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/81_A5_FF.flac",
+     "bytes": 82942,
+     "root": 81,
+     "keys": [
+      80,
+      83
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/85_C#6_P.flac",
+     "bytes": 95101,
+     "root": 85,
+     "keys": [
+      84,
+      86
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/85_C#6_FF.flac",
+     "bytes": 84145,
+     "root": 85,
+     "keys": [
+      84,
+      86
+     ],
+     "range": [
+      78,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/88_E6_P.flac",
+     "bytes": 64441,
+     "root": 88,
+     "keys": [
+      87,
+      127
+     ],
+     "range": [
+      0,
+      77
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "Pianet T/Samples/88_E6_FF.flac",
+     "bytes": 42398,
+     "root": 88,
+     "keys": [
+      87,
+      127
+     ],
+     "range": [
+      78,
+      127
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rec-egrand",
+   "name": "Electric grand",
+   "group": "Keys",
+   "gain": 1,
+   "release": 0.25,
+   "loop": false,
+   "files": [
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/027-D#1-MP.flac",
+     "bytes": 129726,
+     "root": 27,
+     "keys": [
+      0,
+      30
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/027-D#1-F.flac",
+     "bytes": 229469,
+     "root": 27,
+     "keys": [
+      0,
+      30
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/027-D#1-FF.flac",
+     "bytes": 270473,
+     "root": 27,
+     "keys": [
+      0,
+      30
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/034-A#1-MP.flac",
+     "bytes": 105278,
+     "root": 34,
+     "keys": [
+      31,
+      38
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/035-B1-F.flac",
+     "bytes": 270904,
+     "root": 35,
+     "keys": [
+      31,
+      38
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/035-B1-FF.flac",
+     "bytes": 185675,
+     "root": 35,
+     "keys": [
+      31,
+      38
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/042-F#2-MP.flac",
+     "bytes": 203963,
+     "root": 42,
+     "keys": [
+      39,
+      44
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/042-F#2-F.flac",
+     "bytes": 223839,
+     "root": 42,
+     "keys": [
+      39,
+      44
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/042-F#2-FF.flac",
+     "bytes": 183831,
+     "root": 42,
+     "keys": [
+      39,
+      44
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/046-A#2-MP.flac",
+     "bytes": 206834,
+     "root": 46,
+     "keys": [
+      45,
+      48
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/046-A#2-F.flac",
+     "bytes": 204849,
+     "root": 46,
+     "keys": [
+      45,
+      48
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/046-A#2-FF.flac",
+     "bytes": 234958,
+     "root": 46,
+     "keys": [
+      45,
+      48
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/050-D3-MP.flac",
+     "bytes": 263530,
+     "root": 50,
+     "keys": [
+      49,
+      51
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/050-D3-F.flac",
+     "bytes": 297795,
+     "root": 50,
+     "keys": [
+      49,
+      51
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/050-D3-FF.flac",
+     "bytes": 506462,
+     "root": 50,
+     "keys": [
+      49,
+      51
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/053-F3-MP.flac",
+     "bytes": 160972,
+     "root": 53,
+     "keys": [
+      52,
+      55
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/053-F3-F.flac",
+     "bytes": 177203,
+     "root": 53,
+     "keys": [
+      52,
+      55
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/053-F3-FF.flac",
+     "bytes": 200172,
+     "root": 53,
+     "keys": [
+      52,
+      55
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/057-A3-MP.flac",
+     "bytes": 124219,
+     "root": 57,
+     "keys": [
+      56,
+      58
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/057-A3-F.flac",
+     "bytes": 181651,
+     "root": 57,
+     "keys": [
+      56,
+      58
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/057-A3-FF.flac",
+     "bytes": 234901,
+     "root": 57,
+     "keys": [
+      56,
+      58
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/060-C4-MP.flac",
+     "bytes": 132047,
+     "root": 60,
+     "keys": [
+      59,
+      61
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/060-C4-F.flac",
+     "bytes": 190989,
+     "root": 60,
+     "keys": [
+      59,
+      61
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/060-C4-FF.flac",
+     "bytes": 196119,
+     "root": 60,
+     "keys": [
+      59,
+      61
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/063-D#4-MP.flac",
+     "bytes": 152149,
+     "root": 63,
+     "keys": [
+      62,
+      64
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/063-D#4-F.flac",
+     "bytes": 176990,
+     "root": 63,
+     "keys": [
+      62,
+      64
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/063-D#4-FF.flac",
+     "bytes": 219171,
+     "root": 63,
+     "keys": [
+      62,
+      64
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/065-F4-MP.flac",
+     "bytes": 163191,
+     "root": 65,
+     "keys": [
+      65,
+      66
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/065-F4-F.flac",
+     "bytes": 135815,
+     "root": 65,
+     "keys": [
+      65,
+      66
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/065-F4-FF.flac",
+     "bytes": 190637,
+     "root": 65,
+     "keys": [
+      65,
+      66
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/068-G#4-MP.flac",
+     "bytes": 104058,
+     "root": 68,
+     "keys": [
+      67,
+      70
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/068-G#4-F.flac",
+     "bytes": 119239,
+     "root": 68,
+     "keys": [
+      67,
+      70
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/068-G#4-FF.flac",
+     "bytes": 178578,
+     "root": 68,
+     "keys": [
+      67,
+      70
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/072-C5-MP.flac",
+     "bytes": 140112,
+     "root": 72,
+     "keys": [
+      71,
+      74
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/072-C5-F.flac",
+     "bytes": 173869,
+     "root": 72,
+     "keys": [
+      71,
+      74
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/072-C5-FF.flac",
+     "bytes": 169343,
+     "root": 72,
+     "keys": [
+      71,
+      74
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/076-E5-MP.flac",
+     "bytes": 78482,
+     "root": 76,
+     "keys": [
+      75,
+      78
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/076-E5-F.flac",
+     "bytes": 84730,
+     "root": 76,
+     "keys": [
+      75,
+      78
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/076-E5-FF.flac",
+     "bytes": 106493,
+     "root": 76,
+     "keys": [
+      75,
+      78
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/080-G#5-MP.flac",
+     "bytes": 67863,
+     "root": 80,
+     "keys": [
+      79,
+      81
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/080-G#5-F.flac",
+     "bytes": 83739,
+     "root": 80,
+     "keys": [
+      79,
+      81
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/080-G#5-FF.flac",
+     "bytes": 93651,
+     "root": 80,
+     "keys": [
+      79,
+      81
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/082-A#5-MP.flac",
+     "bytes": 87583,
+     "root": 82,
+     "keys": [
+      82,
+      83
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/082-A#5-F.flac",
+     "bytes": 102847,
+     "root": 82,
+     "keys": [
+      82,
+      83
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/082-A#5-FF.flac",
+     "bytes": 126891,
+     "root": 82,
+     "keys": [
+      82,
+      83
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/085-C#6-MP.flac",
+     "bytes": 100393,
+     "root": 85,
+     "keys": [
+      84,
+      86
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/085-C#6-F.flac",
+     "bytes": 106288,
+     "root": 85,
+     "keys": [
+      84,
+      86
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/085-C#6-FF.flac",
+     "bytes": 122594,
+     "root": 85,
+     "keys": [
+      84,
+      86
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/088-E6-MP.flac",
+     "bytes": 94765,
+     "root": 88,
+     "keys": [
+      87,
+      89
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/088-E6-F.flac",
+     "bytes": 73833,
+     "root": 88,
+     "keys": [
+      87,
+      89
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/088-E6-FF.flac",
+     "bytes": 128409,
+     "root": 88,
+     "keys": [
+      87,
+      89
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/091-G6-MP.flac",
+     "bytes": 93296,
+     "root": 91,
+     "keys": [
+      90,
+      93
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/091-G6-F.flac",
+     "bytes": 66956,
+     "root": 91,
+     "keys": [
+      90,
+      93
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/091-G6-FF.flac",
+     "bytes": 107526,
+     "root": 91,
+     "keys": [
+      90,
+      93
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/095-B6-MP.flac",
+     "bytes": 78490,
+     "root": 95,
+     "keys": [
+      94,
+      96
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/095-B6-F.flac",
+     "bytes": 75765,
+     "root": 95,
+     "keys": [
+      94,
+      96
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/095-B6-FF.flac",
+     "bytes": 65426,
+     "root": 95,
+     "keys": [
+      94,
+      96
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/097-C#7-MP.flac",
+     "bytes": 66476,
+     "root": 97,
+     "keys": [
+      97,
+      99
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/097-C#7-F.flac",
+     "bytes": 84141,
+     "root": 97,
+     "keys": [
+      97,
+      99
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/097-C#7-FF.flac",
+     "bytes": 78100,
+     "root": 97,
+     "keys": [
+      97,
+      99
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/102-F#7-MP.flac",
+     "bytes": 58605,
+     "root": 102,
+     "keys": [
+      100,
+      104
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/102-F#7-F.flac",
+     "bytes": 58293,
+     "root": 102,
+     "keys": [
+      100,
+      104
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/102-F#7-FF.flac",
+     "bytes": 73055,
+     "root": 102,
+     "keys": [
+      100,
+      104
+     ],
+     "range": [
+      104,
+      127
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/107-B7-MP.flac",
+     "bytes": 40884,
+     "root": 107,
+     "keys": [
+      105,
+      127
+     ],
+     "range": [
+      0,
+      69
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/107-B7-F.flac",
+     "bytes": 58857,
+     "root": 107,
+     "keys": [
+      105,
+      127
+     ],
+     "range": [
+      70,
+      103
+     ]
+    },
+    {
+     "repo": "sfzinstruments/GregSullivan.E-Pianos",
+     "path": "CP80/Samples/107-B7-FF.flac",
+     "bytes": 62433,
+     "root": 107,
+     "keys": [
+      105,
+      127
+     ],
+     "range": [
+      104,
+      127
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rec-organ",
+   "name": "Pipe organ",
+   "group": "Keys",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": true,
+   "licence": "listings/VSCO-2-CE.licence.txt",
+   "files": [
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_01.wav",
+     "bytes": 2230702,
+     "root": 36,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_07.wav",
+     "bytes": 2234062,
+     "root": 42,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_13.wav",
+     "bytes": 2169390,
+     "root": 48,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_19.wav",
+     "bytes": 2197326,
+     "root": 54,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_25.wav",
+     "bytes": 2180642,
+     "root": 60,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_31.wav",
+     "bytes": 2167714,
+     "root": 66,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_37.wav",
+     "bytes": 2187714,
+     "root": 72,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_43.wav",
+     "bytes": 2119798,
+     "root": 78,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_49.wav",
+     "bytes": 2135622,
+     "root": 84,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_55.wav",
+     "bytes": 2121458,
+     "root": 90,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Keys/Organ/Loud/Rode_Man3Open_61.wav",
+     "bytes": 2099290,
+     "root": 96,
+     "velocity": 1,
+     "instrument": "rec-organ",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-guitar",
+   "name": "Clean guitar",
+   "group": "Guitar",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": false,
+   "licence": "listings/karoryfer.emilyguitar.licence.txt",
+   "files": [
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/db2_mf_rr1.wav",
+     "bytes": 560946,
+     "root": 37,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/e2_mf_rr1.wav",
+     "bytes": 560944,
+     "root": 40,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/a2_mf_rr1.wav",
+     "bytes": 560944,
+     "root": 45,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/c3_mf_rr1.wav",
+     "bytes": 560944,
+     "root": 48,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/eb3_mf_rr1.wav",
+     "bytes": 560946,
+     "root": 51,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/gb3_mf_rr1.wav",
+     "bytes": 560946,
+     "root": 54,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/a3_mf_rr1.wav",
+     "bytes": 560944,
+     "root": 57,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/c4_mf_rr1.wav",
+     "bytes": 560946,
+     "root": 60,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/eb4_mf_rr1.wav",
+     "bytes": 560944,
+     "root": 63,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/gb4_mf_rr1.wav",
+     "bytes": 560946,
+     "root": 66,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/a4_mf_rr1.wav",
+     "bytes": 560946,
+     "root": 69,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/c5_mf_rr1.wav",
+     "bytes": 560946,
+     "root": 72,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/eb5_mf_rr1.wav",
+     "bytes": 560944,
+     "root": 75,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/gb5_mf_rr1.wav",
+     "bytes": 560944,
+     "root": 78,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/a5_mf_rr1.wav",
+     "bytes": 560946,
+     "root": 81,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.emilyguitar",
+     "path": "notes/c6_mf_rr1.wav",
+     "bytes": 560946,
+     "root": 84,
+     "velocity": 1,
+     "instrument": "rec-guitar",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-acoustic",
+   "name": "Acoustic guitar",
+   "group": "Guitar",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": false,
+   "licence": "listings/karoryfer.shinyguitar.licence.txt",
+   "files": [
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/db2_vl3_rr1_1.wav",
+     "bytes": 1054316,
+     "root": 37,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/e2_vl3_rr1_1.wav",
+     "bytes": 1054316,
+     "root": 40,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/a2_vl3_rr1_1.wav",
+     "bytes": 930284,
+     "root": 45,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/c3_vl3_rr1_1.wav",
+     "bytes": 930284,
+     "root": 48,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/eb3_vl3_rr1_1.wav",
+     "bytes": 930284,
+     "root": 51,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/gb3_vl3_rr1_1.wav",
+     "bytes": 930284,
+     "root": 54,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/a3_vl3_rr1_1.wav",
+     "bytes": 930284,
+     "root": 57,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/c4_vl3_rr1_1.wav",
+     "bytes": 930284,
+     "root": 60,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/eb4_vl3_rr1_1.wav",
+     "bytes": 744236,
+     "root": 63,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/gb4_vl3_rr1_1.wav",
+     "bytes": 744236,
+     "root": 66,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/a4_vl3_rr1_1.wav",
+     "bytes": 744236,
+     "root": 69,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/c5_vl3_rr1_1.wav",
+     "bytes": 744236,
+     "root": 72,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/eb5_vl3_rr1_1.wav",
+     "bytes": 620204,
+     "root": 75,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/gb5_vl3_rr1_1.wav",
+     "bytes": 620204,
+     "root": 78,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/a5_vl3_rr1_1.wav",
+     "bytes": 558188,
+     "root": 81,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.shinyguitar",
+     "path": "Samples/acoustic/c6_vl3_rr1_1.wav",
+     "bytes": 527180,
+     "root": 84,
+     "velocity": 1,
+     "instrument": "rec-acoustic",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-nylon",
+   "name": "Nylon guitar",
+   "group": "Guitar",
+   "gain": 1,
+   "release": 0.2,
+   "loop": false,
+   "files": [
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/G1.flac",
+     "bytes": 327869,
+     "root": 31,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/A1.flac",
+     "bytes": 241760,
+     "root": 33,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/B1.flac",
+     "bytes": 258837,
+     "root": 35,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/C#2.flac",
+     "bytes": 233497,
+     "root": 37,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/D#2.flac",
+     "bytes": 202512,
+     "root": 39,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/F2.flac",
+     "bytes": 120165,
+     "root": 41,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/A2.flac",
+     "bytes": 122471,
+     "root": 45,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/C3.flac",
+     "bytes": 97009,
+     "root": 48,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/E3.flac",
+     "bytes": 109663,
+     "root": 52,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/F#3.flac",
+     "bytes": 100951,
+     "root": 54,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/G#3.flac",
+     "bytes": 79319,
+     "root": 56,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/A#3.flac",
+     "bytes": 65413,
+     "root": 58,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/C4.flac",
+     "bytes": 66583,
+     "root": 60,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/D4.flac",
+     "bytes": 80992,
+     "root": 62,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/E4.flac",
+     "bytes": 98031,
+     "root": 64,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/F#4.flac",
+     "bytes": 84744,
+     "root": 66,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/A4.flac",
+     "bytes": 104527,
+     "root": 69,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/B4.flac",
+     "bytes": 57831,
+     "root": 71,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/C#5.flac",
+     "bytes": 54098,
+     "root": 73,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/D#5.flac",
+     "bytes": 44669,
+     "root": 75,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/F5.flac",
+     "bytes": 50703,
+     "root": 77,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/G5.flac",
+     "bytes": 49878,
+     "root": 79,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/A5.flac",
+     "bytes": 53914,
+     "root": 81,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/B5.flac",
+     "bytes": 36008,
+     "root": 83,
+     "velocity": 1
+    },
+    {
+     "repo": "freepats/spanish-classical-guitar",
+     "path": "samples/C6.flac",
+     "bytes": 34382,
+     "root": 84,
+     "velocity": 1
+    }
+   ]
+  },
+  {
+   "id": "rec-808",
+   "name": "808",
+   "group": "Bass",
+   "gain": 1,
+   "release": 0.12,
+   "loop": false,
+   "files": [
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/BD/008_808_Bass_Drum_Long_2.wav",
+     "bytes": 720042,
+     "root": 29.55,
+     "velocity": 1
+    }
+   ]
+  },
+  {
+   "id": "rec-bass",
+   "name": "Electric bass",
+   "group": "Bass",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": false,
+   "licence": "listings/karoryfer.growlybass.licence.txt",
+   "files": [
+    {
+     "repo": "sfzinstruments/karoryfer.growlybass",
+     "path": "sustain/c3_p_rr1.wav",
+     "bytes": 796606,
+     "root": 48,
+     "velocity": 1,
+     "instrument": "rec-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.growlybass",
+     "path": "sustain/c4_p_rr1.wav",
+     "bytes": 796608,
+     "root": 60,
+     "velocity": 1,
+     "instrument": "rec-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.growlybass",
+     "path": "sustain/c5_p_rr1.wav",
+     "bytes": 796608,
+     "root": 72,
+     "velocity": 1,
+     "instrument": "rec-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.growlybass",
+     "path": "sustain/db2_p_rr1.wav",
+     "bytes": 796606,
+     "root": 37,
+     "velocity": 1,
+     "instrument": "rec-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.growlybass",
+     "path": "sustain/gb2_p_rr1.wav",
+     "bytes": 796608,
+     "root": 42,
+     "velocity": 1,
+     "instrument": "rec-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.growlybass",
+     "path": "sustain/gb3_p_rr1.wav",
+     "bytes": 796608,
+     "root": 54,
+     "velocity": 1,
+     "instrument": "rec-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.growlybass",
+     "path": "sustain/gb4_p_rr1.wav",
+     "bytes": 796608,
+     "root": 66,
+     "velocity": 1,
+     "instrument": "rec-bass",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-upright-bass",
+   "name": "Upright bass",
+   "group": "Bass",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": false,
+   "licence": "listings/karoryfer.meatbass.licence.txt",
+   "files": [
+    {
+     "repo": "sfzinstruments/karoryfer.meatbass",
+     "path": "Samples/pizz/a0_vl2_rr1.wav",
+     "bytes": 664302,
+     "root": 21,
+     "velocity": 1,
+     "instrument": "rec-upright-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.meatbass",
+     "path": "Samples/pizz/a1_vl2_rr1.wav",
+     "bytes": 545232,
+     "root": 33,
+     "velocity": 1,
+     "instrument": "rec-upright-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.meatbass",
+     "path": "Samples/pizz/a2_vl2_rr1.wav",
+     "bytes": 505540,
+     "root": 45,
+     "velocity": 1,
+     "instrument": "rec-upright-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.meatbass",
+     "path": "Samples/pizz/a3_vl2_rr1.wav",
+     "bytes": 386472,
+     "root": 57,
+     "velocity": 1,
+     "instrument": "rec-upright-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.meatbass",
+     "path": "Samples/pizz/eb1_vl2_rr1.wav",
+     "bytes": 611380,
+     "root": 27,
+     "velocity": 1,
+     "instrument": "rec-upright-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.meatbass",
+     "path": "Samples/pizz/eb2_vl2_rr1.wav",
+     "bytes": 532000,
+     "root": 39,
+     "velocity": 1,
+     "instrument": "rec-upright-bass",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.meatbass",
+     "path": "Samples/pizz/eb3_vl2_rr1.wav",
+     "bytes": 479082,
+     "root": 51,
+     "velocity": 1,
+     "instrument": "rec-upright-bass",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-cello",
+   "name": "Solo cello",
+   "group": "Strings",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": true,
+   "licence": "listings/karoryfer-bigcat.cello.licence.txt",
+   "files": [
+    {
+     "repo": "sfzinstruments/karoryfer-bigcat.cello",
+     "path": "Samples/sus/C1_mf_d.wav",
+     "bytes": 680834,
+     "root": 24,
+     "velocity": 1,
+     "instrument": "rec-cello",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer-bigcat.cello",
+     "path": "Samples/sus/C2_mf_d.wav",
+     "bytes": 559230,
+     "root": 36,
+     "velocity": 1,
+     "instrument": "rec-cello",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer-bigcat.cello",
+     "path": "Samples/sus/C3_mf_d.wav",
+     "bytes": 596562,
+     "root": 48,
+     "velocity": 1,
+     "instrument": "rec-cello",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer-bigcat.cello",
+     "path": "Samples/sus/C4_mf_d.wav",
+     "bytes": 572940,
+     "root": 60,
+     "velocity": 1,
+     "instrument": "rec-cello",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer-bigcat.cello",
+     "path": "Samples/sus/C5_mf_d.wav",
+     "bytes": 874258,
+     "root": 72,
+     "velocity": 1,
+     "instrument": "rec-cello",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer-bigcat.cello",
+     "path": "Samples/sus/Gb1_mf_d.wav",
+     "bytes": 693810,
+     "root": 30,
+     "velocity": 1,
+     "instrument": "rec-cello",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer-bigcat.cello",
+     "path": "Samples/sus/Gb2_mf_d.wav",
+     "bytes": 556326,
+     "root": 42,
+     "velocity": 1,
+     "instrument": "rec-cello",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer-bigcat.cello",
+     "path": "Samples/sus/Gb3_mf_d.wav",
+     "bytes": 621640,
+     "root": 54,
+     "velocity": 1,
+     "instrument": "rec-cello",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer-bigcat.cello",
+     "path": "Samples/sus/Gb4_mf_d.wav",
+     "bytes": 617064,
+     "root": 66,
+     "velocity": 1,
+     "instrument": "rec-cello",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-violin",
+   "name": "Solo violin",
+   "group": "Strings",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": true,
+   "licence": "listings/VSCO-2-CE.licence.txt",
+   "files": [
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_f.wav",
+     "bytes": 2488526,
+     "root": 69,
+     "velocity": 1,
+     "instrument": "rec-violin",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_f.wav",
+     "bytes": 1986834,
+     "root": 81,
+     "velocity": 1,
+     "instrument": "rec-violin",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A6_f.wav",
+     "bytes": 2052254,
+     "root": 93,
+     "velocity": 1,
+     "instrument": "rec-violin",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_f.wav",
+     "bytes": 2334170,
+     "root": 60,
+     "velocity": 1,
+     "instrument": "rec-violin",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_f.wav",
+     "bytes": 2416566,
+     "root": 64,
+     "velocity": 1,
+     "instrument": "rec-violin",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_f.wav",
+     "bytes": 2365174,
+     "root": 76,
+     "velocity": 1,
+     "instrument": "rec-violin",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_f.wav",
+     "bytes": 2363554,
+     "root": 88,
+     "velocity": 1,
+     "instrument": "rec-violin",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_f.wav",
+     "bytes": 2936890,
+     "root": 55,
+     "velocity": 1,
+     "instrument": "rec-violin",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-strings",
+   "name": "Violins",
+   "group": "Strings",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": true,
+   "licence": "listings/VSCO-2-CE.licence.txt",
+   "files": [
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v2.wav",
+     "bytes": 2373380,
+     "root": 47,
+     "velocity": 1,
+     "instrument": "rec-strings",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav",
+     "bytes": 1923744,
+     "root": 71,
+     "velocity": 1,
+     "instrument": "rec-strings",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+     "bytes": 2017512,
+     "root": 60,
+     "velocity": 1,
+     "instrument": "rec-strings",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav",
+     "bytes": 1702620,
+     "root": 64,
+     "velocity": 1,
+     "instrument": "rec-strings",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav",
+     "bytes": 1720800,
+     "root": 54,
+     "velocity": 1,
+     "instrument": "rec-strings",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v2.wav",
+     "bytes": 2681324,
+     "root": 43,
+     "velocity": 1,
+     "instrument": "rec-strings",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-trumpet",
+   "name": "Trumpet",
+   "group": "Brass and wind",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": true,
+   "licence": "listings/VSCO-2-CE.licence.txt",
+   "files": [
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v1_rr1.wav",
+     "bytes": 2100400,
+     "root": 45,
+     "velocity": 1,
+     "instrument": "rec-trumpet",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v1_rr1.wav",
+     "bytes": 2528080,
+     "root": 69,
+     "velocity": 1,
+     "instrument": "rec-trumpet",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D#3_v1_rr1.wav",
+     "bytes": 2757848,
+     "root": 51,
+     "velocity": 1,
+     "instrument": "rec-trumpet",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v1_rr1.wav",
+     "bytes": 2878200,
+     "root": 62,
+     "velocity": 1,
+     "instrument": "rec-trumpet",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v1_rr1.wav",
+     "bytes": 2204420,
+     "root": 41,
+     "velocity": 1,
+     "instrument": "rec-trumpet",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v1_rr1.wav",
+     "bytes": 3010072,
+     "root": 55,
+     "velocity": 1,
+     "instrument": "rec-trumpet",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-trombone",
+   "name": "Trombone",
+   "group": "Brass and wind",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": true,
+   "licence": "listings/VSCO-2-CE.licence.txt",
+   "files": [
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v1_1.wav",
+     "bytes": 847440,
+     "root": 22,
+     "velocity": 1,
+     "instrument": "rec-trombone",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v1_1.wav",
+     "bytes": 3153736,
+     "root": 34,
+     "velocity": 1,
+     "instrument": "rec-trombone",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Tenor Trombone/sus/tenortbn_sus_C3_v1_1.wav",
+     "bytes": 3920128,
+     "root": 48,
+     "velocity": 1,
+     "instrument": "rec-trombone",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v1_1.wav",
+     "bytes": 2080020,
+     "root": 27,
+     "velocity": 1,
+     "instrument": "rec-trombone",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Tenor Trombone/sus/tenortbn_sus_D2_v1_1.wav",
+     "bytes": 2733168,
+     "root": 38,
+     "velocity": 1,
+     "instrument": "rec-trombone",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Brass/Tenor Trombone/sus/tenortbn_sus_F3_v1_1.wav",
+     "bytes": 4557044,
+     "root": 53,
+     "velocity": 1,
+     "instrument": "rec-trombone",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-flute",
+   "name": "Concert flute",
+   "group": "Brass and wind",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": true,
+   "licence": "listings/VSCO-2-CE.licence.txt",
+   "files": [
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Woodwinds/Flute/susNV/LDFlute_susNV_A3_v1_1.wav",
+     "bytes": 2706216,
+     "root": 57,
+     "velocity": 1,
+     "instrument": "rec-flute",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Woodwinds/Flute/susNV/LDFlute_susNV_A4_v1_1.wav",
+     "bytes": 3460842,
+     "root": 69,
+     "velocity": 1,
+     "instrument": "rec-flute",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Woodwinds/Flute/susNV/LDFlute_susNV_A5_v1_1.wav",
+     "bytes": 2885970,
+     "root": 81,
+     "velocity": 1,
+     "instrument": "rec-flute",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Woodwinds/Flute/susNV/LDFlute_susNV_C3_v1_1.wav",
+     "bytes": 2642490,
+     "root": 48,
+     "velocity": 1,
+     "instrument": "rec-flute",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Woodwinds/Flute/susNV/LDFlute_susNV_E3_v1_1.wav",
+     "bytes": 2874126,
+     "root": 52,
+     "velocity": 1,
+     "instrument": "rec-flute",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Woodwinds/Flute/susNV/LDFlute_susNV_E4_v1_1.wav",
+     "bytes": 2591256,
+     "root": 64,
+     "velocity": 1,
+     "instrument": "rec-flute",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VSCO-2-CE",
+     "path": "Woodwinds/Flute/susNV/LDFlute_susNV_E5_v1_1.wav",
+     "bytes": 2956800,
+     "root": 76,
+     "velocity": 1,
+     "instrument": "rec-flute",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-sax",
+   "name": "Alto sax",
+   "group": "Brass and wind",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": true,
+   "licence": "listings/karoryfer.weresax.licence.txt",
+   "files": [
+    {
+     "repo": "sfzinstruments/karoryfer.weresax",
+     "path": "Samples/alto/a2_p_rr1_cnd.wav",
+     "bytes": 730930,
+     "root": 45,
+     "velocity": 1,
+     "instrument": "rec-sax",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.weresax",
+     "path": "Samples/alto/a3_p_rr1_cnd.wav",
+     "bytes": 640430,
+     "root": 57,
+     "velocity": 1,
+     "instrument": "rec-sax",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.weresax",
+     "path": "Samples/alto/db2_p_rr1_cnd.wav",
+     "bytes": 1118158,
+     "root": 37,
+     "velocity": 1,
+     "instrument": "rec-sax",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.weresax",
+     "path": "Samples/alto/db3_p_rr1_cnd.wav",
+     "bytes": 591668,
+     "root": 49,
+     "velocity": 1,
+     "instrument": "rec-sax",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.weresax",
+     "path": "Samples/alto/db4_p_rr1_cnd.wav",
+     "bytes": 656396,
+     "root": 61,
+     "velocity": 1,
+     "instrument": "rec-sax",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.weresax",
+     "path": "Samples/alto/f2_p_rr1_cnd.wav",
+     "bytes": 929252,
+     "root": 41,
+     "velocity": 1,
+     "instrument": "rec-sax",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.weresax",
+     "path": "Samples/alto/f3_p_rr1_cnd.wav",
+     "bytes": 743630,
+     "root": 53,
+     "velocity": 1,
+     "instrument": "rec-sax",
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.weresax",
+     "path": "Samples/alto/f4_p_rr1_cnd.wav",
+     "bytes": 771542,
+     "root": 65,
+     "velocity": 1,
+     "instrument": "rec-sax",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-harp",
+   "name": "Harp",
+   "group": "Strings",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": false,
+   "licence": "listings/VCSL.licence.txt",
+   "files": [
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_mf1.wav",
+     "bytes": 2007670,
+     "root": 45,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A4_mf1.wav",
+     "bytes": 2143618,
+     "root": 69,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A6_mf1.wav",
+     "bytes": 636870,
+     "root": 93,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B1_mf1.wav",
+     "bytes": 2284022,
+     "root": 35,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B3_mf1.wav",
+     "bytes": 1981130,
+     "root": 59,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B5_mf1.wav",
+     "bytes": 779058,
+     "root": 83,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E3_mf1.wav",
+     "bytes": 2461138,
+     "root": 52,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E5_mf1.wav",
+     "bytes": 1171586,
+     "root": 76,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F2_mf1.wav",
+     "bytes": 3086590,
+     "root": 41,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F4_mf1.wav",
+     "bytes": 1913498,
+     "root": 65,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F6_mf1.wav",
+     "bytes": 413126,
+     "root": 89,
+     "velocity": 1,
+     "instrument": "rec-harp",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-marimba",
+   "name": "Marimba",
+   "group": "Mallets",
+   "gain": 0.7,
+   "release": 0.25,
+   "loop": false,
+   "licence": "listings/VCSL.licence.txt",
+   "files": [
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B2_med_01.wav",
+     "bytes": 1495616,
+     "root": 47,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B4_med_01.wav",
+     "bytes": 433802,
+     "root": 71,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C2_med_01.wav",
+     "bytes": 1785050,
+     "root": 36,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+     "bytes": 655244,
+     "root": 60,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C6_med_01.wav",
+     "bytes": 451844,
+     "root": 84,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F1_med_01.wav",
+     "bytes": 1027292,
+     "root": 29,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F3_med_01.wav",
+     "bytes": 1382924,
+     "root": 53,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F5_med_01.wav",
+     "bytes": 566924,
+     "root": 77,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G2_med_01.wav",
+     "bytes": 1513244,
+     "root": 43,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G4_med_01.wav",
+     "bytes": 580262,
+     "root": 67,
+     "velocity": 1,
+     "instrument": "rec-marimba",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-kit",
+   "name": "Acoustic kit",
+   "group": "Keys",
+   "gain": 0.8,
+   "release": 0.2,
+   "loop": false,
+   "kit": true,
+   "licence": "listings/karoryfer.big-rusty-drums.licence.txt",
+   "files": [
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/kick_24/kick/kick/k_vl4_rr1.flac",
+     "bytes": 38426,
+     "root": 0,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 0,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/kick_24/kick/kick/k_vl14_rr1.flac",
+     "bytes": 41674,
+     "root": 0,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 0,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/snare_14/center/top/sn_center_vl3_rr1.flac",
+     "bytes": 42663,
+     "root": 1,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 1,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/snare_14/center/top/sn_center_vl10_rr1.flac",
+     "bytes": 46798,
+     "root": 1,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 1,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/snare_14/edge/top/sn_edge_vl2_rr1.flac",
+     "bytes": 35290,
+     "root": 3,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 3,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/snare_14/edge/top/sn_edge_vl7_rr1.flac",
+     "bytes": 40202,
+     "root": 3,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 3,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/hihat_14/cl/cl/ht_cl_vl2_rr1.flac",
+     "bytes": 37042,
+     "root": 4,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 4,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/hihat_14/cl/cl/ht_cl_vl6_rr1.flac",
+     "bytes": 41254,
+     "root": 4,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 4,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/hihat_14/ho/cl/ht_ho_vl2_rr1.flac",
+     "bytes": 115150,
+     "root": 5,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 5,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/hihat_14/ho/cl/ht_ho_vl4_rr1.flac",
+     "bytes": 131520,
+     "root": 5,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 5,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/tom_18/center/cl/t18_vl3_rr1.flac",
+     "bytes": 47031,
+     "root": 6,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 6,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/tom_18/center/cl/t18_vl8_rr1.flac",
+     "bytes": 51674,
+     "root": 6,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 6,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/tom_15/center/cl/t15_vl2_rr1.flac",
+     "bytes": 45711,
+     "root": 7,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 7,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/tom_15/center/cl/t15_vl7_rr1.flac",
+     "bytes": 49892,
+     "root": 7,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 7,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/tom_14/center/cl/t14_vl2_rr1.flac",
+     "bytes": 48746,
+     "root": 8,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 8,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/tom_14/center/cl/t14_vl6_rr1.flac",
+     "bytes": 53850,
+     "root": 8,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 8,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/crash_17/cr/cl/cr_vl2_rr1.flac",
+     "bytes": 284741,
+     "root": 9,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 9,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/crash_17/cr/cl/cr_vl5_rr1.flac",
+     "bytes": 351033,
+     "root": 9,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 9,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/ride_22/rd/cl/rd_vl3_rr1.flac",
+     "bytes": 308641,
+     "root": 10,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 10,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/ride_22/rd/cl/rd_vl10_rr1.flac",
+     "bytes": 338107,
+     "root": 10,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 10,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/kick_24/kick/kick/k_vl4_rr1.flac",
+     "bytes": 38426,
+     "root": 15,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "pad": 15,
+     "check": true
+    },
+    {
+     "repo": "sfzinstruments/karoryfer.big-rusty-drums",
+     "path": "Samples/kick_24/kick/kick/k_vl14_rr1.flac",
+     "bytes": 41674,
+     "root": 15,
+     "velocity": 2,
+     "instrument": "rec-kit",
+     "pad": 15,
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Claps/Clap_rr1.wav",
+     "bytes": 141974,
+     "root": 2,
+     "pad": 2,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Down_rr1.wav",
+     "bytes": 46844,
+     "root": 11,
+     "pad": 11,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Cowbells/Cowbell1_Normal_v3_rr1_Mid.wav",
+     "bytes": 165900,
+     "root": 12,
+     "pad": 12,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "check": true
+    },
+    {
+     "repo": "sgossner/VCSL",
+     "path": "Idiophones/Struck Idiophones/Claves/Legacy/claves_mf.wav",
+     "bytes": 140164,
+     "root": 13,
+     "pad": 13,
+     "velocity": 1,
+     "instrument": "rec-kit",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "rec-kit-808",
+   "name": "808 kit",
+   "group": "Keys",
+   "gain": 1,
+   "release": 0.2,
+   "loop": false,
+   "files": [
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "bd8/BD5050.WAV",
+     "bytes": 132346,
+     "root": 0,
+     "pad": 0,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "sd8/SD5050.WAV",
+     "bytes": 44146,
+     "root": 1,
+     "pad": 1,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "cp8/CP.WAV",
+     "bytes": 176446,
+     "root": 2,
+     "pad": 2,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "rs8/RS.WAV",
+     "bytes": 22096,
+     "root": 3,
+     "pad": 3,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "ch8/CH.WAV",
+     "bytes": 22094,
+     "root": 4,
+     "pad": 4,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "oh8/OH50.WAV",
+     "bytes": 44146,
+     "root": 5,
+     "pad": 5,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "lt8/LT50.WAV",
+     "bytes": 88246,
+     "root": 6,
+     "pad": 6,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "mt8/MT50.WAV",
+     "bytes": 88246,
+     "root": 7,
+     "pad": 7,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "ht8/HT50.WAV",
+     "bytes": 88246,
+     "root": 8,
+     "pad": 8,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "cy8/CY5075.WAV",
+     "bytes": 308746,
+     "root": 9,
+     "pad": 9,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "cy8/CY7525.WAV",
+     "bytes": 176446,
+     "root": 10,
+     "pad": 10,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "ma8/MA.WAV",
+     "bytes": 22094,
+     "root": 11,
+     "pad": 11,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "cb8/CB.WAV",
+     "bytes": 132346,
+     "root": 12,
+     "pad": 12,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "cl8/CL.WAV",
+     "bytes": 22094,
+     "root": 13,
+     "pad": 13,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/BD/008_808_Bass_Drum_Long_2.wav",
+     "bytes": 720042,
+     "root": 15,
+     "pad": 15,
+     "velocity": 1
+    }
+   ],
+   "kit": true
+  },
+  {
+   "id": "rec-kit-trap",
+   "name": "Trap kit",
+   "group": "Keys",
+   "gain": 1,
+   "release": 0.2,
+   "loop": false,
+   "files": [
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "bd8/BD7525.WAV",
+     "bytes": 44146,
+     "root": 0,
+     "pad": 0,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "sd8/SD7575.WAV",
+     "bytes": 44146,
+     "root": 1,
+     "pad": 1,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/017_808_Hand_Clap.wav",
+     "bytes": 320664,
+     "root": 2,
+     "pad": 2,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/008_808_Rim_Shot.wav",
+     "bytes": 321224,
+     "root": 3,
+     "pad": 3,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/004_808_Closed_HiHat_Short.wav",
+     "bytes": 318990,
+     "root": 4,
+     "pad": 4,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/003_808_Open_HiHat_Short.wav",
+     "bytes": 320304,
+     "root": 5,
+     "pad": 5,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "lc8/LC25.WAV",
+     "bytes": 44146,
+     "root": 6,
+     "pad": 6,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "mc8/MC25.WAV",
+     "bytes": 44146,
+     "root": 7,
+     "pad": 7,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "hc8/HC25.WAV",
+     "bytes": 44146,
+     "root": 8,
+     "pad": 8,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/019_808_Crash_Cymbal_Long.wav",
+     "bytes": 513146,
+     "root": 9,
+     "pad": 9,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/018_808_Crash_Cymbal_Short.wav",
+     "bytes": 320726,
+     "root": 10,
+     "pad": 10,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/026_808_Maracas.wav",
+     "bytes": 319274,
+     "root": 11,
+     "pad": 11,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/033_808_Cowbell.wav",
+     "bytes": 316560,
+     "root": 12,
+     "pad": 12,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/010_808_Claves_1.wav",
+     "bytes": 321104,
+     "root": 13,
+     "pad": 13,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/BD/007_808_Bass_Drum_Long_1.wav",
+     "bytes": 552324,
+     "root": 15,
+     "pad": 15,
+     "velocity": 1
+    }
+   ],
+   "kit": true
+  },
+  {
+   "id": "rec-kit-house",
+   "name": "House kit",
+   "group": "Keys",
+   "gain": 1,
+   "release": 0.2,
+   "loop": false,
+   "files": [
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/BD/005_909_Bass_Drum_2.wav",
+     "bytes": 320214,
+     "root": 0,
+     "pad": 0,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/SD/006_909_Snare_Drum_2.wav",
+     "bytes": 302156,
+     "root": 1,
+     "pad": 1,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/019_909_Hand_Clap.wav",
+     "bytes": 322412,
+     "root": 2,
+     "pad": 2,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/009_909_Rim_Shot.wav",
+     "bytes": 318162,
+     "root": 3,
+     "pad": 3,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/014_606_Closed_HiHat.wav",
+     "bytes": 320754,
+     "root": 4,
+     "pad": 4,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/013_606_Open_HiHat.wav",
+     "bytes": 320760,
+     "root": 5,
+     "pad": 5,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/TOMS/010_909_Low_Tom.wav",
+     "bytes": 319572,
+     "root": 6,
+     "pad": 6,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/TOMS/011_909_Mid_Tom.wav",
+     "bytes": 318608,
+     "root": 7,
+     "pad": 7,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/TOMS/012_909_High_Tom.wav",
+     "bytes": 319910,
+     "root": 8,
+     "pad": 8,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/017_808_Crash_Cymbal.wav",
+     "bytes": 352898,
+     "root": 9,
+     "pad": 9,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/024_606_Cymbal.wav",
+     "bytes": 323778,
+     "root": 10,
+     "pad": 10,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/027_808_Maracas_Long.wav",
+     "bytes": 320678,
+     "root": 11,
+     "pad": 11,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/033_808_Cowbell.wav",
+     "bytes": 316560,
+     "root": 12,
+     "pad": 12,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/PERC/011_808_Claves_2.wav",
+     "bytes": 320784,
+     "root": 13,
+     "pad": 13,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/BD/013_909_AttackBD_2.wav",
+     "bytes": 317894,
+     "root": 15,
+     "pad": 15,
+     "velocity": 1
+    }
+   ],
+   "kit": true
+  },
+  {
+   "id": "rec-kit-retro",
+   "name": "Retro kit",
+   "group": "Keys",
+   "gain": 1,
+   "release": 0.2,
+   "loop": false,
+   "files": [
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/BD/016_606_Bass_Drum_2.wav",
+     "bytes": 320952,
+     "root": 0,
+     "pad": 0,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/SD/014_606_Snare_Drum_2.wav",
+     "bytes": 316412,
+     "root": 1,
+     "pad": 1,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "RD6/CLAP/003.wav",
+     "bytes": 342542,
+     "root": 2,
+     "pad": 2,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "rs8/RS.WAV",
+     "bytes": 22096,
+     "root": 3,
+     "pad": 3,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/016_606_Closed_HiHat_Long.wav",
+     "bytes": 320604,
+     "root": 4,
+     "pad": 4,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/015_606_Open_HiHat_Long.wav",
+     "bytes": 343134,
+     "root": 5,
+     "pad": 5,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/TOMS/034_606_Floor_Tom.wav",
+     "bytes": 320412,
+     "root": 6,
+     "pad": 6,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/TOMS/035_606_Low_Tom.wav",
+     "bytes": 320268,
+     "root": 7,
+     "pad": 7,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/TOMS/036_606_High_Tom.wav",
+     "bytes": 320676,
+     "root": 8,
+     "pad": 8,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/024_606_Cymbal.wav",
+     "bytes": 323778,
+     "root": 9,
+     "pad": 9,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "TR8/HATS/025_606_Cymbal_Short.wav",
+     "bytes": 319722,
+     "root": 10,
+     "pad": 10,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "ma8/MA.WAV",
+     "bytes": 22094,
+     "root": 11,
+     "pad": 11,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "cb8/CB.WAV",
+     "bytes": 132346,
+     "root": 12,
+     "pad": 12,
+     "velocity": 1
+    },
+    {
+     "repo": "tidalcycles/sounds-tr808-fischer",
+     "path": "lc8/LC50.WAV",
+     "bytes": 44146,
+     "root": 13,
+     "pad": 13,
+     "velocity": 1
+    },
+    {
+     "repo": "MckAudio/MckSamplePacks",
+     "path": "RD6/BD/005.wav",
+     "bytes": 245970,
+     "root": 15,
+     "pad": 15,
+     "velocity": 1
+    }
+   ],
+   "kit": true
+  }
+ ]
+}
