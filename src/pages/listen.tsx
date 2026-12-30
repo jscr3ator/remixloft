@@ -10,7 +10,7 @@ import type { Comment, FollowPerson, Group, Page, Person, Post } from "../lib/ty
 import { Avatar, Badge, Art, Empty, Menu, Modal, shape } from "../ui/kit.tsx";
 import { PlayButton, Wave, play, usePlayer } from "../ui/player.tsx";
 import { Mini } from "../ui/mini.tsx";
-import { Intro, Outro } from "./landing.tsx";
+import { Community, Intro, Outro } from "./landing.tsx";
 import { Actions, Facts, Feed, Lead, PersonRow, Posts, RemixOf, ReportDialog, Slim } from "../ui/post.tsx";
 import { useTint, useTints } from "../ui/tint.ts";
 
@@ -62,7 +62,7 @@ export function Home() {
   const tabs = [["fresh", "New"], ["trending", "Trending"], ...(me ? [["following", "Following"], ["liked", "Liked"]] : [])];
   return (
     <main className="page wide home">
-      {ready && !me ? <Intro /> : <h1 className="sr">Listen</h1>}
+      {ready && !me ? <><Intro /><Community /></> : <h1 className="sr">Listen</h1>}
       {(!top || !!top.posts.length) && <section><h2>Trending</h2><Lead posts={top && top.posts.slice(0, 6)} /></section>}
       <Recent />
       <section>
@@ -71,7 +71,6 @@ export function Home() {
         <Feed key={tab + genre + me?.id} path={`/feed?tab=${tab}${genre && byGenre ? `&genre=${encodeURIComponent(genre)}` : ""}`}
           empty={<Empty title={tab === "following" ? "You're not following anyone yet" : tab === "liked" ? "No likes yet" : genre ? `No ${genre} yet` : "No songs yet"}>{byGenre ? <Link className="btn solid" href="/studio/new">Make the first one</Link> : <button className="btn" onClick={() => setTab("trending")}>See trending</button>}</Empty>} />
       </section>
-      <People />
       {ready && !me && <Outro />}
     </main>
   );
@@ -83,13 +82,6 @@ function Recent() {
   useEffect(() => { void db.then((d) => d.getAll("projects")).then((all) => setMine(all.sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 4))); }, []);
   if (!mine.length) return null;
   return <section><h2>Your projects</h2><div className="recent">{mine.map((p) => <Link key={p.id} href={`/studio/${p.id}`}><Mini p={p} /><span className="grow"><strong className="cut">{p.meta.title || "Untitled"}</strong><span className="small mute">{ago(p.updatedAt)}</span></span></Link>)}</div></section>;
-}
-function People() {
-  const me = useApp((s) => s.me);
-  const { data, load } = useLoad<(Person & { followers: number })[]>("/people");
-  const people = data?.filter((p) => p.id !== me?.id);
-  if (!people?.length) return null;
-  return <section><h2>New people</h2><div className="cards">{people.map((p) => <PersonRow key={p.id} p={p}><button className="btn sm" aria-label={`Follow ${p.display_name}`} onClick={() => signedIn() && void attempt(async () => { await api(`/users/${p.username}/follow`, { method: "POST" }); await load(); })}>Follow</button></PersonRow>)}</div></section>;
 }
 
 export function Search() {

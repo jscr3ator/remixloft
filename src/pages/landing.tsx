@@ -2,7 +2,6 @@ import { type ReactNode, Suspense, lazy } from "react";
 import { Link } from "wouter";
 
 const Demo = lazy(() => import("../demo/Demo.tsx").then((m) => ({ default: m.Demo })));
-const Sounds = lazy(() => import("../demo/Sounds.tsx").then((m) => ({ default: m.Sounds })));
 
 const Phone = ({ src, alt, className = "" }: { src: string; alt: string; className?: string }) => <span className={`handset ${className}`}><img src={`/shots/${src}.webp`} alt={alt} width={780} height={1600} loading="lazy" /></span>;
 const Start = ({ children }: { children?: ReactNode }) => <div className="row wrap"><Link className="btn solid big" href="/studio/new">Open the studio</Link>{children}</div>;
@@ -14,13 +13,16 @@ export const Intro = () => <>
     <Suspense fallback={<div className="demo wait" />}><Demo /></Suspense>
     <p className="small mute under">A real project. Play it, mute a track, change the mix.</p>
   </section>
-  <section className="library"><header><h2>54 instruments and 17 drum kits</h2><p>All included. Tap one to hear it.</p></header><Suspense fallback={<div className="sounds wait" />}><Sounds /></Suspense></section>
+  <section className="wide-shot">
+    <div><h2>Make it together</h2><p>Invite friends into a project and work on it at the same time. You see each other's changes as they happen, and there's a chat right under the song.</p></div>
+    <img className="screen" src="/shots/together.webp" width={2560} height={1600} loading="lazy" alt="Two people working on one song, with their chat open under the tracks" />
+  </section>
   <section className="pair">
     <div><h2>Write every note</h2><p>Play it in on your keyboard or a MIDI controller, or draw it. Fix the timing, move it an octave, or slice it up.</p></div>
     <img className="screen" src="/shots/notes.webp" width={1760} height={1100} loading="lazy" alt="Chords being edited note by note" />
   </section>
   <section className="pair flip">
-    <div><h2>Start on your laptop, finish on your phone</h2><p>It's the same studio on both. Save a project to the cloud to open it anywhere, or to work on it live with friends.</p></div>
+    <div><h2>Start on your laptop, finish on your phone</h2><p>It's the same studio on both. Save a project to the cloud and open it anywhere.</p></div>
     <div className="duo"><Phone src="phone-pads" alt="Drum pads on a phone" /><Phone src="phone-mixer" alt="Mastering styles on a phone" /></div>
   </section>
   <section className="wide-shot">
@@ -28,6 +30,9 @@ export const Intro = () => <>
     <img className="screen" src="/shots/mixer.webp" width={2480} height={678} loading="lazy" alt="Mastering styles beside faders for eight tracks" />
   </section>
 </>;
+
+/** Heads the real feed, so what's below it is whatever people have posted. */
+export const Community = () => <header className="community"><h2>Post it. Let someone remix it.</h2><p>Follow artists, leave comments and start groups. When an artist allows remixes, you can open their song in the studio and make your own version.</p></header>;
 
 export const Outro = () => <>
   <section className="move">
